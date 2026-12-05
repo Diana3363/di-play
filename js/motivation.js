@@ -84,7 +84,7 @@ function motivationStrip() {
   return `<a class="mot" href="#/progress">
     <div class="mot-lv"><b>${lv.n}</b><div><small>Уровень · Daraja</small><span>${lv.name}</span>
       <div class="mot-bar"><i style="width:${Math.round(lv.pct * 100)}%"></i></div></div></div>
-    <div class="mot-x"><span>🔥</span><b>${st}</b><small>${st === 1 ? 'день' : st >= 2 && st <= 4 ? 'дня' : 'дней'} подряд</small></div>
+    <div class="mot-x"><span>🔥</span>${st ? `<b>${st}</b><small>${st % 10 === 1 && st % 100 !== 11 ? 'день' : [2, 3, 4].includes(st % 10) && ![12, 13, 14].includes(st % 100) ? 'дня' : 'дней'} подряд</small>` : '<b class="start">Начни</b><small>серию сегодня!</small>'}</div>
     <div class="mot-x ${td >= g ? 'ok' : ''}"><span>🎯</span><b>${Math.min(td, g)}/${g}</b><small>${td >= g ? 'цель ✓' : 'цель дня'}</small></div>
   </a>`;
 }

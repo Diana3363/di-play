@@ -84,29 +84,42 @@ function pageHome() {
   if (typeof needStart === 'function' && needStart()) return pageStart();
   const name = progress.name ? `, ${progress.name}` : '';
   window.__hwReturn = null;
+  const T = (c, href, e, ru, uz, extra = '') => `<a class="tile t-${c}" href="${href}"><span class="ti">${e}</span><b>${ru}</b><small>${uz}</small>${extra}</a>`;
+  const due = reviewDue().length;
+  const sec = (ru, uz, tiles) => `<section class="home-sec"><h2>${ru} <span class="uz">${uz}</span></h2><div class="tiles">${tiles.join('')}</div></section>`;
+  const nx = nextLesson();
   app.innerHTML = `
-    <section class="hero">
+    <section class="hero compact">
       <h1>Привет${name}! 👋</h1>
-      <p>Учим русский язык играя.<br><span class="uz">O'ynab rus tilini o'rganamiz.</span></p>
+      <p>Учим русский язык играя<span class="uz"> · O'ynab rus tilini o'rganamiz</span></p>
       <button class="btn btn-light install-btn" onclick="installApp()" ${installPrompt ? '' : 'hidden'}>📲 Установить на телефон</button>
     </section>
     ${motivationStrip()}
     ${typeof roleBanner === 'function' ? roleBanner() : ''}${hwBanner()}${testBanner()}
-    <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
-    <div class="tiles">
-      <a class="tile t-red" href="#/alphabet"><span class="ti">🔤</span><b>Алфавит</b><small>Alifbo</small></a>
-      <a class="tile t-orange" href="#/syllables"><span class="ti">🧩</span><b>Слоги</b><small>Bo'g'inlar</small></a>
-      <a class="tile t-green" href="#/words"><span class="ti">📚</span><b>Слова</b><small>So'zlar</small></a>
-      <a class="tile t-teal" href="#/reading"><span class="ti">📖</span><b>Чтение</b><small>O'qish</small></a>
-      <a class="tile t-purple" href="#/books"><span class="ti">🎧</span><b>Аудиокниги</b><small>Audiokitoblar</small></a>
-      <a class="tile t-orange" href="#/listen"><span class="ti">👂</span><b>Слушаем</b><small>Tinglaymiz</small></a>
-      <a class="tile t-blue" href="#/writing"><span class="ti">✏️</span><b>Письмо</b><small>Yozish</small></a>
-      <a class="tile t-purple" href="#/speaking"><span class="ti">🎙️</span><b>Говорим</b><small>Gapiramiz</small></a>
-      <a class="tile t-green" href="#/grammar"><span class="ti">✍️</span><b>Грамматика</b><small>Grammatika</small></a>
-      <a class="tile t-blue" href="#/games"><span class="ti">🎮</span><b>Игры</b><small>O'yinlar</small></a>
-      <a class="tile t-teal rv-tile" href="#/review"><span class="ti">🧠</span><b>Повторение</b><small>Takrorlash</small>${reviewDue().length ? `<i class="rv-badge">${reviewDue().length}</i>` : ''}</a>
-      <a class="tile t-red" href="#/progress"><span class="ti">🏅</span><b>Мои успехи</b><small>Natijalarim</small></a>
-    </div>`;
+    ${nx ? `<a class="continue" href="${nx.href}"><span class="play">▶</span><div><small>${nx.first ? 'Начни первый урок' : 'Продолжи урок'} <span class="uz">· ${nx.first ? 'Birinchi darsni boshla' : 'Darsni davom ettir'}</span></small><b>${nx.title}</b><small>Урок ${nx.lessons} · ${nx.q}-я четверть</small></div><span class="le">${nx.e}</span></a>`
+      : `<a class="continue" href="#/review"><span class="play">▶</span><div><small>Все уроки пройдены! <span class="uz">· Barcha darslar o'tildi!</span></small><b>Повтори слова</b></div><span class="le">🧠</span></a>`}
+    <a class="lessons-banner slim" href="#/lessons"><span>📅</span><div><b>Все уроки</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
+    ${sec('Читаем', "O'qiymiz", [
+      T('red', '#/alphabet', '🔤', 'Алфавит', 'Alifbo'), T('orange', '#/syllables', '🧩', 'Слоги', "Bo'g'inlar"),
+      T('green', '#/words', '📚', 'Слова', "So'zlar"), T('teal', '#/reading', '📖', 'Чтение', "O'qish")])}
+    ${sec('Слушаем, говорим, пишем', 'Tinglaymiz, gapiramiz, yozamiz', [
+      T('purple', '#/books', '🎧', 'Аудиокниги', 'Audiokitoblar'), T('orange', '#/listen', '👂', 'Слушаем', 'Tinglaymiz'),
+      T('red', '#/speaking', '🎙️', 'Говорим', 'Gapiramiz'), T('blue', '#/writing', '✏️', 'Письмо', 'Yozish')])}
+    ${sec('Закрепляем', 'Mustahkamlaymiz', [
+      T('green', '#/grammar', '✍️', 'Грамматика', 'Grammatika'), T('teal rv-tile', '#/review', '🧠', 'Повторение', 'Takrorlash', due ? `<i class="rv-badge">${due}</i>` : ''),
+      T('blue', '#/games', '🎮', 'Игры', "O'yinlar"), T('purple', '#/progress', '🏅', 'Мои успехи', 'Natijalarim')])}`;
+}
+
+// Следующий непройденный урок программы (для кнопки «Продолжить»)
+function nextLesson() {
+  let any = false;
+  for (const q of CURRICULUM.quarters) for (let ti = 0; ti < q.topics.length; ti++) {
+    const t = q.topics[ti];
+    if (!t.links.map(linkInfo).filter(Boolean).length) continue;
+    if (isDone('lesson:' + q.n + '-' + ti)) { any = true; continue; }
+    return { href: '#/lesson/' + q.n + '-' + ti, title: t.title, e: t.e, lessons: t.lessons, q: q.n, first: !any };
+  }
+  return null;
 }
 
 function pageAlphabet() {
