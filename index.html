@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#ff8a5c">
@@ -18,19 +18,25 @@
 <body>
   <header class="top">
     <a class="logo" href="#/">Di<span>.</span>Play</a>
-    <a class="stars" href="#/progress" title="Мои звёзды">⭐ <b id="star-count">0</b></a>
+    <div class="top-right">
+      <div class="lang-switch" role="group" aria-label="Язык подсказок / Yordam tili">
+        <button data-l="ru" title="Только русский">RU</button><button data-l="uz" title="O'zbekcha yordam bilan">UZ</button>
+      </div>
+      <a class="stars" href="#/progress" title="Мои звёзды">⭐ <b id="star-count">0</b></a>
+    </div>
   </header>
   <p id="no-voice" class="warn" hidden>Этот браузер не умеет озвучивать слова. Откройте сайт в Google Chrome.</p>
   <p id="offline-bar" class="offline-bar" hidden>📴 Нет интернета — работаем офлайн · <span class="uz">Internet yo'q</span></p>
   <main id="app"></main>
   <footer class="foot">Di.Play · 2 класс (по программе РКИ) · бета-версия · <a class="link" href="#/credits">Авторы озвучки</a></footer>
-  <script src="js/data.js?v=8"></script>
-  <script src="js/audio.js?v=8"></script>
-  <script src="js/content.js?v=8"></script>
-  <script src="js/modules.js?v=8"></script>
-  <script src="js/practice.js?v=8"></script>
-  <script src="js/review.js?v=8"></script>
-  <script src="js/offline.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/data.js?v=9"></script>
+  <script src="js/audio.js?v=9"></script>
+  <script src="js/content.js?v=9"></script>
+  <script src="js/modules.js?v=9"></script>
+  <script src="js/practice.js?v=9"></script>
+  <script src="js/review.js?v=9"></script>
+  <script src="js/offline.js?v=9"></script>
+  <script src="js/lang.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
 </body>
 </html>

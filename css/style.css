@@ -307,3 +307,14 @@ body { overflow-x: hidden; }
 .dl-status { font-weight: 800; color: var(--muted); }
 .hero .install-btn { margin-top: 10px; }
 [hidden] { display: none !important; }
+
+/* ---------- Переключатель RU / UZ ---------- */
+.top-right { display: flex; align-items: center; gap: 10px; }
+.lang-switch { display: flex; background: #fff; border-radius: 999px; box-shadow: var(--shadow); padding: 3px; }
+.lang-switch button { background: none; border-radius: 999px; padding: 6px 10px; font-weight: 900; font-size: 15px; color: var(--muted); }
+.lang-switch button.on { background: var(--blue); color: #fff; }
+.tr { display: block; color: inherit; font-size: .72em; font-weight: 700; opacity: .9; line-height: 1.2; margin-top: 2px; }
+.feedback .tr { display: inline; margin: 0 0 0 6px; }
+.feedback .tr::before { content: '· '; }
+body.ru-only .uz, body.ru-only .tr,
+body.ru-only .tile small, body.ru-only .card small, body.ru-only .gram-card .lesson-head small { display: none !important; }
