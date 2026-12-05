@@ -158,6 +158,49 @@ const THEMES = [
       { w: 'банан', uz: 'banan', e: '🍌' }, { w: 'лимон', uz: 'limon', e: '🍋' },
     ],
   },
+  {
+    id: 'numbers', name: 'Числа', uz: 'Sonlar', e: '🔢',
+    words: [
+      { w: 'один', uz: 'bir', e: '1️⃣' }, { w: 'два', uz: 'ikki', e: '2️⃣' }, { w: 'три', uz: 'uch', e: '3️⃣' },
+      { w: 'четыре', uz: "to'rt", e: '4️⃣' }, { w: 'пять', uz: 'besh', e: '5️⃣' }, { w: 'шесть', uz: 'olti', e: '6️⃣' },
+      { w: 'семь', uz: 'yetti', e: '7️⃣' }, { w: 'восемь', uz: 'sakkiz', e: '8️⃣' }, { w: 'девять', uz: "to'qqiz", e: '9️⃣' },
+      { w: 'десять', uz: "o'n", e: '🔟' },
+    ],
+  },
+  {
+    id: 'room', name: 'В комнате', uz: 'Xonada', e: '🛋️',
+    words: [
+      { w: 'диван', uz: 'divan', e: '🛋️' }, { w: 'ваза', uz: 'vaza', e: '🏺' },
+      { w: 'кресло', uz: 'kreslo', e: '💺' }, { w: 'телевизор', uz: 'televizor', e: '📺' },
+      { w: 'шкаф', uz: 'shkaf', e: '🗄️' }, { w: 'полка', uz: 'javon', e: '📚' },
+      { w: 'стол', uz: 'stol', e: '🍽️' }, { w: 'зеркало', uz: "ko'zgu", e: '🪞' },
+    ],
+  },
+  {
+    id: 'hygiene', name: 'Умываемся', uz: 'Yuvinamiz', e: '🧼',
+    words: [
+      { w: 'мыло', uz: 'sovun', e: '🧼' }, { w: 'щётка', uz: "cho'tka", e: '🪥' },
+      { w: 'расчёска', uz: 'taroq', e: '🪮' }, { w: 'душ', uz: 'dush', e: '🚿' },
+      { w: 'ванна', uz: 'vanna', e: '🛁' }, { w: 'вода', uz: 'suv', e: '💧' },
+    ],
+  },
+  {
+    id: 'jobs', name: 'Профессии', uz: 'Kasblar', e: '👩‍⚕️',
+    words: [
+      { w: 'врач', uz: 'shifokor', e: '🧑‍⚕️' }, { w: 'учительница', uz: "o'qituvchi", e: '👩‍🏫' },
+      { w: 'повар', uz: 'oshpaz', e: '🧑‍🍳' }, { w: 'строитель', uz: 'quruvchi', e: '👷' },
+      { w: 'полицейский', uz: 'politsiyachi', e: '👮' }, { w: 'фермер', uz: 'fermer', e: '🧑‍🌾' },
+      { w: 'пожарный', uz: "o't o'chiruvchi", e: '🧑‍🚒' }, { w: 'художник', uz: 'rassom', e: '🧑‍🎨' },
+    ],
+  },
+  {
+    id: 'space', name: 'Космос', uz: 'Koinot', e: '🚀',
+    words: [
+      { w: 'ракета', uz: 'raketa', e: '🚀' }, { w: 'космонавт', uz: 'kosmonavt', e: '🧑‍🚀' },
+      { w: 'планета', uz: 'sayyora', e: '🪐' }, { w: 'земля', uz: 'Yer', e: '🌍' },
+      { w: 'звезда', uz: 'yulduz', e: '⭐' }, { w: 'луна', uz: 'oy', e: '🌙' },
+    ],
+  },
 ];
 
 const ALL_WORDS = THEMES.flatMap(t => t.words).filter((w, i, a) => a.findIndex(x => x.e === w.e) === i && a.findIndex(x => x.w === w.w) === i);

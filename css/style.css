@@ -228,3 +228,17 @@ body { overflow-x: hidden; }
 .ans.order.picked b { background: var(--blue); color: #fff; }
 .small-btn { font-size: 16px; padding: 10px 16px; display: block; margin: 0 auto; }
 @media (max-width: 480px) { .story { font-size: 21px; } .story.read { font-size: 23px; } .qtext { font-size: 22px; } .ans { font-size: 19px; } }
+
+/* Грамматика */
+.gram-card { display: block; position: relative; }
+.gram-card .lesson-head small { display: block; color: var(--muted); }
+.rule { background: #fff9db; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; border-left: 6px solid #fcc419; }
+.rule summary { cursor: pointer; font-weight: 800; }
+.rule p { margin: 8px 0 0; font-size: 17px; }
+.qpic { font-size: 72px; line-height: 1.1; }
+.gap-q { font-size: 30px; font-weight: 900; background: #fff; padding: 16px 20px; border-radius: 20px; box-shadow: var(--shadow); margin: 0; line-height: 1.6; }
+.blank { display: inline-block; min-width: 80px; border-bottom: 4px dashed var(--blue); color: var(--blue); text-align: center; padding: 0 6px; }
+.blank.filled { border-bottom: 4px solid var(--ok); color: var(--ok); }
+.chips-ans { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.chips-ans .ans { text-align: center; min-width: 100px; }
+@media (max-width: 480px) { .gap-q { font-size: 23px; } }

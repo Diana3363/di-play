@@ -94,6 +94,7 @@ function pageHome() {
       <a class="tile t-teal" href="#/reading"><span class="ti">📖</span><b>Чтение</b><small>O'qish</small></a>
       <a class="tile t-purple" href="#/books"><span class="ti">🎧</span><b>Аудиокниги</b><small>Audiokitoblar</small></a>
       <a class="tile t-orange" href="#/listen"><span class="ti">👂</span><b>Слушаем</b><small>Tinglaymiz</small></a>
+      <a class="tile t-green" href="#/grammar"><span class="ti">✍️</span><b>Грамматика</b><small>Grammatika</small></a>
       <a class="tile t-blue" href="#/games"><span class="ti">🎮</span><b>Игры</b><small>O'yinlar</small></a>
       <a class="tile t-red" href="#/progress"><span class="ti">🏅</span><b>Мои успехи</b><small>Natijalarim</small></a>
     </div>`;

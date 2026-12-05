@@ -16,6 +16,8 @@ def add(t, voice='xenia', say=None):
     if t: jobs.setdefault(t.lower(), (say or t, voice))
 def add_qs(qs):
     for q in qs:
+        if q.get('t') == 'gap':
+            add(q['q'].replace('___', q['a'][q['c']])); continue
         add(q.get('s')); add(q.get('q'))
         for it in q.get('items', []): add(it)
 for group in ('reading', 'books'):
@@ -26,6 +28,7 @@ add_qs(c['instructions']); add_qs(c['sentences'])
 for d in c['dialogs']:
     for l in d['lines']: add(l['t'], 'aidar' if l['v'] == 'm' else 'xenia', l.get('say'))
     add_qs(d['questions'])
+for g in c.get('grammar', []): add_qs(g['items'])
 for t in ('Верно', 'Неверно'): add(t)
 
 out = os.path.join(site, 'audio', 'sentences'); os.makedirs(out, exist_ok=True)

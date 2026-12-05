@@ -38,6 +38,7 @@ function linkInfo(l) {
   if (type === 'book') { const t = CONTENT.books.find(x => x.id === id); return t && { href: '#/book/' + id, label: '🎧 ' + t.title }; }
   if (type === 'dialog') { const t = CONTENT.dialogs.find(x => x.id === id); return t && { href: '#/dialog/' + id, label: '💬 ' + t.title }; }
   if (type === 'listen') return { href: '#/listen/' + id, label: id === 'instr' ? '👂 Слушай и выполняй' : '👂 Слушай предложения' };
+  if (type === 'gram') { const t = CONTENT.grammar.find(x => x.id === id); return t && { href: '#/gram/' + id, label: '✍️ ' + t.title }; }
   if (type === 'game') return { href: '#/game/' + id, label: '🎮 ' + GAME_NAMES[id] };
   return null;
 }
@@ -117,6 +118,19 @@ function storyPage(item, kind) {
   if (isBook) later(() => playFrom(0), 400);
 }
 
+// ---------- Грамматика ----------
+function pageGrammar() {
+  app.innerHTML = header('Грамматика', '#/', 'Grammatika') +
+    hint('Выбери тему и выполни задания.', 'Mavzuni tanla va topshiriqlarni bajar.') +
+    `<div class="lessons">${CONTENT.grammar.map(g =>
+      `<a class="lesson gram-card" href="#/gram/${g.id}"><div class="lesson-head"><span class="le">${g.e}</span><div><b>${g.title}</b><small>${g.uz}</small></div>${isDone('gram:' + g.id) ? '<i class="done-badge">✓</i>' : ''}</div></a>`).join('')}</div>`;
+}
+function pageGram(id) {
+  const g = findBy(CONTENT.grammar, id);
+  runQuiz({ title: g.title, uz: g.uz, back: '#/grammar', again: '#/gram/' + g.id, key: 'gram:' + g.id,
+    questions: shuffle(g.items), home: ['#/grammar', 'К грамматике'], rule: [g.rule, g.ruleUz] });
+}
+
 // ---------- Аудирование ----------
 function pageListen() {
   app.innerHTML = header('Слушаем', '#/', 'Tinglaymiz') +
@@ -192,14 +206,31 @@ function runQuiz(o) {
     let missed = false;
     const done = () => { if (!missed) correct++; n++; later(next, 1000); };
     const fb = (ok, msg) => { const f = document.getElementById('fb'); f.textContent = msg; f.className = 'feedback' + (ok ? ' good' : ''); };
-    const top = header(o.title, o.back, o.uz) + `<div class="progress-bar"><i style="width:${n / qs.length * 100}%"></i></div>`;
+    const top = header(o.title, o.back, o.uz) + `<div class="progress-bar"><i style="width:${n / qs.length * 100}%"></i></div>` +
+      (o.rule ? `<details class="rule"${n === 0 ? ' open' : ''}><summary>💡 Правило · Qoida</summary><p>${o.rule[0]}<br><span class="uz">${o.rule[1]}</span></p></details>` : '');
+    const pic = q.e ? `<div class="qpic">${q.e}</div>` : '';
     const listenBtn = q.s ? `<button class="listen-big" id="listen">🔊 <span>Послушай</span></button>` : '';
     const qText = q.q ? `<button class="qtext" id="qsay">${q.q} <span>🔊</span></button>` : '';
     const replay = o.replay ? `<button class="btn btn-light small-btn" id="replay">🔁 Послушать диалог ещё раз</button>` : '';
 
-    if (q.t === 'choice' || q.t === 'pic') {
+    if (q.t === 'gap') {
       const opts = shuffle(q.a.map((a, i) => ({ a, ok: i === q.c })));
-      app.innerHTML = top + `<div class="qbox">${listenBtn}${qText}</div>
+      const full = q.q.replace('___', q.a[q.c]);
+      app.innerHTML = top + `<div class="qbox"><p class="gap-q">${q.q.replace('___', '<span class="blank" id="blank">?</span>')}</p></div>
+        <div class="chips-ans">${opts.map((x, i) => `<button class="ans" data-i="${i}">${x.a}</button>`).join('')}</div>
+        <p class="feedback" id="fb"></p>`;
+      app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+        const x = opts[+b.dataset.i];
+        if (x.ok) {
+          const bl = document.getElementById('blank'); bl.textContent = x.a; bl.classList.add('filled');
+          b.classList.add('ok'); app.querySelectorAll('[data-i]').forEach(y => y.disabled = true); fb(true, praise());
+          playText(full); if (!missed) correct++; n++; later(next, 1800);
+        } else { missed = true; b.classList.add('bad'); b.disabled = true; fb(false, 'Попробуй ещё раз'); }
+      });
+      return;
+    } else if (q.t === 'choice' || q.t === 'pic') {
+      const opts = shuffle(q.a.map((a, i) => ({ a, ok: i === q.c })));
+      app.innerHTML = top + `<div class="qbox">${pic}${listenBtn}${qText}</div>
         <div class="${q.t === 'pic' ? 'options' : 'answers'}">${opts.map((x, i) => `<button class="${q.t === 'pic' ? 'opt' : 'ans'}" data-i="${i}">${x.a}</button>`).join('')}</div>
         <p class="feedback" id="fb"></p>${replay}`;
       app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
@@ -250,6 +281,8 @@ function runQuiz(o) {
 
 // ---------- Маршруты этого модуля ----------
 const EXTRA_ROUTES = {
+  grammar: pageGrammar,
+  gram: pageGram,
   lessons: pageLessons,
   reading: pageReading,
   read: id => storyPage(findBy(CONTENT.reading, id), 'read'),

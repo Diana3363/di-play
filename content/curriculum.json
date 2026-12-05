@@ -1,64 +1,397 @@
 {
-  "source": "Рус тили, 2 класс. БАЗОВЫЙ (РКИ): 2 часа в неделю, 68 часов в год",
-  "quarters": [
+ "source": "Рус тили, 2 класс. БАЗОВЫЙ (РКИ): 2 часа в неделю, 68 часов в год",
+ "quarters": [
+  {
+   "n": 1,
+   "hours": 18,
+   "topics": [
     {
-      "n": 1, "hours": 18,
-      "topics": [
-        { "lessons": "1–2", "title": "Знакомство", "e": "👋", "links": ["dialog:znakomstvo"] },
-        { "lessons": "3–4", "title": "Кто это?", "e": "🧑", "links": ["theme:family", "theme:pets", "listen:instr"] },
-        { "lessons": "5–6", "title": "Что это?", "e": "❓", "links": ["theme:school", "theme:home", "game:pictures"] },
-        { "lessons": "7", "title": "Обобщение", "e": "⭐", "links": ["game:memory", "game:build"] },
-        { "lessons": "8–10", "title": "Учебные принадлежности", "e": "✏️", "links": ["theme:school", "dialog:urok"] },
-        { "lessons": "11–12", "title": "Чему мы учимся в школе?", "e": "🏫", "links": ["read:shkola", "dialog:urok"] },
-        { "lessons": "13–15", "title": "Один или много?", "e": "🔢", "links": [] },
-        { "lessons": "16–17", "title": "Сколько тебе лет?", "e": "🎂", "links": ["dialog:znakomstvo", "read:drug"] },
-        { "lessons": "18", "title": "Обобщение", "e": "⭐", "links": ["game:fillword", "listen:sent"] }
-      ]
+     "lessons": "1–2",
+     "title": "Знакомство",
+     "e": "👋",
+     "links": [
+      "dialog:znakomstvo",
+      "gram:privet"
+     ]
     },
     {
-      "n": 2, "hours": 14,
-      "topics": [
-        { "lessons": "19–20", "title": "Я и моя семья", "e": "👨‍👩‍👧", "links": ["theme:family", "read:dom"] },
-        { "lessons": "21–22", "title": "В комнате", "e": "🛏️", "links": ["theme:home"] },
-        { "lessons": "23–24", "title": "Наш дом", "e": "🏠", "links": ["theme:home", "read:dom"] },
-        { "lessons": "25–26", "title": "Кто что делает?", "e": "🏃", "links": ["listen:sent"] },
-        { "lessons": "27", "title": "Помогаем маме", "e": "🧺", "links": ["book:sad"] },
-        { "lessons": "28", "title": "В цирке", "e": "🎪", "links": [] },
-        { "lessons": "29–30", "title": "Мы танцуем и поём", "e": "🎵", "links": [] },
-        { "lessons": "31–32", "title": "Обобщение", "e": "⭐", "links": ["game:memory", "game:pictures"] }
-      ]
+     "lessons": "3–4",
+     "title": "Кто это?",
+     "e": "🧑",
+     "links": [
+      "theme:family",
+      "theme:pets",
+      "listen:instr",
+      "gram:kto-chto",
+      "gram:on-ona"
+     ]
     },
     {
-      "n": 3, "hours": 20,
-      "topics": [
-        { "lessons": "33–34", "title": "Части тела человека", "e": "🧍", "links": ["theme:body"] },
-        { "lessons": "35–36", "title": "Режим дня", "e": "⏰", "links": [] },
-        { "lessons": "37–38", "title": "Надо, надо умываться", "e": "🧼", "links": [] },
-        { "lessons": "39–40", "title": "Цвета", "e": "🎨", "links": ["theme:colors", "listen:instr"] },
-        { "lessons": "41–42", "title": "Одежда и обувь", "e": "👕", "links": ["theme:clothes"] },
-        { "lessons": "43–44", "title": "Овощи и фрукты", "e": "🥕", "links": ["theme:veg", "theme:food"] },
-        { "lessons": "45–46", "title": "Обобщение", "e": "⭐", "links": ["game:build", "game:fillword"] },
-        { "lessons": "47", "title": "Масленица", "e": "🥞", "links": [] },
-        { "lessons": "48", "title": "Мамин праздник", "e": "💐", "links": [] },
-        { "lessons": "49–50", "title": "Навруз", "e": "🌷", "links": [] },
-        { "lessons": "51", "title": "Космос", "e": "🚀", "links": [] },
-        { "lessons": "52", "title": "Обобщение", "e": "⭐", "links": ["game:memory"] }
-      ]
+     "lessons": "5–6",
+     "title": "Что это?",
+     "e": "❓",
+     "links": [
+      "theme:school",
+      "theme:home",
+      "game:pictures",
+      "gram:kto-chto",
+      "theme:room"
+     ]
     },
     {
-      "n": 4, "hours": 16,
-      "topics": [
-        { "lessons": "53–54", "title": "Домашние животные и птицы", "e": "🐄", "links": ["theme:pets"] },
-        { "lessons": "55–56", "title": "Дикие животные и птицы", "e": "🐻", "links": ["theme:wild", "book:vorona"] },
-        { "lessons": "57", "title": "В лесу", "e": "🌲", "links": ["theme:wild", "theme:nature"] },
-        { "lessons": "58", "title": "Русская сказка «Теремок»", "e": "🛖", "links": ["book:teremok"] },
-        { "lessons": "59–60", "title": "Узбекская сказка «Скорпион и черепаха»", "e": "🐢", "links": ["book:skorpion"] },
-        { "lessons": "61–62", "title": "Сказка о дружной работе «Репка»", "e": "🥬", "links": ["book:repka"] },
-        { "lessons": "63–64", "title": "Я живу в Узбекистане", "e": "🇺🇿", "links": ["read:uzbekistan"] },
-        { "lessons": "65", "title": "Столица Ташкент", "e": "🏙️", "links": ["read:uzbekistan"] },
-        { "lessons": "66–67", "title": "Города Узбекистана", "e": "🕌", "links": ["read:uzbekistan"] },
-        { "lessons": "68", "title": "Обобщение", "e": "⭐", "links": ["game:fillword", "game:pictures"] }
-      ]
+     "lessons": "7",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:memory",
+      "game:build",
+      "gram:on-ona"
+     ]
+    },
+    {
+     "lessons": "8–10",
+     "title": "Учебные принадлежности",
+     "e": "✏️",
+     "links": [
+      "theme:school",
+      "dialog:urok",
+      "gram:moy",
+      "gram:tvoy"
+     ]
+    },
+    {
+     "lessons": "11–12",
+     "title": "Чему мы учимся в школе?",
+     "e": "🏫",
+     "links": [
+      "read:shkola",
+      "dialog:urok",
+      "gram:chitat"
+     ]
+    },
+    {
+     "lessons": "13–15",
+     "title": "Один или много?",
+     "e": "🔢",
+     "links": [
+      "gram:mnogo"
+     ]
+    },
+    {
+     "lessons": "16–17",
+     "title": "Сколько тебе лет?",
+     "e": "🎂",
+     "links": [
+      "dialog:znakomstvo",
+      "read:drug",
+      "gram:let",
+      "gram:odin",
+      "theme:numbers"
+     ]
+    },
+    {
+     "lessons": "18",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:fillword",
+      "listen:sent",
+      "gram:moy"
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "n": 2,
+   "hours": 14,
+   "topics": [
+    {
+     "lessons": "19–20",
+     "title": "Я и моя семья",
+     "e": "👨‍👩‍👧",
+     "links": [
+      "theme:family",
+      "read:dom",
+      "theme:jobs",
+      "gram:let"
+     ]
+    },
+    {
+     "lessons": "21–22",
+     "title": "В комнате",
+     "e": "🛏️",
+     "links": [
+      "theme:home",
+      "theme:room",
+      "gram:v-na"
+     ]
+    },
+    {
+     "lessons": "23–24",
+     "title": "Наш дом",
+     "e": "🏠",
+     "links": [
+      "theme:home",
+      "read:dom",
+      "gram:v-na"
+     ]
+    },
+    {
+     "lessons": "25–26",
+     "title": "Кто что делает?",
+     "e": "🏃",
+     "links": [
+      "listen:sent",
+      "gram:delaet"
+     ]
+    },
+    {
+     "lessons": "27",
+     "title": "Помогаем маме",
+     "e": "🧺",
+     "links": [
+      "book:sad",
+      "gram:pomogaem"
+     ]
+    },
+    {
+     "lessons": "28",
+     "title": "В цирке",
+     "e": "🎪",
+     "links": [
+      "gram:est"
+     ]
+    },
+    {
+     "lessons": "29–30",
+     "title": "Мы танцуем и поём",
+     "e": "🎵",
+     "links": [
+      "gram:pet"
+     ]
+    },
+    {
+     "lessons": "31–32",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:memory",
+      "game:pictures",
+      "gram:delaet"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "hours": 20,
+   "topics": [
+    {
+     "lessons": "33–34",
+     "title": "Части тела человека",
+     "e": "🧍",
+     "links": [
+      "theme:body",
+      "gram:telo"
+     ]
+    },
+    {
+     "lessons": "35–36",
+     "title": "Режим дня",
+     "e": "⏰",
+     "links": [
+      "gram:rezhim"
+     ]
+    },
+    {
+     "lessons": "37–38",
+     "title": "Надо, надо умываться",
+     "e": "🧼",
+     "links": [
+      "theme:hygiene",
+      "gram:umyvatsya"
+     ]
+    },
+    {
+     "lessons": "39–40",
+     "title": "Цвета",
+     "e": "🎨",
+     "links": [
+      "theme:colors",
+      "listen:instr",
+      "gram:kakoy"
+     ]
+    },
+    {
+     "lessons": "41–42",
+     "title": "Одежда и обувь",
+     "e": "👕",
+     "links": [
+      "theme:clothes",
+      "gram:odezhda"
+     ]
+    },
+    {
+     "lessons": "43–44",
+     "title": "Овощи и фрукты",
+     "e": "🥕",
+     "links": [
+      "theme:veg",
+      "theme:food",
+      "gram:nash"
+     ]
+    },
+    {
+     "lessons": "45–46",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:build",
+      "game:fillword",
+      "gram:kakoy"
+     ]
+    },
+    {
+     "lessons": "47",
+     "title": "Масленица",
+     "e": "🥞",
+     "links": [
+      "read:maslenitsa"
+     ]
+    },
+    {
+     "lessons": "48",
+     "title": "Мамин праздник",
+     "e": "💐",
+     "links": [
+      "read:mama",
+      "gram:pomogaem"
+     ]
+    },
+    {
+     "lessons": "49–50",
+     "title": "Навруз",
+     "e": "🌷",
+     "links": [
+      "read:navruz"
+     ]
+    },
+    {
+     "lessons": "51",
+     "title": "Космос",
+     "e": "🚀",
+     "links": [
+      "read:kosmos",
+      "theme:space"
+     ]
+    },
+    {
+     "lessons": "52",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:memory",
+      "read:kosmos"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "hours": 16,
+   "topics": [
+    {
+     "lessons": "53–54",
+     "title": "Домашние животные и птицы",
+     "e": "🐄",
+     "links": [
+      "theme:pets",
+      "gram:zhivotnye"
+     ]
+    },
+    {
+     "lessons": "55–56",
+     "title": "Дикие животные и птицы",
+     "e": "🐻",
+     "links": [
+      "theme:wild",
+      "book:vorona",
+      "gram:zhivotnye"
+     ]
+    },
+    {
+     "lessons": "57",
+     "title": "В лесу",
+     "e": "🌲",
+     "links": [
+      "theme:wild",
+      "theme:nature",
+      "gram:gde"
+     ]
+    },
+    {
+     "lessons": "58",
+     "title": "Русская сказка «Теремок»",
+     "e": "🛖",
+     "links": [
+      "book:teremok"
+     ]
+    },
+    {
+     "lessons": "59–60",
+     "title": "Узбекская сказка «Скорпион и черепаха»",
+     "e": "🐢",
+     "links": [
+      "book:skorpion",
+      "gram:gde"
+     ]
+    },
+    {
+     "lessons": "61–62",
+     "title": "Сказка о дружной работе «Репка»",
+     "e": "🥬",
+     "links": [
+      "book:repka"
+     ]
+    },
+    {
+     "lessons": "63–64",
+     "title": "Я живу в Узбекистане",
+     "e": "🇺🇿",
+     "links": [
+      "read:uzbekistan",
+      "gram:zhit"
+     ]
+    },
+    {
+     "lessons": "65",
+     "title": "Столица Ташкент",
+     "e": "🏙️",
+     "links": [
+      "read:uzbekistan",
+      "gram:zhit"
+     ]
+    },
+    {
+     "lessons": "66–67",
+     "title": "Города Узбекистана",
+     "e": "🕌",
+     "links": [
+      "read:uzbekistan",
+      "gram:zhit"
+     ]
+    },
+    {
+     "lessons": "68",
+     "title": "Обобщение",
+     "e": "⭐",
+     "links": [
+      "game:fillword",
+      "game:pictures",
+      "gram:zhit"
+     ]
+    }
+   ]
+  }
+ ]
 }
