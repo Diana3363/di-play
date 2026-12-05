@@ -72,6 +72,7 @@ function reviewSession() {
   function next() {
     if (!queue.length) {
       const st = correct >= 8 ? 3 : correct >= 4 ? 2 : correct ? 1 : 0;
+      recordResult('review', total ? correct / total : 1);
       app.innerHTML = header('Повторение слов', '#/review') +
         finishScreen(st, '#/review/go', `Правильно с первого раза: ${correct} из ${total}`, '#/review', 'К словам');
       return;

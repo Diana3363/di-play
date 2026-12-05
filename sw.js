@@ -1,13 +1,13 @@
 // ===== Di.Play — работа без интернета (service worker) =====
 // Оболочка сайта (страница, стили, скрипты) сохраняется сразу при первом заходе.
 // Озвучка сохраняется по мере прослушивания, а кнопка «Скачать всё» в «Мои успехи» сохраняет её целиком.
-const VERSION = 'v19';
+const VERSION = 'v20';
 const SHELL = 'diplay-shell-' + VERSION;
 const AUDIO = 'diplay-audio';          // не зависит от версии: mp3 не меняются
 const FONTS = 'diplay-fonts';
 const SHELL_FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
-  'js/data.js', 'js/audio.js', 'js/content.js', 'js/modules.js', 'js/practice.js', 'js/review.js', 'js/offline.js', 'js/games2.js', 'js/report.js', 'js/history.js', 'js/readcheck.js', 'js/homework.js', 'js/tests.js', 'js/lesson.js', 'js/motivation.js', 'js/learn.js', 'js/onboard.js', 'js/lang.js', 'js/app.js',
+  'js/data.js', 'js/audio.js', 'js/content.js', 'js/modules.js', 'js/practice.js', 'js/review.js', 'js/offline.js', 'js/games2.js', 'js/report.js', 'js/history.js', 'js/readcheck.js', 'js/homework.js', 'js/tests.js', 'js/lesson.js', 'js/motivation.js', 'js/learn.js', 'js/onboard.js', 'js/qr.js', 'js/daily.js', 'js/demo.js', 'js/lang.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 

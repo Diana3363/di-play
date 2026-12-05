@@ -152,6 +152,8 @@ function pageReport() {
         ${navigator.share ? '<button class="btn btn-light" id="share">📤 Отправить</button>' : ''}
       </div>
       <p class="feedback" id="fb"></p>
+      <div class="qr-box">${typeof QR !== 'undefined' ? QR.svg(teacherLink(code), 230) : ''}
+        <p>📷 Покажи этот QR-код учителю — он наведёт камеру телефона, и результат добавится сам.<br><span class="uz">Bu QR-kodni o'qituvchingga ko'rsat — u telefon kamerasini to'g'rilasa, natija o'zi qo'shiladi.</span></p></div>
     </div>
     <p class="note">Имя неверное? Исправь его в «Мои успехи».<br><span class="uz">Ism noto'g'rimi? «Natijalarim»da tuzat.</span></p>`;
   const ta = document.getElementById('code');
@@ -161,6 +163,12 @@ function pageReport() {
   };
   const sh = document.getElementById('share');
   if (sh) sh.onclick = () => navigator.share({ title: 'Di.Play — мои результаты', text: `${r.name}: ${code}` }).catch(() => {});
+}
+// Ссылка для учителя: открывает «Кабинет учителя» и сразу добавляет код (для QR)
+const teacherLink = code => location.origin + location.pathname + '#/tadd/' + code;
+function teacherAddFromLink(code) {
+  try { if (!localStorage.getItem('diplay-role')) localStorage.setItem('diplay-role', 'teacher'); sessionStorage.setItem('diplay-pending-code', code || ''); } catch (e) {}
+  location.replace('#/teacher');
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
@@ -181,7 +189,7 @@ function pageTeacher() {
   const cnt = (r, g) => r.done.filter(k => k.startsWith(g + ':')).length;
   const tot = g => cat.filter(c => c.group === g).length;
   app.innerHTML = header('Для учителя', '#/', "O'qituvchi uchun") +
-    hint('Вставьте коды учеников — отчёты (DP1-…) и домашние задания (DH1-…), можно сразу несколько — и нажмите «Добавить».',
+    hint('Вставьте коды учеников — отчёты (DP1-…) и домашние задания (DH1-…), можно сразу несколько — и нажмите «Добавить». Или просто наведите камеру телефона на QR-код ученика — код добавится сам.',
       "O'quvchilar kodlarini qo'ying (bir nechtasini — har birini yangi qatordan) va «Qo'shish»ni bosing.") + `
     <div class="panel">
       <textarea id="codes" class="rep-code" rows="4" placeholder="DP1-..."></textarea>
@@ -209,6 +217,9 @@ function pageTeacher() {
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
   hwTeacherBind();
   testTeacherBind();
+  // Код пришёл по ссылке из QR — добавляем сразу
+  let pend = ''; try { pend = sessionStorage.getItem('diplay-pending-code') || ''; sessionStorage.removeItem('diplay-pending-code'); } catch (e) {}
+  if (pend) setTimeout(() => { const ta = document.getElementById('codes'); if (ta) { ta.value = pend; document.getElementById('add').click(); } }, 0);
   const rs = document.getElementById('rating');
   if (rs) rs.onchange = () => { try { rs.checked ? localStorage.setItem('diplay-teacher-rating', '1') : localStorage.removeItem('diplay-teacher-rating'); } catch (e) {} pageTeacher(); };
 
@@ -265,4 +276,4 @@ function pageTeacher() {
   };
 }
 
-Object.assign(EXTRA_ROUTES, { report: pageReport, teacher: pageTeacher });
+Object.assign(EXTRA_ROUTES, { report: pageReport, teacher: pageTeacher, tadd: teacherAddFromLink });

@@ -118,7 +118,9 @@ function pageHomework(code) {
       <textarea class="rep-code" readonly rows="3" id="hwc">${rc}</textarea>
       <div class="row"><button class="btn" id="hwcopy">📋 Копировать</button>
       ${navigator.share ? '<button class="btn btn-light" id="hwshare">📤 Отправить</button>' : ''}</div>
-      <p class="feedback" id="fb"></p></div>`;
+      <p class="feedback" id="fb"></p>
+      <div class="qr-box">${typeof QR !== 'undefined' ? QR.svg(teacherLink(rc), 230) : ''}
+        <p>📷 Покажи этот QR-код учителю — он наведёт камеру телефона, и результат добавится сам.<br><span class="uz">Bu QR-kodni o'qituvchingga ko'rsat — u telefon kamerasini to'g'rilasa, natija o'zi qo'shiladi.</span></p></div></div>`;
     document.getElementById('hwcopy').onclick = async () => {
       try { await navigator.clipboard.writeText(rc); } catch (e) { const t = document.getElementById('hwc'); t.select(); document.execCommand('copy'); }
       const fb = document.getElementById('fb'); fb.textContent = 'Код скопирован!'; fb.className = 'feedback good';

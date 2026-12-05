@@ -96,6 +96,7 @@ function pageHome() {
     </section>
     ${motivationStrip()}
     ${typeof roleBanner === 'function' ? roleBanner() : ''}${hwBanner()}${testBanner()}
+    ${typeof dailyCard === 'function' ? dailyCard() : ''}
     ${nx ? `<a class="continue" href="${nx.href}"><span class="play">▶</span><div><small>${nx.first ? 'Начни первый урок' : 'Продолжи урок'} <span class="uz">· ${nx.first ? 'Birinchi darsni boshla' : 'Darsni davom ettir'}</span></small><b>${nx.title}</b><small>Урок ${nx.lessons} · ${nx.q}-я четверть</small></div><span class="le">${nx.e}</span></a>`
       : `<a class="continue" href="#/review"><span class="play">▶</span><div><small>Все уроки пройдены! <span class="uz">· Barcha darslar o'tildi!</span></small><b>Повтори слова</b></div><span class="le">🧠</span></a>`}
     <a class="lessons-banner slim" href="#/lessons"><span>📅</span><div><b>Все уроки</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>

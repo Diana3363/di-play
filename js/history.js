@@ -108,6 +108,13 @@ function historyPanel() {
   const nameOf = k => {
     const c = typeof reportCatalog === 'function' ? reportCatalog().find(x => x.key === k) : null;
     if (c) return c.name;
+    const extra = { review: '🧠 Повторение слов', 'words:riddles': '🕵️ Угадай слово', 'words:ant': '↔️ Слова-наоборот', 'words:syn': '🤝 Похожие слова',
+      'write:copy': '📓 Списывание', 'game:vowels': '🎮 Гласная или согласная' };
+    if (extra[k]) return extra[k];
+    const by = (list, id) => (list || []).find(x => x.id === id);
+    if (k.startsWith('retell:')) return '🗣️ Пересказ: ' + ((by(CONTENT.books, k.slice(7)) || {}).title || '');
+    if (k.startsWith('compose:')) return '📝 Рассказ: ' + ((by((CONTENT.extra || {}).compose, k.slice(8)) || {}).title || '');
+    if (k.startsWith('color:')) return '🎨 Раскраска: ' + ((by((CONTENT.extra || {}).coloring, k.slice(6)) || {}).title || '');
     if (k.startsWith('game:')) return '🎮 ' + (REPORT_GAME_NAMES[k.slice(5)] || k.slice(5));
     if (k.startsWith('readcheck:')) { const t = CONTENT.reading.find(x => x.id === k.slice(10)); return '🎙️ Чтение вслух: ' + (t ? t.title : ''); }
     return k;
