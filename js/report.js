@@ -204,7 +204,7 @@ function pageTeacher() {
         ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th></th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr>${rating ? `<td class="t-place">${medal(place(i))}</td>` : ''}
         <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>
-        <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${actStrip(r)}${r.act ? ` <small>${actCount(r, 7)} из 7</small>` : ''}</td>
+        <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${actStrip(r)}${r.act ? ` <small>${actCount(r, 14)} из 14</small>` : ''}</td>
         <td class="${r.act && (r.act.last === null || today() - r.act.last >= 3) ? 't-warn' : ''}">${actLastText(r)}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
         ${Object.keys(REPORT_GROUPS).map(g => `<td>${cnt(r, g)}/${tot(g)}</td>`).join('')}
         <td>${r.speak}</td><td>${Object.values(r.games).reduce((a, b) => a + b, 0)}</td>
