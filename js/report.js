@@ -55,6 +55,7 @@ function makeReportCode() {
     ...REPORT_GAMES.map(g => u8((p.games || {})[g] || 0)),
     u8(cat.length), ...bits,
     u8(name.length), ...name,
+    ...reportActivityBytes(),
   ];
   return 'DP' + REPORT_VER + '-' + b64u([...bytes, ...reportSum(bytes)]);
 }
@@ -78,7 +79,45 @@ function readReportCode(code) {
   const len = u8();
   r.name = new TextDecoder().decode(bytes.slice(i, i + len)) || 'Без имени';
   r.date = new Date(REPORT_EPOCH + r.day * 864e5);
+  i += len;
+  // Дополнительный блок «A» — дни занятий (старые коды его не содержат, старые версии сайта его пропускают)
+  if (bytes[i] === 65 && bytes.length >= i + 10) {
+    i++;
+    const base = REPORT_DAY0 + u16();
+    const mask = ((u8() << 24) | (u8() << 16) | (u8() << 8) | u8()) >>> 0;
+    const ago = u8(), week = u16();
+    r.act = { base, days: [...Array(28)].map((_, k) => base - k).filter((d, k) => mask & (1 << k)),
+      last: ago === 255 ? null : base - ago, weekStars: week };
+  }
   return r;
+}
+// Дни занятий за последние 28 дней (по календарю устройства ученика)
+const REPORT_DAY0 = REPORT_EPOCH / 864e5;
+function reportActivityBytes() {
+  const a = progress.act || {}, t = today();
+  let mask = 0;
+  for (let k = 0; k < 28; k++) if (a[t - k] !== undefined) mask |= 1 << k;
+  const days = Object.keys(a).map(Number).filter(d => d <= t);
+  const last = days.length ? Math.max(...days) : null;
+  const ago = last === null ? 255 : Math.min(254, t - last);
+  let week = 0; for (let k = 0; k < 7; k++) week += a[t - k] || 0;
+  const base = Math.max(0, t - REPORT_DAY0);
+  mask >>>= 0;
+  return [65, base >> 8, base & 255, (mask >>> 24) & 255, (mask >>> 16) & 255, (mask >>> 8) & 255, mask & 255, ago, Math.min(65535, week) >> 8, Math.min(65535, week) & 255];
+}
+// Для учителя: сколько дней занимался за N дней до отчёта, и когда последний раз
+const actCount = (r, n) => r.act ? r.act.days.filter(d => d > r.act.base - n).length : null;
+function actLastText(r) {
+  if (!r.act) return '—';
+  if (r.act.last === null) return 'не занимался';
+  const ago = today() - r.act.last;
+  return ago <= 0 ? 'сегодня' : ago === 1 ? 'вчера' : `${ago} дн. назад`;
+}
+function actStrip(r, n = 14) {
+  if (!r.act) return '<span class="t-no">старый код</span>';
+  return `<span class="act-strip" title="Последние ${n} дней до отчёта">${[...Array(n)].map((_, k) => {
+    const d = r.act.base - (n - 1 - k);
+    return `<i class="${r.act.days.includes(d) ? 'on' : ''}" title="${dayLabel(d)}"></i>`; }).join('')}</span>`;
 }
 
 // ---------- Страница ученика ----------
@@ -104,7 +143,7 @@ function pageReport() {
     <div class="panel report">
       <p class="rep-name">👤 <b>${escapeHtml(r.name)}</b> · ${r.date.toLocaleDateString('ru-RU')}</p>
       <div class="rep-chips">
-        <span>⭐ ${r.stars}</span><span>🔤 ${r.letters}/33</span><span>📚 ${r.wordsLearned} слов</span>
+        <span>⭐ ${r.stars}</span>${r.act ? `<span>📅 ${actCount(r, 7)} дн. за неделю</span>` : ''}<span>🔤 ${r.letters}/33</span><span>📚 ${r.wordsLearned} слов</span>
         ${Object.keys(REPORT_GROUPS).map(g => `<span>${REPORT_GROUPS[g]}: ${r.done.filter(k => k.startsWith(g + ':')).length}/${cat.filter(c => c.group === g).length}</span>`).join('')}
       </div>
       <textarea id="code" class="rep-code" readonly rows="3">${code}</textarea>
@@ -153,11 +192,12 @@ function pageTeacher() {
       <small>Места по звёздам и выученным словам. Видит только учитель на этом устройстве. Сравнивать детей вслух не советуем — хвалите каждого за личный рост.</small></span></label>` : ''}
     <h2 class="sub">Мой класс: ${rows.length} ${rows.length === 1 ? 'ученик' : rows.length >= 2 && rows.length <= 4 ? 'ученика' : 'учеников'}</h2>
     ${rows.length ? `<div class="t-wrap"><table class="t-table">
-      <thead><tr>${rating ? '<th>Место</th>' : ''}<th>Ученик</th><th>Дата</th><th>⭐</th><th>Буквы</th><th>Слова</th>
+      <thead><tr>${rating ? '<th>Место</th>' : ''}<th>Ученик</th><th>Дата</th><th>Занимался (14 дней)</th><th>Последний раз</th><th>⭐</th><th>Буквы</th><th>Слова</th>
         ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th></th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr>${rating ? `<td class="t-place">${medal(place(i))}</td>` : ''}
         <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>
-        <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
+        <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${actStrip(r)}${r.act ? ` <small>${actCount(r, 7)} из 7</small>` : ''}</td>
+        <td class="${r.act && (r.act.last === null || today() - r.act.last >= 3) ? 't-warn' : ''}">${actLastText(r)}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
         ${Object.keys(REPORT_GROUPS).map(g => `<td>${cnt(r, g)}/${tot(g)}</td>`).join('')}
         <td>${r.speak}</td><td>${Object.values(r.games).reduce((a, b) => a + b, 0)}</td>
         <td><button class="t-del" data-code="${r.code}" title="Удалить">✕</button></td></tr>`).join('')}</tbody>
@@ -204,14 +244,18 @@ function pageTeacher() {
       ${Object.keys(REPORT_GROUPS).map(g => `<p><b>${REPORT_GROUPS[g]}:</b> ${cat.filter(c => c.group === g).map(c =>
         `<span class="${r.done.includes(c.key) ? 't-yes' : 't-no'}">${r.done.includes(c.key) ? '✓' : '·'} ${escapeHtml(c.name)}</span>`).join(' ')}</p>`).join('')}
       <p><b>Игры:</b> ${REPORT_GAMES.map(g => `${REPORT_GAME_NAMES[g]} — ${r.games[g]}`).join(', ')}</p>
-      <p><b>Прописи:</b> ${r.trace} букв · <b>Слова:</b> начато ${r.wordsStarted}, выучено ${r.wordsLearned}</p></div>`;
+      <p><b>Прописи:</b> ${r.trace} букв · <b>Слова:</b> начато ${r.wordsStarted}, выучено ${r.wordsLearned}</p>
+      ${r.act ? `<p><b>Дни занятий:</b> за 7 дней — ${actCount(r, 7)}, за 28 дней — ${actCount(r, 28)} · звёзд за неделю: ${r.act.weekStars} · последний раз: ${actLastText(r)}</p>
+        <div class="act-cal">${[...Array(28)].map((_, k) => { const d = r.act.base - 27 + k;
+          return `<span class="${r.act.days.includes(d) ? 'on' : ''}">${dayLabel(d)}</span>`; }).join('')}</div>`
+        : '<p class="t-no">Код старой версии — дни занятий не записаны. Попросите ученика прислать новый код.</p>'}</div>`;
     document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
   });
   const csv = document.getElementById('csv');
   if (csv) csv.onclick = () => {
-    const head = [...(rating ? ['Место'] : []), 'Ученик', 'Дата', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
+    const head = [...(rating ? ['Место'] : []), 'Ученик', 'Дата', 'Дней за 7', 'Дней за 28', 'Последний раз', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
     // «3 из 5», а не «3/5»: Excel превращает дроби в даты
-    const lines = rows.map((r, i) => [...(rating ? [place(i)] : []), r.name, r.date.toLocaleDateString('ru-RU'), r.stars, r.letters, r.wordsLearned,
+    const lines = rows.map((r, i) => [...(rating ? [place(i)] : []), r.name, r.date.toLocaleDateString('ru-RU'), r.act ? actCount(r, 7) : '', r.act ? actCount(r, 28) : '', r.act && r.act.last !== null ? new Date(r.act.last * 864e5).toLocaleDateString('ru-RU', { timeZone: 'UTC' }) : '', r.stars, r.letters, r.wordsLearned,
       ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)} из ${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0)]);
     const text = [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
     const a = document.createElement('a');

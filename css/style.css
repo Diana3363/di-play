@@ -623,3 +623,11 @@ body.board .foot { display: none; }
 .continue .uz { color: inherit; display: inline; font-size: inherit; }
 @media (max-width: 420px) { .mot-lv small { display: none; } }
 .home-sec h2 { flex-wrap: wrap; row-gap: 0; }
+/* Дни занятий в кабинете учителя */
+.act-strip { display: inline-flex; gap: 2px; vertical-align: middle; }
+.act-strip i { width: 9px; height: 16px; border-radius: 3px; background: #e9ecef; display: block; }
+.act-strip i.on { background: var(--green); }
+.t-warn { color: var(--bad); font-weight: 800; }
+.act-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 420px; margin-top: 6px; }
+.act-cal span { text-align: center; font-size: 12px; padding: 5px 0; border-radius: 6px; background: #f1f3f5; color: var(--muted); }
+.act-cal span.on { background: var(--green); color: #fff; font-weight: 800; }
