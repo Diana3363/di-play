@@ -216,7 +216,7 @@ function runQuiz(o) {
     if (q.t === 'gap') {
       const opts = shuffle(q.a.map((a, i) => ({ a, ok: i === q.c })));
       const full = q.q.replace('___', q.a[q.c]);
-      app.innerHTML = top + `<div class="qbox"><p class="gap-q">${q.q.replace('___', '<span class="blank" id="blank">?</span>')}</p></div>
+      app.innerHTML = top + `<div class="qbox">${pic}<p class="gap-q ${q.nospace ? 'word' : ''}">${q.q.replace('___', '<span class="blank" id="blank">?</span>')}</p></div>
         <div class="chips-ans">${opts.map((x, i) => `<button class="ans" data-i="${i}">${x.a}</button>`).join('')}</div>
         <p class="feedback" id="fb"></p>`;
       app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
