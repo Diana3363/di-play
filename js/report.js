@@ -137,7 +137,7 @@ function pageTeacher() {
   const cnt = (r, g) => r.done.filter(k => k.startsWith(g + ':')).length;
   const tot = g => cat.filter(c => c.group === g).length;
   app.innerHTML = header('Для учителя', '#/', "O'qituvchi uchun") +
-    hint('Вставьте коды учеников (можно сразу несколько — каждый с новой строки) и нажмите «Добавить».',
+    hint('Вставьте коды учеников — отчёты (DP1-…) и домашние задания (DH1-…), можно сразу несколько — и нажмите «Добавить».',
       "O'quvchilar kodlarini qo'ying (bir nechtasini — har birini yangi qatordan) va «Qo'shish»ni bosing.") + `
     <div class="panel">
       <textarea id="codes" class="rep-code" rows="4" placeholder="DP1-..."></textarea>
@@ -157,12 +157,16 @@ function pageTeacher() {
     </table></div>
     <div id="detail"></div>
     <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button></div>` : '<p class="note">Пока нет кодов.</p>'}
+    ${hwTeacherSection()}
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
+  hwTeacherBind();
 
   document.getElementById('add').onclick = () => {
     const fb = document.getElementById('fb');
-    const found = document.getElementById('codes').value.match(/DP\d+-[A-Za-z0-9_-]+/g) || [];
-    if (!found.length) { fb.textContent = 'Код не найден. Код начинается с DP1-'; fb.className = 'feedback'; return; }
+    const raw = document.getElementById('codes').value;
+    const found = raw.match(/DP\d+-[A-Za-z0-9_-]+/g) || [];
+    const [hwOk, hwBad, hwN] = hwAcceptCodes(raw);
+    if (!found.length && !hwN) { fb.textContent = 'Код не найден. Коды начинаются с DP1- или DH1-'; fb.className = 'feedback'; return; }
     let cur = teacherLoad(), ok = 0, bad = [];
     for (const code of found) {
       try {
@@ -175,7 +179,8 @@ function pageTeacher() {
     }
     teacherSave(cur); pageTeacher();
     const fb2 = document.getElementById('fb');
-    fb2.textContent = `Добавлено: ${ok}` + (bad.length ? `. Ошибки: ${bad.join('; ')}` : '');
+    bad.push(...hwBad);
+    fb2.textContent = `Добавлено: ${ok + hwOk}` + (bad.length ? `. Ошибки: ${bad.join('; ')}` : '');
     fb2.className = 'feedback' + (bad.length ? '' : ' good');
   };
   app.querySelectorAll('.t-del').forEach(b => b.onclick = () => {

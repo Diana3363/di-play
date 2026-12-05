@@ -198,6 +198,7 @@ function runQuiz(o) {
   function next() {
     if (n >= qs.length) {
       markDone(o.key);
+      recordResult(o.key, correct / qs.length);
       const r = correct / qs.length, stars = r >= 0.8 ? 3 : r >= 0.5 ? 2 : 1;
       app.innerHTML = header(o.title, o.back) + finishScreen(stars, o.again, `Правильно: ${correct} из ${qs.length}`, o.home[0], o.home[1]);
       return;

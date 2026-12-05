@@ -113,7 +113,7 @@ function gameCrossword() {
       speak(p.w);
       const nxt = words.findIndex(w => !w.solved);
       if (nxt < 0) {
-        gamePlayed('crossword');
+        gamePlayed('crossword', Math.max(0, 1 - mistakes / words.length));
         draw(); document.getElementById('fb').textContent = praise(); document.getElementById('fb').className = 'feedback good';
         later(() => { app.innerHTML = header('Кроссворд', '#/games') + finishScreen(mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1, '#/game/crossword', 'Кроссворд решён!'); }, 1400);
         return;
@@ -150,7 +150,7 @@ function gamePuzzle() {
   let r = 0, correct = 0;
   function round() {
     if (r >= ROUNDS) {
-      gamePlayed('puzzle');
+      gamePlayed('puzzle', correct / ROUNDS);
       app.innerHTML = header('Пазл', '#/games') + finishScreen(correct >= 4 ? 3 : correct >= 2 ? 2 : 1, '#/game/puzzle', `Угадано слов: ${correct} из ${ROUNDS}`);
       return;
     }

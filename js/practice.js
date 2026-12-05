@@ -110,7 +110,7 @@ function pageDictation() {
   const norm = s => s.replace(/ё/g, 'е');
   function round() {
     if (r >= ROUNDS) {
-      markDone('write:dictation');
+      markDone('write:dictation'); recordResult('write:dictation', correct / ROUNDS);
       app.innerHTML = header('Диктант', '#/writing') + finishScreen(correct >= 7 ? 3 : correct >= 5 ? 2 : 1, '#/write/dictation', `Без ошибок: ${correct} из ${ROUNDS}`, '#/writing', 'К письму');
       return;
     }
@@ -183,7 +183,7 @@ function pageSentence() {
   let r = 0, correct = 0;
   function round() {
     if (r >= ROUNDS) {
-      markDone('write:sentence');
+      markDone('write:sentence'); recordResult('write:sentence', correct / ROUNDS);
       app.innerHTML = header('Составь предложение', '#/writing') + finishScreen(correct >= 5 ? 3 : correct >= 3 ? 2 : 1, '#/write/sentence', `Сразу правильно: ${correct} из ${ROUNDS}`, '#/writing', 'К письму');
       return;
     }
@@ -235,6 +235,7 @@ function pageSpeaking() {
       <a class="tile t-orange" href="#/speak/syll"><span class="ti">🧩</span><b>Слоги</b><small>Bo'g'inlar</small></a>
       ${THEMES.map((t, i) => `<a class="tile t-${['blue', 'green', 'purple', 'red', 'teal', 'orange'][i % 6]}" href="#/speak/theme-${t.id}"><span class="ti">${t.e}</span><b>${t.name}</b><small>${t.uz}</small></a>`).join('')}
     </div>
+    <a class="lessons-banner" href="#/readcheck"><span>⏱️</span><div><b>Проверка чтения</b><small>Сколько слов в минуту · O'qish tezligi</small></div><i>→</i></a>
     <h2 class="sub">Читаем вслух</h2>
     <div class="tiles">${CONTENT.reading.map((x, i) => `<a class="tile t-${['teal', 'blue', 'orange', 'green', 'purple'][i % 5]}" href="#/speak/read-${x.id}"><span class="ti">${x.e}</span><b>${x.title}</b><small>${x.uz}</small></a>`).join('')}</div>
     <p class="note">🔒 Запись голоса не сохраняется и никуда не отправляется. Она исчезает, когда ты уходишь со страницы.<br>

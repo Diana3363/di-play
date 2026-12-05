@@ -362,3 +362,42 @@ body.ru-only .tile small, body.ru-only .card small, body.ru-only .gram-card .les
 .t-del { background: none; color: var(--muted); font-size: 16px; }
 .t-detail h3 { margin: 0 0 8px; } .t-detail p { margin: 6px 0; line-height: 1.7; }
 .t-yes { color: var(--ok); font-weight: 800; margin-right: 6px; } .t-no { color: #adb5bd; margin-right: 6px; }
+
+/* ---------- Графики прогресса ---------- */
+.chart h3 { margin: 0 0 6px; font-size: 16px; }
+.ch-plot { position: relative; }
+.ch-plot svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ch-grid { stroke: #eee3cf; stroke-width: 1; }
+.ch-ax { font-size: 10px; fill: var(--muted); font-family: inherit; }
+.ch-val { font-size: 12px; font-weight: 900; fill: var(--ink); font-family: inherit; }
+.ch-hit { cursor: pointer; transition: opacity .15s; } .ch-hit.dim { opacity: .45; }
+.ch-tip { position: absolute; transform: translate(-50%, -100%); background: var(--ink); color: #fff; padding: 4px 8px; border-radius: 8px;
+  font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.ch-table summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 6px; }
+.ch-table table { font-size: 13px; margin-top: 4px; } .ch-table td { padding: 2px 10px 2px 0; }
+
+/* ---------- Чтение вслух ---------- */
+.rc-text { font-size: 22px; line-height: 1.9; }
+.rcw { padding: 1px 3px; border-radius: 6px; transition: background .2s; }
+.rcw.ok { background: #d3f9d8; } .rcw.sub { background: #ffe3e3; text-decoration: underline wavy #fa5252; }
+.rcw.miss { background: #f1f3f5; color: #adb5bd; text-decoration: line-through; }
+.rc-bar { display: flex; justify-content: space-between; align-items: center; margin: 10px 4px; }
+.rc-time { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; } .rc-mode { color: var(--muted); font-weight: 800; }
+.rc-stats { margin: 14px 0; } .rc-legend { line-height: 2; }
+.asr-panel { margin-top: 16px; } .asr-toggle { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.asr-toggle input { width: 24px; height: 24px; flex: none; margin-top: 2px; } .asr-toggle small { color: var(--muted); }
+/* ---------- Домашние задания ---------- */
+.hw-banner { background: linear-gradient(135deg, #ff8a5c, #ff5a78); margin-bottom: 12px; }
+.btn-hw { display: block; text-align: center; margin: 0 auto 12px; max-width: 320px; background: #ff5a78; }
+.hw-head h2 { margin: 0 0 4px; } .hw-head p { margin: 6px 0; } .hw-late { color: #e03131; }
+.hw-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.hw-item { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); }
+.hw-item span { font-size: 26px; } .hw-item b { flex: 1; } .hw-item i { font-style: normal; font-weight: 900; color: var(--blue); }
+.hw-item.done { background: #ebfbee; } .hw-item.done i { color: var(--ok); }
+.hw-pick details { background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow); margin-bottom: 8px; }
+.hw-pick summary { font-weight: 900; cursor: pointer; font-size: 17px; }
+.hw-opt { display: flex; gap: 8px; align-items: center; padding: 6px 0; cursor: pointer; } .hw-opt input { width: 20px; height: 20px; }
+.hw-count { font-weight: 800; color: var(--muted); }
+.hw-t h3 { margin: 0 0 8px; } .hw-t h3 small { color: var(--muted); font-weight: 700; }
+.hw-hi { background: #d3f9d8; } .hw-mid { background: #fff3bf; } .hw-lo { background: #ffe3e3; } .hw-no { color: #adb5bd; }
+.small-btn { padding: 6px 12px; font-size: 14px; margin-bottom: 8px; }

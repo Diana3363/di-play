@@ -20,6 +20,9 @@ const UZ_UI = {
   'есть ошибка послушай ещё раз и исправь': "Xato bor. Yana tingla va tuzat.", 'обведи букву полностью': "Harfni to'liq aylantir.",
   'старайся не выходить за линию': 'Chiziqdan chiqmaslikka harakat qil.',
   'нет доступа к микрофону разреши его в браузере': 'Mikrofonga ruxsat yo\'q. Brauzerda ruxsat ber.',
+  'слишком быстро прочитай весь текст и потом нажми стоп': "Juda tez! Butun matnni o'qi, keyin «To'xta»ni bos.",
+  'начать': 'Boshlash', 'копировать': 'Nusxalash', 'отправить': 'Yuborish', 'отправить результат учителю': "Natijani o'qituvchiga yuborish",
+  'к домашнему заданию': 'Uy vazifasiga', 'код скопирован': 'Kod nusxalandi!',
   'молодец': 'Barakalla!', 'отлично': "A'lo!", 'супер': 'Zo\'r!', 'умница': 'Qoyil!', 'правильно': "To'g'ri!",
 };
 const uzKey = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z ]+/g, ' ').replace(/\s+/g, ' ').trim();

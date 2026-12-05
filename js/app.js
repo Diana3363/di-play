@@ -17,7 +17,7 @@ function loadProgress() {
   catch (e) { return { name: '', stars: 0, letters: [], games: {} }; }
 }
 let progress = loadProgress();
-function saveProgress() { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} updateStars(); }
+function saveProgress() { if (typeof snapshotDay === 'function') snapshotDay(); try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} updateStars(); }
 function addStars(n) { progress.stars += n; saveProgress(); }
 function updateStars() { const s = document.getElementById('star-count'); if (s) s.textContent = progress.stars; }
 
@@ -71,6 +71,7 @@ function finishScreen(stars, again, text, back = '#/games', backLabel = 'К иг
     <h2>${text || 'Ты справился!'}</h2>
     <p class="uz">Barakalla!</p>
     ${stars ? `<div class="stars-earned">${'⭐'.repeat(stars)}<span>+${stars}</span></div>` : ''}
+    ${window.__hwReturn ? `<a class="btn btn-hw" href="${window.__hwReturn}">📌 К домашнему заданию</a>` : ''}
     <div class="row">
       <a class="btn" href="${again}" onclick="setTimeout(route,0)">Ещё раз</a>
       <a class="btn btn-light" href="${back}">${backLabel}</a>
@@ -81,12 +82,14 @@ function finishScreen(stars, again, text, back = '#/games', backLabel = 'К иг
 // ---------- Страницы ----------
 function pageHome() {
   const name = progress.name ? `, ${progress.name}` : '';
+  window.__hwReturn = null;
   app.innerHTML = `
     <section class="hero">
       <h1>Привет${name}! 👋</h1>
       <p>Учим русский язык играя.<br><span class="uz">O'ynab rus tilini o'rganamiz.</span></p>
       <button class="btn btn-light install-btn" onclick="installApp()" ${installPrompt ? '' : 'hidden'}>📲 Установить на телефон</button>
     </section>
+    ${hwBanner()}
     <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
     <div class="tiles">
       <a class="tile t-red" href="#/alphabet"><span class="ti">🔤</span><b>Алфавит</b><small>Alifbo</small></a>
@@ -189,6 +192,7 @@ function pageProgress() {
       <div class="stat"><span>📚</span><b>${reviewStats().total}</b><small>слов начато</small></div>
       <div class="stat"><span>🏅</span><b>${reviewStats().learned}</b><small>слов выучено</small></div>
     </div>
+    ${historyPanel()}
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
       `<div class="li"><span>${gname[k]}</span><b>${games[k] || 0} раз</b></div>`).join('')}</div>
@@ -197,6 +201,7 @@ function pageProgress() {
     <p class="note">Результаты хранятся только на этом устройстве.<br><span class="uz">Natijalar faqat shu qurilmada saqlanadi.</span></p>
     <button class="btn btn-light" id="reset">Начать заново</button>`;
   offlineBind();
+  bindCharts(app);
   const inp = document.getElementById('name');
   inp.value = progress.name;
   inp.oninput = () => { progress.name = inp.value.trim(); saveProgress(); };
@@ -204,7 +209,7 @@ function pageProgress() {
     if (confirm('Удалить все звёзды и результаты?')) { progress = { name: '', stars: 0, letters: [], games: {}, done: {}, words: {} }; saveProgress(); pageProgress(); }
   };
 }
-function gamePlayed(k) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); }
+function gamePlayed(k, pct = 1) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); if (typeof recordResult === 'function') recordResult('game:' + k, pct); }
 
 // ---------- Авторы озвучки ----------
 function pageCredits() {
@@ -224,7 +229,7 @@ function gamePictures() {
   const targets = pick(ALL_WORDS, ROUNDS);
   let r = 0, correct = 0, missed = false;
   function round() {
-    if (r >= ROUNDS) { gamePlayed('pictures'); app.innerHTML = header('Найди картинку', '#/games') + finishScreen(correct >= 7 ? 3 : correct >= 5 ? 2 : 1, '#/game/pictures', `Правильно: ${correct} из ${ROUNDS}`); return; }
+    if (r >= ROUNDS) { gamePlayed('pictures', correct / ROUNDS); app.innerHTML = header('Найди картинку', '#/games') + finishScreen(correct >= 7 ? 3 : correct >= 5 ? 2 : 1, '#/game/pictures', `Правильно: ${correct} из ${ROUNDS}`); return; }
     const t = targets[r]; missed = false;
     const opts = shuffle([t, ...pick(ALL_WORDS.filter(w => w.e !== t.e), 3)]);
     app.innerHTML = header('Найди картинку', '#/games', 'Rasmni top') + `
@@ -256,7 +261,7 @@ function gameBuild() {
   const targets = pick(ALL_WORDS.filter(w => w.w.length >= 3 && w.w.length <= 6 && !w.w.includes(' ')), ROUNDS);
   let r = 0, correct = 0;
   function round() {
-    if (r >= ROUNDS) { gamePlayed('build'); app.innerHTML = header('Собери слово', '#/games') + finishScreen(correct >= 5 ? 3 : correct >= 3 ? 2 : 1, '#/game/build', `Собрано слов: ${correct} из ${ROUNDS}`); return; }
+    if (r >= ROUNDS) { gamePlayed('build', correct / ROUNDS); app.innerHTML = header('Собери слово', '#/games') + finishScreen(correct >= 5 ? 3 : correct >= 3 ? 2 : 1, '#/game/build', `Собрано слов: ${correct} из ${ROUNDS}`); return; }
     const t = targets[r];
     const letters = t.w.split('');
     let tiles = shuffle(letters.map((ch, i) => ({ ch, id: i })));
@@ -380,7 +385,7 @@ function gameMemory() {
     if (cards[x].k === cards[y].k && x !== y) {
       els[x].classList.add('done'); els[y].classList.add('done'); matched++;
       document.getElementById('fb').textContent = praise(); document.getElementById('fb').className = 'feedback good';
-      if (matched === PAIRS) { gamePlayed('memory'); later(() => { app.innerHTML = header('Найди пару', '#/games') + finishScreen(moves <= 9 ? 3 : moves <= 13 ? 2 : 1, '#/game/memory', `Ходов: ${moves}`); }, 1000); }
+      if (matched === PAIRS) { gamePlayed('memory', Math.min(1, PAIRS / Math.max(PAIRS, moves - 3))); later(() => { app.innerHTML = header('Найди пару', '#/games') + finishScreen(moves <= 9 ? 3 : moves <= 13 ? 2 : 1, '#/game/memory', `Ходов: ${moves}`); }, 1000); }
     } else {
       lock = true;
       later(() => { els[x].classList.remove('open'); els[y].classList.remove('open'); lock = false; }, 1000);
