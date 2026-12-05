@@ -85,6 +85,7 @@ function pageHome() {
     <section class="hero">
       <h1>Привет${name}! 👋</h1>
       <p>Учим русский язык играя.<br><span class="uz">O'ynab rus tilini o'rganamiz.</span></p>
+      <button class="btn btn-light install-btn" onclick="installApp()" ${installPrompt ? '' : 'hidden'}>📲 Установить на телефон</button>
     </section>
     <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
     <div class="tiles">
@@ -189,8 +190,10 @@ function pageProgress() {
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
       `<div class="li"><span>${gname[k]}</span><b>${games[k] || 0} раз</b></div>`).join('')}</div>
+    ${offlinePanel()}
     <p class="note">Результаты хранятся только на этом устройстве.<br><span class="uz">Natijalar faqat shu qurilmada saqlanadi.</span></p>
     <button class="btn btn-light" id="reset">Начать заново</button>`;
+  offlineBind();
   const inp = document.getElementById('name');
   inp.value = progress.name;
   inp.oninput = () => { progress.name = inp.value.trim(); saveProgress(); };

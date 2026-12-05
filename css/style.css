@@ -298,3 +298,12 @@ body { overflow-x: hidden; }
 .rv-card .emoji { font-size: 96px; line-height: 1.1; } .rv-card b { font-size: 34px; font-weight: 900; }
 .rv-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .rv-words .rv-w { font-size: 22px; font-weight: 800; padding: 16px 6px; height: auto; aspect-ratio: auto; }
+
+/* ---------- Офлайн ---------- */
+.offline-bar { margin: 0; padding: 8px 12px; text-align: center; background: #2b2d42; color: #fff; font-weight: 800; font-size: 14px; }
+.offline-bar .uz { color: #ffd8a8; }
+.offline-panel p { margin: 0 0 10px; }
+.offline-panel .progress-bar { margin: 6px 0 8px; }
+.dl-status { font-weight: 800; color: var(--muted); }
+.hero .install-btn { margin-top: 10px; }
+[hidden] { display: none !important; }
