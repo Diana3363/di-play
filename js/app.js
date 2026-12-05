@@ -170,12 +170,14 @@ function pageGames() {
       <a class="tile t-orange" href="#/game/build"><span class="ti">🔠</span><b>Собери слово</b><small>So'zni yig'</small></a>
       <a class="tile t-green" href="#/game/fillword"><span class="ti">🔎</span><b>Филворд</b><small>So'z qidir</small></a>
       <a class="tile t-purple" href="#/game/memory"><span class="ti">🃏</span><b>Найди пару</b><small>Juftini top</small></a>
+      <a class="tile t-red" href="#/game/crossword"><span class="ti">✏️</span><b>Кроссворд</b><small>Krossvord</small></a>
+      <a class="tile t-teal" href="#/game/puzzle"><span class="ti">🧩</span><b>Пазл</b><small>Boshqotirma</small></a>
     </div>`;
 }
 
 function pageProgress() {
   const games = progress.games;
-  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару' };
+  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл' };
   app.innerHTML = header('Мои успехи', '#/', 'Natijalarim') + `
     <div class="panel">
       <label for="name">Как тебя зовут? <span class="uz">Isming nima?</span></label>
@@ -394,7 +396,7 @@ function route() {
   const routes = {
     '': pageHome, alphabet: pageAlphabet, letter: () => pageLetter(arg), syllables: pageSyllables,
     words: pageWords, credits: pageCredits, theme: () => pageTheme(arg), games: pageGames, progress: pageProgress,
-    game: () => ({ pictures: gamePictures, build: gameBuild, fillword: gameFillword, memory: gameMemory }[arg] || pageGames)(),
+    game: () => ({ pictures: gamePictures, build: gameBuild, fillword: gameFillword, memory: gameMemory, crossword: gameCrossword, puzzle: gamePuzzle }[arg] || pageGames)(),
   };
   if (!routes[p] && typeof EXTRA_ROUTES !== 'undefined' && EXTRA_ROUTES[p]) EXTRA_ROUTES[p](arg);
   else (routes[p] || pageHome)();
