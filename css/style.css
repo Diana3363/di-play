@@ -170,5 +170,11 @@ mark { background: none; color: var(--red); text-decoration: underline; }
   .letter-big { font-size: 96px; } .letter-big small { font-size: 64px; }
   .word-card .w { font-size: 26px; } .word-card .emoji { font-size: 44px; }
   .slot, .ltile { width: 44px; height: 54px; font-size: 26px; }
-  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { padding: 14px 6px; }
+  .tile b { font-size: 17px; overflow-wrap: anywhere; }
+  .options { gap: 10px; }
+  .opt { font-size: 56px; }
 }
+body { overflow-x: hidden; }
+.tile, .card, .sw { min-width: 0; }
