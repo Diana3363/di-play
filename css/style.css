@@ -282,3 +282,19 @@ body { overflow-x: hidden; }
 
 .gap-q.word { font-size: 44px; letter-spacing: 2px; }
 .gap-q.word .blank { min-width: 36px; padding: 0 2px; }
+
+/* ---------- Повторение слов ---------- */
+.rv-tile { position: relative; }
+.rv-badge { position: absolute; top: 8px; right: 10px; background: #ff5a5f; color: #fff; border-radius: 999px; min-width: 28px; height: 28px; padding: 0 8px; display: grid; place-items: center; font-style: normal; font-weight: 900; box-shadow: var(--shadow); }
+.rv-hero { background: #fff; border-radius: 24px; padding: 20px; text-align: center; box-shadow: var(--shadow); margin-bottom: 16px; }
+.rv-hero h2 { margin: 6px 0 2px; }
+.rv-hero .btn { margin-top: 12px; }
+.rv-boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
+.rv-box { border-radius: 14px; padding: 10px 2px; text-align: center; color: #fff; display: flex; flex-direction: column; }
+.rv-box b { font-size: 22px; font-weight: 900; } .rv-box small { font-size: 11px; opacity: .95; }
+.rv-b0 { background: #b8b8c8; } .rv-b1 { background: #ff8a65; } .rv-b2 { background: #ffb74d; }
+.rv-b3 { background: #4fc3f7; } .rv-b4 { background: #81c784; } .rv-b5 { background: #43a047; }
+.rv-card { background: #fff; border-radius: 24px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 12px auto; max-width: 360px; }
+.rv-card .emoji { font-size: 96px; line-height: 1.1; } .rv-card b { font-size: 34px; font-weight: 900; }
+.rv-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rv-words .rv-w { font-size: 22px; font-weight: 800; padding: 16px 6px; height: auto; aspect-ratio: auto; }

@@ -98,6 +98,7 @@ function pageHome() {
       <a class="tile t-purple" href="#/speaking"><span class="ti">🎙️</span><b>Говорим</b><small>Gapiramiz</small></a>
       <a class="tile t-green" href="#/grammar"><span class="ti">✍️</span><b>Грамматика</b><small>Grammatika</small></a>
       <a class="tile t-blue" href="#/games"><span class="ti">🎮</span><b>Игры</b><small>O'yinlar</small></a>
+      <a class="tile t-teal rv-tile" href="#/review"><span class="ti">🧠</span><b>Повторение</b><small>Takrorlash</small>${reviewDue().length ? `<i class="rv-badge">${reviewDue().length}</i>` : ''}</a>
       <a class="tile t-red" href="#/progress"><span class="ti">🏅</span><b>Мои успехи</b><small>Natijalarim</small></a>
     </div>`;
 }
@@ -158,7 +159,7 @@ function pageTheme(id) {
     hint('Нажми на картинку и повтори слово.', "Rasmni bos va so'zni takrorla.") +
     `<div class="cards">${t.words.map(w =>
       `<button class="card" data-w="${w.w}"><span class="emoji">${w.e}</span><b>${w.w}</b><small>${w.uz}</small></button>`).join('')}</div>`;
-  app.querySelectorAll('.card').forEach(b => b.onclick = () => { speak(b.dataset.w); b.classList.add('pop'); later(() => b.classList.remove('pop'), 300); });
+  app.querySelectorAll('.card').forEach(b => b.onclick = () => { speak(b.dataset.w); reviewSeen(b.dataset.w); b.classList.add('pop'); later(() => b.classList.remove('pop'), 300); });
 }
 
 function pageGames() {
@@ -182,6 +183,8 @@ function pageProgress() {
     <div class="stats">
       <div class="stat"><span>⭐</span><b>${progress.stars}</b><small>звёзд</small></div>
       <div class="stat"><span>🔤</span><b>${progress.letters.length} / ${ALPHABET.length}</b><small>букв изучено</small></div>
+      <div class="stat"><span>📚</span><b>${reviewStats().total}</b><small>слов начато</small></div>
+      <div class="stat"><span>🏅</span><b>${reviewStats().learned}</b><small>слов выучено</small></div>
     </div>
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
@@ -192,7 +195,7 @@ function pageProgress() {
   inp.value = progress.name;
   inp.oninput = () => { progress.name = inp.value.trim(); saveProgress(); };
   document.getElementById('reset').onclick = () => {
-    if (confirm('Удалить все звёзды и результаты?')) { progress = { name: '', stars: 0, letters: [], games: {} }; saveProgress(); pageProgress(); }
+    if (confirm('Удалить все звёзды и результаты?')) { progress = { name: '', stars: 0, letters: [], games: {}, done: {}, words: {} }; saveProgress(); pageProgress(); }
   };
 }
 function gamePlayed(k) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); }
@@ -228,7 +231,7 @@ function gamePictures() {
     app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const fb = document.getElementById('fb');
       if (b.dataset.e === t.e) {
-        b.classList.add('ok'); if (!missed) correct++;
+        b.classList.add('ok'); if (!missed) correct++; reviewMark(t.w, !missed);
         fb.textContent = praise(); fb.className = 'feedback good';
         app.querySelectorAll('.opt').forEach(x => x.disabled = true);
         r++; later(round, 900);
@@ -274,7 +277,7 @@ function gameBuild() {
       if (slots.includes(null)) return;
       const fb = document.getElementById('fb');
       if (slots.map(s => s.ch).join('') === t.w) {
-        if (mistakes === 0) correct++;
+        if (mistakes === 0) correct++; reviewMark(t.w, mistakes === 0);
         app.querySelectorAll('.slot').forEach(s => s.classList.add('ok'));
         fb.textContent = praise(); fb.className = 'feedback good';
         speak(t.w); r++; later(round, 1300);
