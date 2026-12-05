@@ -30,6 +30,25 @@ for d in c['dialogs']:
     add_qs(d['questions'])
 for g in c.get('grammar', []): add_qs(g['items'])
 for t in ('Верно', 'Неверно'): add(t)
+x = c.get('extra', {})
+for s in x.get('examples', {}).values(): add(s)
+for w, d in x.get('riddles', []): add(d)
+for pair in x.get('antonyms', []) + x.get('synonyms', []):
+    for w in pair: add(w)
+for plan in x.get('retell', {}).values():
+    for e, t, k in plan: add(t)
+for v in x.get('closedVowels', []):
+    for k in x.get('closedCons', []): add((v + k).lower())
+for w, e in x.get('closedWords', []): add(w)
+for t in x.get('copy', []): add(t)
+for st in x.get('compose', []):
+    for fr, opts in st['frames']:
+        if opts:
+            for o in opts: add(fr.replace('___', o))
+        else: add(fr)
+for pic in x.get('coloring', []):
+    for pid, name, task, col in pic['parts']: add(name); add(task)
+for col in x.get('colors', {}): add(col)
 
 out = os.path.join(site, 'audio', 'sentences'); os.makedirs(out, exist_ok=True)
 imp = torch.package.PackageImporter(model_path)

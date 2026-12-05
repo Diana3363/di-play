@@ -148,24 +148,35 @@ function pageSyllables() {
     ${hint('Нажми на каждый слог, потом на картинку.', "Har bir bo'g'inni, keyin rasmni bos.")}
     <div class="syll-words">${SYLL_WORDS.map(w => `
       <div class="sw">${w.s.map(s => `<button class="syll small" data-s="${s}">${s.toUpperCase()}</button>`).join('<span class="dash">-</span>')}
-      <button class="sw-pic" data-s="${w.s.join('')}">${w.e}</button></div>`).join('')}</div>`;
+      <button class="sw-pic" data-s="${w.s.join('')}">${w.e}</button></div>`).join('')}</div>
+    ${typeof syllExtra === 'function' ? syllExtra() : ''}`;
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => speak(b.dataset.s, 0.7));
 }
 
 function pageWords() {
   app.innerHTML = header('Слова', '#/', "So'zlar") +
     hint('Выбери тему.', 'Mavzuni tanla.') +
-    `<div class="tiles">${THEMES.map((t, i) =>
+    `<div class="w-tools">
+      <a class="wt" href="#/riddles"><span>🕵️</span><b>Угадай слово</b><small>So'zni top</small></a>
+      <a class="wt" href="#/pairs/ant"><span>↔️</span><b>Слова-наоборот</b><small>Antonimlar</small></a>
+      <a class="wt" href="#/pairs/syn"><span>🤝</span><b>Похожие слова</b><small>Sinonimlar</small></a>
+      <a class="wt" href="#/wordmap"><span>🗺️</span><b>Карта слов</b><small>So'zlar xaritasi</small></a>
+      <a class="wt" href="#/mywords"><span>✅</span><b>Мои слова</b><small>Mening so'zlarim</small></a>
+    </div>
+    <div class="tiles">${THEMES.map((t, i) =>
       `<a class="tile t-${['red', 'orange', 'green', 'blue', 'purple', 'teal'][i % 6]}" href="#/theme/${t.id}"><span class="ti">${t.e}</span><b>${t.name}</b><small>${t.uz}</small></a>`).join('')}</div>`;
 }
 
 function pageTheme(id) {
   const t = THEMES.find(x => x.id === id) || THEMES[0];
   app.innerHTML = header(t.name, '#/words', t.uz) +
-    hint('Нажми на картинку и повтори слово.', "Rasmni bos va so'zni takrorla.") +
-    `<div class="cards">${t.words.map(w =>
-      `<button class="card" data-w="${w.w}"><span class="emoji">${w.e}</span><b>${w.w}</b><small>${w.uz}</small></button>`).join('')}</div>`;
-  app.querySelectorAll('.card').forEach(b => b.onclick = () => { speak(b.dataset.w); reviewSeen(b.dataset.w); b.classList.add('pop'); later(() => b.classList.remove('pop'), 300); });
+    hint('Нажми на картинку, послушай слово и пример.', "Rasmni bos, so'z va misolni tingla.") +
+    `<div class="ex-bar" id="ex" hidden></div>
+    <div class="cards">${t.words.map(w =>
+      `<button class="card" data-w="${w.w}"><span class="emoji">${w.e}</span><b>${w.w}</b><small>${w.uz}</small></button>`).join('')}</div>
+    <div class="row"><a class="btn btn-light" href="#/wordmap/${t.id}">🗺️ Карта слов</a><a class="btn btn-light" href="#/mywords">✅ Мои слова</a></div>`;
+  const ex = document.getElementById('ex');
+  app.querySelectorAll('.card').forEach(b => b.onclick = () => { const it = t.words.find(x => x.w === b.dataset.w); if (typeof showExample === 'function') showExample(ex, it); else speak(b.dataset.w); reviewSeen(b.dataset.w); b.classList.add('pop'); later(() => b.classList.remove('pop'), 300); });
 }
 
 function pageGames() {
@@ -177,12 +188,15 @@ function pageGames() {
       <a class="tile t-purple" href="#/game/memory"><span class="ti">🃏</span><b>Найди пару</b><small>Juftini top</small></a>
       <a class="tile t-red" href="#/game/crossword"><span class="ti">✏️</span><b>Кроссворд</b><small>Krossvord</small></a>
       <a class="tile t-teal" href="#/game/puzzle"><span class="ti">🧩</span><b>Пазл</b><small>Boshqotirma</small></a>
+      <a class="tile t-orange" href="#/color"><span class="ti">🎨</span><b>Раскраски</b><small>Bo'yash</small></a>
+      <a class="tile t-green" href="#/riddles"><span class="ti">🕵️</span><b>Угадай слово</b><small>So'zni top</small></a>
+      <a class="tile t-blue" href="#/vowels"><span class="ti">🔴</span><b>Гласная или согласная</b><small>Unli yoki undosh</small></a>
     </div>`;
 }
 
 function pageProgress() {
   const games = progress.games;
-  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл' };
+  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл', vowels: 'Гласная или согласная' };
   app.innerHTML = header('Мои успехи', '#/', 'Natijalarim') + `
     <div class="panel">
       <label for="name">Как тебя зовут? <span class="uz">Isming nima?</span></label>

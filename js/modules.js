@@ -82,7 +82,7 @@ function storyPage(item, kind) {
         <div class="speeds">${[0.75, 1, 1.25].map(r => `<button class="speed ${r === 1 ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}</div>
       </div>
       <div class="story ${isBook ? 'book' : 'read'}">${item.lines.map((l, i) => `<button class="sent" data-i="${i}">${l}</button>`).join(' ')}</div>
-      <div class="row"><button class="btn" id="quiz">Ответить на вопросы ❓</button></div>`;
+      <div class="row"><button class="btn" id="quiz">Ответить на вопросы ❓</button>${isBook && CONTENT.extra && CONTENT.extra.retell[item.id] ? `<a class="btn btn-light" href="#/retell/${item.id}">🗣️ Перескажи</a>` : ''}</div>`;
   const sents = [...app.querySelectorAll('.sent')];
   const playBtn = document.getElementById('play');
   const mark = i => sents.forEach((s, k) => s.classList.toggle('active', k === i));

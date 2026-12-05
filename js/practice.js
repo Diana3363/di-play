@@ -9,6 +9,8 @@ function pageWriting() {
       <a class="tile t-orange" href="#/write/letter"><span class="ti">🔡</span><b>Вставь букву</b><small>Harfni qo'y</small></a>
       <a class="tile t-green" href="#/write/dictation"><span class="ti">🎧</span><b>Диктант</b><small>Diktant</small></a>
       <a class="tile t-purple" href="#/write/sentence"><span class="ti">🧱</span><b>Составь предложение</b><small>Gap tuz</small></a>
+      <a class="tile t-teal" href="#/copy"><span class="ti">📓</span><b>Списывание</b><small>Ko'chirib yozish</small></a>
+      <a class="tile t-red" href="#/compose"><span class="ti">📝</span><b>Составь рассказ</b><small>Hikoya tuz</small></a>
     </div>`;
 }
 
