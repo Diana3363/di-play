@@ -36,9 +36,15 @@ function pageTrace(start) {
     // трафарет буквы
     const guide = document.createElement('canvas'); guide.width = W; guide.height = H;
     const g = guide.getContext('2d');
-    g.font = '900 300px Nunito, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#000'; g.fillText(text, W / 2, H / 2 + 10);
-    const mask = g.getImageData(0, 0, W, H).data;
+    let mask;
+    function paintGuide() {
+      let size = 300;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000';
+      do { g.font = `900 ${size}px Nunito, system-ui, sans-serif`; size -= 10; } while (g.measureText(text).width > W * 0.9 && size > 120);
+      g.clearRect(0, 0, W, H); g.fillText(text, W / 2, H / 2 + 10);
+      mask = g.getImageData(0, 0, W, H).data;
+    }
+    paintGuide();
     const ink = document.createElement('canvas'); ink.width = W; ink.height = H;
     const k = ink.getContext('2d');
     k.lineCap = 'round'; k.lineJoin = 'round'; k.lineWidth = 26; k.strokeStyle = '#4dabf7';
@@ -47,7 +53,7 @@ function pageTrace(start) {
       ctx.globalAlpha = 0.18; ctx.drawImage(guide, 0, 0); ctx.globalAlpha = 1;
       ctx.drawImage(ink, 0, 0);
     }
-    document.fonts && document.fonts.ready.then(() => { g.clearRect(0, 0, W, H); g.fillText(text, W / 2, H / 2 + 10); render(); });
+    document.fonts && document.fonts.ready.then(() => { paintGuide(); render(); });
     render();
     let drawing = false, last = null;
     const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
@@ -149,6 +155,16 @@ function pageDictation() {
       document.getElementById('typed').innerHTML = typed || '<span class="ph">напиши слово</span>';
     }
     draw(); later(() => speak(w.w), 300);
+    const myGen = pageGen;
+    const onKey = e => {
+      if (myGen !== pageGen || !document.querySelector('.kbd')) { document.removeEventListener('keydown', onKey); return; }
+      const k = e.key.toLowerCase();
+      if (k === 'backspace') { e.preventDefault(); press('⌫'); }
+      else if (k === 'enter') { e.preventDefault(); press('✓'); }
+      else if (/^[а-яё]$/.test(k)) press(k);
+    };
+    document.removeEventListener('keydown', window.__dictKey || (() => {}));
+    window.__dictKey = onKey; document.addEventListener('keydown', onKey);
   }
   round();
 }
@@ -234,10 +250,11 @@ let recStream = null;
 function stopRec() { if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
 function pageSpeak(id) {
   const set = speakItems(id || 'syll');
-  let i = 0, recorder = null, myUrl = null;
+  let i = 0, recorder = null, myUrl = null, stopTimer = null, confirmed = 0;
   const canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   function draw() {
     const it = set.items[i];
+    if (recorder && recorder.state === 'recording') recorder.stop();
     if (myUrl) { URL.revokeObjectURL(myUrl); myUrl = null; }
     app.innerHTML = header(set.title, '#/speaking', 'Gapiramiz') + `
       <div class="progress-bar"><i style="width:${i / set.items.length * 100}%"></i></div>
@@ -267,22 +284,29 @@ function pageSpeak(id) {
       try { recStream = recStream || await navigator.mediaDevices.getUserMedia({ audio: true }); }
       catch (e) { const fb = document.getElementById('fb'); fb.textContent = 'Нет доступа к микрофону. Разреши его в браузере.'; return; }
       const chunks = [];
+      const myGen = pageGen, myItem = i;
+      const mine = document.getElementById('mine'), self = document.getElementById('self');
       recorder = new MediaRecorder(recStream);
       recorder.ondataavailable = e => chunks.push(e.data);
-      recorder.onstop = () => {
+      const rec = recorder;
+      rec.onstop = () => {
+        clearTimeout(stopTimer);
         recBtn.classList.remove('on'); recBtn.innerHTML = '<span>🎙️</span>2. Скажи';
-        myUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
-        const mine = document.getElementById('mine'); mine.disabled = false;
+        if (myGen !== pageGen || myItem !== i || !mine.isConnected) return;
+        myUrl = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
+        mine.disabled = false;
         new Audio(myUrl).play();
-        document.getElementById('self').hidden = false;
+        self.hidden = false;
       };
       recorder.start();
       recBtn.classList.add('on'); recBtn.innerHTML = '<span>⏹️</span>Стоп';
-      later(() => { if (recorder && recorder.state === 'recording') recorder.stop(); }, it.t.length > 20 ? 12000 : 5000);
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, it.t.length > 20 ? 12000 : 5000);
     };
     document.getElementById('mine').onclick = () => { if (myUrl) new Audio(myUrl).play(); };
     document.getElementById('good').onclick = () => {
       const key = 'speak:' + id + ':' + i;
+      confirmed++;
       if (!isDone(key)) { markDone(key); addStars(1); }
       const fb = document.getElementById('fb'); fb.textContent = praise() + ' ⭐'; fb.className = 'feedback good';
       later(next, 900);
@@ -294,7 +318,7 @@ function pageSpeak(id) {
   }
   function next() {
     if (i < set.items.length - 1) { i++; draw(); }
-    else { stopRec(); app.innerHTML = header(set.title, '#/speaking') + finishScreen(2, '#/speak/' + id, 'Ты хорошо говоришь!', '#/speaking', 'К говорению'); }
+    else { stopRec(); app.innerHTML = header(set.title, '#/speaking') + finishScreen(confirmed ? Math.min(3, 1 + Math.floor(confirmed / 4)) : 0, '#/speak/' + id, confirmed ? 'Ты хорошо говоришь!' : 'Попробуй сказать слова вслух!', '#/speaking', 'К говорению'); }
   }
   draw();
 }

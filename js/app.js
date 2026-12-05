@@ -67,10 +67,10 @@ function praise() { return pick(['Молодец!', 'Отлично!', 'Супе
 function finishScreen(stars, again, text, back = '#/games', backLabel = 'К играм') {
   addStars(stars);
   return `<div class="finish">
-    <div class="big-emoji">🏆</div>
+    <div class="big-emoji">${stars ? '🏆' : '🎙️'}</div>
     <h2>${text || 'Ты справился!'}</h2>
     <p class="uz">Barakalla!</p>
-    <div class="stars-earned">${'⭐'.repeat(stars)}<span>+${stars}</span></div>
+    ${stars ? `<div class="stars-earned">${'⭐'.repeat(stars)}<span>+${stars}</span></div>` : ''}
     <div class="row">
       <a class="btn" href="${again}" onclick="setTimeout(route,0)">Ещё раз</a>
       <a class="btn btn-light" href="${back}">${backLabel}</a>
