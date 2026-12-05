@@ -133,6 +133,11 @@ function pageTeacher() {
   const list = teacherLoad();
   const rows = list.map(code => { try { return { code, ...readReportCode(code) }; } catch (e) { return null; } }).filter(Boolean)
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  // Рейтинг класса: по умолчанию выключен (дети видят только свой прогресс). Включает учитель.
+  let rating = false; try { rating = !!localStorage.getItem('diplay-teacher-rating'); } catch (e) {}
+  if (rating) rows.sort((a, b) => b.stars - a.stars || b.wordsLearned - a.wordsLearned || a.name.localeCompare(b.name, 'ru'));
+  const place = i => i > 0 && rows[i].stars === rows[i - 1].stars && rows[i].wordsLearned === rows[i - 1].wordsLearned ? place(i - 1) : i + 1;
+  const medal = n => ['🥇', '🥈', '🥉'][n - 1] || n;
   const cat = reportCatalog();
   const cnt = (r, g) => r.done.filter(k => k.startsWith(g + ':')).length;
   const tot = g => cat.filter(c => c.group === g).length;
@@ -144,11 +149,13 @@ function pageTeacher() {
       <div class="row"><button class="btn" id="add">➕ Добавить</button></div>
       <p class="feedback" id="fb"></p>
     </div>
+    ${rows.length > 1 ? `<label class="panel rating-sw"><input type="checkbox" id="rating" ${rating ? 'checked' : ''}><span><b>🏆 Рейтинг класса</b>
+      <small>Места по звёздам и выученным словам. Видит только учитель на этом устройстве. Сравнивать детей вслух не советуем — хвалите каждого за личный рост.</small></span></label>` : ''}
     <h2 class="sub">Мой класс: ${rows.length} ${rows.length === 1 ? 'ученик' : rows.length >= 2 && rows.length <= 4 ? 'ученика' : 'учеников'}</h2>
     ${rows.length ? `<div class="t-wrap"><table class="t-table">
-      <thead><tr><th>Ученик</th><th>Дата</th><th>⭐</th><th>Буквы</th><th>Слова</th>
+      <thead><tr>${rating ? '<th>Место</th>' : ''}<th>Ученик</th><th>Дата</th><th>⭐</th><th>Буквы</th><th>Слова</th>
         ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th></th></tr></thead>
-      <tbody>${rows.map((r, i) => `<tr>
+      <tbody>${rows.map((r, i) => `<tr>${rating ? `<td class="t-place">${medal(place(i))}</td>` : ''}
         <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>
         <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
         ${Object.keys(REPORT_GROUPS).map(g => `<td>${cnt(r, g)}/${tot(g)}</td>`).join('')}
@@ -162,6 +169,8 @@ function pageTeacher() {
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
   hwTeacherBind();
   testTeacherBind();
+  const rs = document.getElementById('rating');
+  if (rs) rs.onchange = () => { try { rs.checked ? localStorage.setItem('diplay-teacher-rating', '1') : localStorage.removeItem('diplay-teacher-rating'); } catch (e) {} pageTeacher(); };
 
   document.getElementById('add').onclick = () => {
     const fb = document.getElementById('fb');

@@ -421,6 +421,8 @@ const AUDIO_FILES = {
 "в каком городе регистан?": "audio/sentences/d7dde2f80f30.mp3",
 "верно": "audio/sentences/4e4bd4c8f346.mp3",
 "неверно": "audio/sentences/f9c6bc96b087.mp3",
+"какую букву ты слышишь?": "audio/sentences/ef721339d10a.mp3",
+"какое слово ты слышишь?": "audio/sentences/a6f43a856a71.mp3",
 "кошка пьёт молоко.": "audio/sentences/7093d3fceecf.mp3",
 "собака охраняет дом.": "audio/sentences/b87056a7a8ab.mp3",
 "корова даёт молоко.": "audio/sentences/eeb889e13304.mp3",

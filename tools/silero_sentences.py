@@ -29,7 +29,7 @@ for d in c['dialogs']:
     for l in d['lines']: add(l['t'], 'aidar' if l['v'] == 'm' else 'xenia', l.get('say'))
     add_qs(d['questions'])
 for g in c.get('grammar', []): add_qs(g['items'])
-for t in ('Верно', 'Неверно'): add(t)
+for t in ('Верно', 'Неверно', 'Какую букву ты слышишь?', 'Какое слово ты слышишь?'): add(t)
 x = c.get('extra', {})
 for s in x.get('examples', {}).values(): add(s)
 for w, d in x.get('riddles', []): add(d)

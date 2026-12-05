@@ -81,6 +81,7 @@ function finishScreen(stars, again, text, back = '#/games', backLabel = 'К иг
 
 // ---------- Страницы ----------
 function pageHome() {
+  if (typeof needStart === 'function' && needStart()) return pageStart();
   const name = progress.name ? `, ${progress.name}` : '';
   window.__hwReturn = null;
   app.innerHTML = `
@@ -90,7 +91,7 @@ function pageHome() {
       <button class="btn btn-light install-btn" onclick="installApp()" ${installPrompt ? '' : 'hidden'}>📲 Установить на телефон</button>
     </section>
     ${motivationStrip()}
-    ${hwBanner()}${testBanner()}
+    ${typeof roleBanner === 'function' ? roleBanner() : ''}${hwBanner()}${testBanner()}
     <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
     <div class="tiles">
       <a class="tile t-red" href="#/alphabet"><span class="ti">🔤</span><b>Алфавит</b><small>Alifbo</small></a>
@@ -213,6 +214,7 @@ function pageProgress() {
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
       `<div class="li"><span>${gname[k]}</span><b>${games[k] || 0} раз</b></div>`).join('')}</div>
+    <a class="lessons-banner diag-banner" href="#/diag"><span>🧭</span><div><b>Входной тест</b><small>${progress.diag ? 'Результат: ' + Math.round(progress.diag.total * 100) + '%' : 'С чего начать?'} · Kirish testi</small></div><i>→</i></a>
     <a class="lessons-banner rep-banner" href="#/report"><span>📝</span><div><b>Отчёт для учителя</b><small>O'qituvchi uchun hisobot</small></div><i>→</i></a>
     ${offlinePanel()}
     <p class="note">Результаты хранятся только на этом устройстве.<br><span class="uz">Natijalar faqat shu qurilmada saqlanadi.</span></p>

@@ -193,10 +193,12 @@ function pageDialog(id) {
 function runQuiz(o) {
   const qs = o.questions;
   let n = 0, correct = 0;
+  const res = [];   // верно ли с первой попытки — по каждому вопросу
   const myGen = pageGen;
   const say = async (...texts) => { const id = ++seqId; for (const t of texts) { if (id !== seqId || myGen !== pageGen) return; if (!(await playText(t))) return; await wait(250); } };
   function next() {
     if (n >= qs.length) {
+      if (o.onDone) { o.onDone(res); return; }
       if (!o.noSave) { markDone(o.key); recordResult(o.key, correct / qs.length); }
       const r = correct / qs.length, stars = r >= 0.8 ? 3 : r >= 0.5 ? 2 : 1;
       app.innerHTML = header(o.title, o.back) + finishScreen(stars, o.again, `Правильно: ${correct} из ${qs.length}`, o.home[0], o.home[1]);
@@ -204,13 +206,13 @@ function runQuiz(o) {
     }
     const q = qs[n];
     let missed = false;
-    const done = () => { if (!missed) correct++; n++; later(next, 1000); };
+    const done = () => { res.push(!missed); if (!missed) correct++; n++; later(next, 1000); };
     const fb = (ok, msg) => { const f = document.getElementById('fb'); f.textContent = msg; f.className = 'feedback' + (ok ? ' good' : ''); };
     const top = header(o.title, o.back, o.uz) + `<div class="progress-bar"><i style="width:${n / qs.length * 100}%"></i></div>` +
       (o.rule ? `<details class="rule"${n === 0 ? ' open' : ''}><summary>💡 Правило · Qoida</summary><p>${o.rule[0]}<br><span class="uz">${o.rule[1]}</span></p></details>` : '');
     const pic = q.e ? `<div class="qpic">${q.e}</div>` : '';
     const listenBtn = q.s ? `<button class="listen-big" id="listen">🔊 <span>Послушай</span></button>` : '';
-    const qText = q.q ? `<button class="qtext" id="qsay">${q.q} <span>🔊</span></button>` : '';
+    const qText = q.q ? (q.mute ? `<p class="qtext">${q.q}</p>` : `<button class="qtext" id="qsay">${q.q} <span>🔊</span></button>`) : '';
     const replay = o.replay ? `<button class="btn btn-light small-btn" id="replay">🔁 Послушать диалог ещё раз</button>` : '';
 
     if (q.t === 'gap') {
@@ -224,7 +226,7 @@ function runQuiz(o) {
         if (x.ok) {
           const bl = document.getElementById('blank'); bl.textContent = x.a; bl.classList.add('filled');
           b.classList.add('ok'); app.querySelectorAll('[data-i]').forEach(y => y.disabled = true); fb(true, praise());
-          playText(full); if (!missed) correct++; n++; later(next, 1800);
+          playText(full); res.push(!missed); if (!missed) correct++; n++; later(next, 1800);
         } else { missed = true; b.classList.add('bad'); b.disabled = true; fb(false, 'Попробуй ещё раз'); }
       });
       return;
@@ -274,7 +276,7 @@ function runQuiz(o) {
       const r = document.getElementById('replay'); if (r) r.onclick = () => say(...o.replay);
     }
     bindCommon();
-    if (q.s && q.q) say(q.s, q.q); else if (q.s) say(q.s); else if (q.q) say(q.q);
+    if (q.mute) { if (q.s) say(q.s); } else if (q.s && q.q) say(q.s, q.q); else if (q.s) say(q.s); else if (q.q) say(q.q);
   }
   next();
 }
