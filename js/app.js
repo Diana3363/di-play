@@ -192,6 +192,7 @@ function pageProgress() {
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
       `<div class="li"><span>${gname[k]}</span><b>${games[k] || 0} раз</b></div>`).join('')}</div>
+    <a class="lessons-banner rep-banner" href="#/report"><span>📝</span><div><b>Отчёт для учителя</b><small>O'qituvchi uchun hisobot</small></div><i>→</i></a>
     ${offlinePanel()}
     <p class="note">Результаты хранятся только на этом устройстве.<br><span class="uz">Natijalar faqat shu qurilmada saqlanadi.</span></p>
     <button class="btn btn-light" id="reset">Начать заново</button>`;

@@ -345,3 +345,20 @@ body.ru-only .tile small, body.ru-only .card small, body.ru-only .gram-card .les
 .pz.done { background: var(--green); }
 .center { text-align: center; }
 .pz-words { max-width: 460px; margin: 0 auto; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- Отчёт и страница учителя ---------- */
+.rep-banner { margin: 16px 0; }
+.report .rep-name { font-size: 18px; margin: 0 0 10px; }
+.rep-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.rep-chips span { background: #fff3d6; border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: 14px; }
+.rep-code { width: 100%; box-sizing: border-box; font: 700 15px/1.4 ui-monospace, Consolas, monospace; padding: 10px; border-radius: 12px;
+  border: 2px solid #ffd8a8; background: #fffdf8; word-break: break-all; resize: vertical; margin-bottom: 10px; }
+.t-wrap { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.t-table { border-collapse: collapse; width: 100%; font-size: 14px; white-space: nowrap; }
+.t-table th, .t-table td { padding: 8px 10px; border-bottom: 1px solid #f1e6d2; text-align: center; }
+.t-table th { background: #fff3d6; font-weight: 900; position: sticky; top: 0; }
+.t-table td:first-child, .t-table th:first-child { text-align: left; }
+.t-name { background: none; font-weight: 900; color: var(--blue); text-decoration: underline; padding: 0; }
+.t-del { background: none; color: var(--muted); font-size: 16px; }
+.t-detail h3 { margin: 0 0 8px; } .t-detail p { margin: 6px 0; line-height: 1.7; }
+.t-yes { color: var(--ok); font-weight: 800; margin-right: 6px; } .t-no { color: #adb5bd; margin-right: 6px; }

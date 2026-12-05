@@ -1,0 +1,207 @@
+// ===== Di.Play — коды результатов для учителя (без сервера) =====
+// Ученик получает короткий код со своими результатами и отправляет его учителю
+// (например, в Telegram). Учитель вставляет коды на странице «Для учителя» —
+// и видит таблицу класса. Данные хранятся только на устройствах ученика и учителя.
+//
+// ВАЖНО: в REPORT_CATALOG новые задания добавлять только В КОНЕЦ списков CONTENT,
+// иначе старые коды прочитаются неправильно.
+
+const REPORT_VER = 1;
+const REPORT_EPOCH = Date.UTC(2026, 0, 1);
+const REPORT_GAMES = ['pictures', 'build', 'fillword', 'memory', 'crossword', 'puzzle'];
+const REPORT_GAME_NAMES = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл' };
+const TEACHER_STORE = 'diplay-teacher-v1';
+
+function reportCatalog() {
+  return [
+    ...CONTENT.grammar.map(g => ({ key: 'gram:' + g.id, group: 'gram', name: g.title })),
+    ...CONTENT.reading.map(x => ({ key: 'read:' + x.id, group: 'read', name: x.title })),
+    ...CONTENT.books.map(x => ({ key: 'book:' + x.id, group: 'book', name: x.title })),
+    ...CONTENT.dialogs.map(x => ({ key: 'dialog:' + x.id, group: 'dialog', name: x.title })),
+    { key: 'listen:words', group: 'listen', name: 'Слушай слова' },
+    { key: 'listen:instr', group: 'listen', name: 'Слушай и выполняй' },
+    { key: 'listen:sent', group: 'listen', name: 'Слушай предложения' },
+    { key: 'write:letter', group: 'write', name: 'Вставь букву' },
+    { key: 'write:dictation', group: 'write', name: 'Диктант' },
+    { key: 'write:sentence', group: 'write', name: 'Составь предложение' },
+  ];
+}
+const REPORT_GROUPS = { gram: 'Грамматика', read: 'Чтение', book: 'Аудиокниги', dialog: 'Диалоги', listen: 'Слушание', write: 'Письмо' };
+
+// --- байты <-> base64url ---
+const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+function reportSum(bytes) {   // простая контрольная сумма: защищает от опечаток и случайной правки
+  let h = 0x811c9dc5;
+  for (const b of [...bytes, 68, 80]) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return [(h >>> 8) & 255, h & 255];
+}
+
+function makeReportCode() {
+  const p = progress, done = p.done || {};
+  const cat = reportCatalog();
+  const words = p.words || {};
+  const u8 = v => Math.max(0, Math.min(255, v | 0));
+  const u16 = v => { v = Math.max(0, Math.min(65535, v | 0)); return [v >> 8, v & 255]; };
+  const day = Math.floor((Date.now() - REPORT_EPOCH) / 864e5);
+  const keys = Object.keys(done);
+  const bits = new Array(Math.ceil(cat.length / 8)).fill(0);
+  cat.forEach((c, i) => { if (done[c.key]) bits[i >> 3] |= 1 << (i & 7); });
+  const name = new TextEncoder().encode((p.name || '').slice(0, 24));
+  const bytes = [
+    REPORT_VER, ...u16(day), ...u16(p.stars),
+    u8(p.letters.length), u8(keys.filter(k => k.startsWith('trace:')).length), ...u16(keys.filter(k => k.startsWith('speak:')).length),
+    u8(Object.keys(words).length), u8(Object.values(words).filter(w => w.b >= 4).length),
+    ...REPORT_GAMES.map(g => u8((p.games || {})[g] || 0)),
+    u8(cat.length), ...bits,
+    u8(name.length), ...name,
+  ];
+  return 'DP' + REPORT_VER + '-' + b64u([...bytes, ...reportSum(bytes)]);
+}
+
+function readReportCode(code) {
+  const m = String(code).trim().match(/^DP(\d+)-([A-Za-z0-9_-]+)$/);
+  if (!m) throw new Error('Это не код Di.Play');
+  const all = unb64u(m[2]);
+  const bytes = all.slice(0, -2), sum = all.slice(-2);
+  const want = reportSum(bytes);
+  if (sum[0] !== want[0] || sum[1] !== want[1]) throw new Error('Код повреждён — попросите ученика скопировать его ещё раз');
+  if (bytes[0] !== 1) throw new Error('Код от новой версии сайта — обновите страницу');
+  let i = 1;
+  const u8 = () => bytes[i++];
+  const u16 = () => (bytes[i++] << 8) | bytes[i++];
+  const r = { day: u16(), stars: u16(), letters: u8(), trace: u8(), speak: u16(), wordsStarted: u8(), wordsLearned: u8(), games: {} };
+  REPORT_GAMES.forEach(g => r.games[g] = u8());
+  const n = u8(), cat = reportCatalog();
+  const bits = bytes.slice(i, i + Math.ceil(n / 8)); i += Math.ceil(n / 8);
+  r.done = cat.slice(0, n).filter((c, k) => bits[k >> 3] & (1 << (k & 7))).map(c => c.key);
+  const len = u8();
+  r.name = new TextDecoder().decode(bytes.slice(i, i + len)) || 'Без имени';
+  r.date = new Date(REPORT_EPOCH + r.day * 864e5);
+  return r;
+}
+
+// ---------- Страница ученика ----------
+function pageReport() {
+  if (!progress.name) {
+    app.innerHTML = header('Отчёт для учителя', '#/progress', "O'qituvchi uchun hisobot") + `
+      <div class="panel">
+        <label for="rname">Напиши своё имя и фамилию <span class="uz">Ism va familiyangni yoz</span></label>
+        <input id="rname" maxlength="24" placeholder="Например: Азиз Каримов">
+        <button class="btn" id="rgo">Дальше →</button>
+      </div>`;
+    document.getElementById('rgo').onclick = () => {
+      const v = document.getElementById('rname').value.trim();
+      if (v) { progress.name = v; saveProgress(); pageReport(); }
+    };
+    return;
+  }
+  const code = makeReportCode();
+  const r = readReportCode(code);
+  const cat = reportCatalog();
+  app.innerHTML = header('Отчёт для учителя', '#/progress', "O'qituvchi uchun hisobot") +
+    hint('Скопируй код и отправь его учителю (например, в Telegram).', "Kodni nusxala va o'qituvchingga yubor (masalan, Telegramda).") + `
+    <div class="panel report">
+      <p class="rep-name">👤 <b>${escapeHtml(r.name)}</b> · ${r.date.toLocaleDateString('ru-RU')}</p>
+      <div class="rep-chips">
+        <span>⭐ ${r.stars}</span><span>🔤 ${r.letters}/33</span><span>📚 ${r.wordsLearned} слов</span>
+        ${Object.keys(REPORT_GROUPS).map(g => `<span>${REPORT_GROUPS[g]}: ${r.done.filter(k => k.startsWith(g + ':')).length}/${cat.filter(c => c.group === g).length}</span>`).join('')}
+      </div>
+      <textarea id="code" class="rep-code" readonly rows="3">${code}</textarea>
+      <div class="row">
+        <button class="btn" id="copy">📋 Копировать</button>
+        ${navigator.share ? '<button class="btn btn-light" id="share">📤 Отправить</button>' : ''}
+      </div>
+      <p class="feedback" id="fb"></p>
+    </div>
+    <p class="note">Имя неверное? Исправь его в «Мои успехи».<br><span class="uz">Ism noto'g'rimi? «Natijalarim»da tuzat.</span></p>`;
+  const ta = document.getElementById('code');
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); } catch (e) { ta.select(); document.execCommand('copy'); }
+    const fb = document.getElementById('fb'); fb.textContent = 'Код скопирован!'; fb.className = 'feedback good';
+  };
+  const sh = document.getElementById('share');
+  if (sh) sh.onclick = () => navigator.share({ title: 'Di.Play — мои результаты', text: `${r.name}: ${code}` }).catch(() => {});
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+// ---------- Страница учителя ----------
+function teacherLoad() { try { return JSON.parse(localStorage.getItem(TEACHER_STORE) || '[]'); } catch (e) { return []; } }
+function teacherSave(list) { try { localStorage.setItem(TEACHER_STORE, JSON.stringify(list)); } catch (e) {} }
+
+function pageTeacher() {
+  const list = teacherLoad();
+  const rows = list.map(code => { try { return { code, ...readReportCode(code) }; } catch (e) { return null; } }).filter(Boolean)
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const cat = reportCatalog();
+  const cnt = (r, g) => r.done.filter(k => k.startsWith(g + ':')).length;
+  const tot = g => cat.filter(c => c.group === g).length;
+  app.innerHTML = header('Для учителя', '#/', "O'qituvchi uchun") +
+    hint('Вставьте коды учеников (можно сразу несколько — каждый с новой строки) и нажмите «Добавить».',
+      "O'quvchilar kodlarini qo'ying (bir nechtasini — har birini yangi qatordan) va «Qo'shish»ni bosing.") + `
+    <div class="panel">
+      <textarea id="codes" class="rep-code" rows="4" placeholder="DP1-..."></textarea>
+      <div class="row"><button class="btn" id="add">➕ Добавить</button></div>
+      <p class="feedback" id="fb"></p>
+    </div>
+    <h2 class="sub">Мой класс: ${rows.length} ${rows.length === 1 ? 'ученик' : rows.length >= 2 && rows.length <= 4 ? 'ученика' : 'учеников'}</h2>
+    ${rows.length ? `<div class="t-wrap"><table class="t-table">
+      <thead><tr><th>Ученик</th><th>Дата</th><th>⭐</th><th>Буквы</th><th>Слова</th>
+        ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th></th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr>
+        <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>
+        <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
+        ${Object.keys(REPORT_GROUPS).map(g => `<td>${cnt(r, g)}/${tot(g)}</td>`).join('')}
+        <td>${r.speak}</td><td>${Object.values(r.games).reduce((a, b) => a + b, 0)}</td>
+        <td><button class="t-del" data-code="${r.code}" title="Удалить">✕</button></td></tr>`).join('')}</tbody>
+    </table></div>
+    <div id="detail"></div>
+    <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button></div>` : '<p class="note">Пока нет кодов.</p>'}
+    <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
+
+  document.getElementById('add').onclick = () => {
+    const fb = document.getElementById('fb');
+    const found = document.getElementById('codes').value.match(/DP\d+-[A-Za-z0-9_-]+/g) || [];
+    if (!found.length) { fb.textContent = 'Код не найден. Код начинается с DP1-'; fb.className = 'feedback'; return; }
+    let cur = teacherLoad(), ok = 0, bad = [];
+    for (const code of found) {
+      try {
+        const r = readReportCode(code);
+        // один ученик — одна строка: оставляем самый свежий код
+        cur = cur.filter(c => { try { const o = readReportCode(c); return !(o.name === r.name && o.day <= r.day); } catch (e) { return false; } });
+        if (!cur.some(c => { try { return readReportCode(c).name === r.name; } catch (e) { return false; } })) cur.push(code);
+        ok++;
+      } catch (e) { bad.push(e.message); }
+    }
+    teacherSave(cur); pageTeacher();
+    const fb2 = document.getElementById('fb');
+    fb2.textContent = `Добавлено: ${ok}` + (bad.length ? `. Ошибки: ${bad.join('; ')}` : '');
+    fb2.className = 'feedback' + (bad.length ? '' : ' good');
+  };
+  app.querySelectorAll('.t-del').forEach(b => b.onclick = () => {
+    const r = readReportCode(b.dataset.code);
+    if (confirm(`Удалить ${r.name} из списка?`)) { teacherSave(teacherLoad().filter(c => c !== b.dataset.code)); pageTeacher(); }
+  });
+  app.querySelectorAll('.t-name').forEach(b => b.onclick = () => {
+    const r = rows[+b.dataset.i];
+    document.getElementById('detail').innerHTML = `<div class="panel t-detail"><h3>${escapeHtml(r.name)}</h3>
+      ${Object.keys(REPORT_GROUPS).map(g => `<p><b>${REPORT_GROUPS[g]}:</b> ${cat.filter(c => c.group === g).map(c =>
+        `<span class="${r.done.includes(c.key) ? 't-yes' : 't-no'}">${r.done.includes(c.key) ? '✓' : '·'} ${escapeHtml(c.name)}</span>`).join(' ')}</p>`).join('')}
+      <p><b>Игры:</b> ${REPORT_GAMES.map(g => `${REPORT_GAME_NAMES[g]} — ${r.games[g]}`).join(', ')}</p>
+      <p><b>Прописи:</b> ${r.trace} букв · <b>Слова:</b> начато ${r.wordsStarted}, выучено ${r.wordsLearned}</p></div>`;
+    document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
+  });
+  const csv = document.getElementById('csv');
+  if (csv) csv.onclick = () => {
+    const head = ['Ученик', 'Дата', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
+    const lines = rows.map(r => [r.name, r.date.toLocaleDateString('ru-RU'), r.stars, r.letters, r.wordsLearned,
+      ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)}/${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0)]);
+    const text = [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'diplay-class.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+}
+
+Object.assign(EXTRA_ROUTES, { report: pageReport, teacher: pageTeacher });
