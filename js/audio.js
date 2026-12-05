@@ -229,19 +229,19 @@ const AUDIO_FILES = {
 "как спросить имя у друга?": "audio/sentences/f22b7ed3c6da.mp3",
 "как спросить имя у учителя?": "audio/sentences/62f7f245086a.mp3",
 "как сказать своё имя?": "audio/sentences/08847d9c59bb.mp3",
-"мама": "audio/tts-words/мама.mp3",
+"мама": "audio/words/мама.mp3",
 "стол": "audio/tts-words/стол.mp3",
-"кошка": "audio/tts-words/кошка.mp3",
+"кошка": "audio/words/кошка.mp3",
 "книга": "audio/words/книга.mp3",
-"учитель": "audio/tts-words/учитель.mp3",
-"окно": "audio/tts-words/окно.mp3",
-"собака": "audio/tts-words/собака.mp3",
-"мяч": "audio/tts-words/мяч.mp3",
-"птица": "audio/tts-words/птица.mp3",
+"учитель": "audio/words/учитель.mp3",
+"окно": "audio/words/окно.mp3",
+"собака": "audio/words/собака.mp3",
+"мяч": "audio/words/мяч.mp3",
+"птица": "audio/words/птица.mp3",
 "дом": "audio/words/дом.mp3",
 "парта": "audio/sentences/4e5933fb4b4f.mp3",
-"папа": "audio/tts-words/папа.mp3",
-"яблоко": "audio/tts-words/яблоко.mp3",
+"папа": "audio/words/папа.mp3",
+"яблоко": "audio/words/яблоко.mp3",
 "дети": "audio/sentences/ec79bb644a65.mp3",
 "доска": "audio/sentences/c8f3e067cc20.mp3",
 "книги": "audio/sentences/b4664be9eff2.mp3",
@@ -391,9 +391,9 @@ const AUDIO_FILES = {
 "это наши деревья.": "audio/sentences/630e3c1edb41.mp3",
 "корова": "audio/words/корова.mp3",
 "волк": "audio/words/волк.mp3",
-"медведь": "audio/tts-words/медведь.mp3",
-"лошадь": "audio/tts-words/лошадь.mp3",
-"лиса": "audio/tts-words/лиса.mp3",
+"медведь": "audio/words/медведь.mp3",
+"лошадь": "audio/words/лошадь.mp3",
+"лиса": "audio/words/лиса.mp3",
 "овца": "audio/tts-words/овца.mp3",
 "тигр": "audio/tts-words/тигр.mp3",
 "что даёт корова?": "audio/sentences/8b8080ed9141.mp3",
@@ -553,25 +553,25 @@ const AUDIO_FILES = {
 "конь": "audio/words/конь.mp3",
 "коричневый": "audio/tts-words/коричневый.mp3",
 "космонавт": "audio/tts-words/космонавт.mp3",
-"кот": "audio/tts-words/кот.mp3",
+"кот": "audio/words/кот.mp3",
 "красный": "audio/tts-words/красный.mp3",
 "кресло": "audio/tts-words/кресло.mp3",
-"кровать": "audio/tts-words/кровать.mp3",
-"курица": "audio/tts-words/курица.mp3",
+"кровать": "audio/words/кровать.mp3",
+"курица": "audio/words/курица.mp3",
 "куртка": "audio/tts-words/куртка.mp3",
-"лампа": "audio/tts-words/лампа.mp3",
+"лампа": "audio/words/лампа.mp3",
 "лимон": "audio/tts-words/лимон.mp3",
-"линейка": "audio/tts-words/линейка.mp3",
+"линейка": "audio/words/линейка.mp3",
 "лук": "audio/tts-words/лук.mp3",
-"луна": "audio/tts-words/луна.mp3",
-"малыш": "audio/tts-words/малыш.mp3",
-"мел": "audio/tts-words/мел.mp3",
-"молоко": "audio/tts-words/молоко.mp3",
-"морковь": "audio/tts-words/морковь.mp3",
+"луна": "audio/words/луна.mp3",
+"малыш": "audio/words/малыш.mp3",
+"мел": "audio/words/мел.mp3",
+"молоко": "audio/words/молоко.mp3",
+"морковь": "audio/words/морковь.mp3",
 "мыло": "audio/tts-words/мыло.mp3",
 "нога": "audio/tts-words/нога.mp3",
-"ножницы": "audio/tts-words/ножницы.mp3",
-"нос": "audio/tts-words/нос.mp3",
+"ножницы": "audio/words/ножницы.mp3",
+"нос": "audio/words/нос.mp3",
 "носки": "audio/tts-words/носки.mp3",
 "огурец": "audio/tts-words/огурец.mp3",
 "один": "audio/tts-words/один.mp3",
@@ -579,59 +579,59 @@ const AUDIO_FILES = {
 "планета": "audio/tts-words/планета.mp3",
 "платье": "audio/tts-words/платье.mp3",
 "повар": "audio/tts-words/повар.mp3",
-"подъезд": "audio/tts-words/подъезд.mp3",
+"подъезд": "audio/words/подъезд.mp3",
 "пожарный": "audio/tts-words/пожарный.mp3",
 "полицейский": "audio/tts-words/полицейский.mp3",
 "полка": "audio/tts-words/полка.mp3",
 "помидор": "audio/tts-words/помидор.mp3",
-"портфель": "audio/tts-words/портфель.mp3",
+"портфель": "audio/words/портфель.mp3",
 "пять": "audio/tts-words/пять.mp3",
 "ракета": "audio/tts-words/ракета.mp3",
 "расчёска": "audio/tts-words/расчёска.mp3",
 "рот": "audio/tts-words/рот.mp3",
 "рубашка": "audio/tts-words/рубашка.mp3",
 "рука": "audio/tts-words/рука.mp3",
-"ручка": "audio/tts-words/ручка.mp3",
-"рыба": "audio/tts-words/рыба.mp3",
+"ручка": "audio/words/ручка.mp3",
+"рыба": "audio/words/рыба.mp3",
 "сапоги": "audio/tts-words/сапоги.mp3",
 "семь": "audio/tts-words/семь.mp3",
-"семья": "audio/tts-words/семья.mp3",
-"сестра": "audio/tts-words/сестра.mp3",
+"семья": "audio/words/семья.mp3",
+"сестра": "audio/words/сестра.mp3",
 "синий": "audio/tts-words/синий.mp3",
 "слон": "audio/tts-words/слон.mp3",
-"снег": "audio/tts-words/снег.mp3",
+"снег": "audio/words/снег.mp3",
 "сова": "audio/tts-words/сова.mp3",
-"солнце": "audio/tts-words/солнце.mp3",
+"солнце": "audio/words/солнце.mp3",
 "строитель": "audio/tts-words/строитель.mp3",
-"стул": "audio/tts-words/стул.mp3",
-"сыр": "audio/tts-words/сыр.mp3",
+"стул": "audio/words/стул.mp3",
+"сыр": "audio/words/сыр.mp3",
 "телевизор": "audio/tts-words/телевизор.mp3",
-"тетрадь": "audio/tts-words/тетрадь.mp3",
-"торт": "audio/tts-words/торт.mp3",
+"тетрадь": "audio/words/тетрадь.mp3",
+"торт": "audio/words/торт.mp3",
 "три": "audio/tts-words/три.mp3",
 "туфли": "audio/tts-words/туфли.mp3",
-"утка": "audio/tts-words/утка.mp3",
+"утка": "audio/words/утка.mp3",
 "ухо": "audio/tts-words/ухо.mp3",
 "учительница": "audio/tts-words/учительница.mp3",
 "фермер": "audio/tts-words/фермер.mp3",
-"флаг": "audio/tts-words/флаг.mp3",
-"хлеб": "audio/tts-words/хлеб.mp3",
+"флаг": "audio/words/флаг.mp3",
+"хлеб": "audio/words/хлеб.mp3",
 "художник": "audio/tts-words/художник.mp3",
-"цветок": "audio/tts-words/цветок.mp3",
-"чай": "audio/tts-words/чай.mp3",
-"часы": "audio/tts-words/часы.mp3",
-"чашка": "audio/tts-words/чашка.mp3",
+"цветок": "audio/words/цветок.mp3",
+"чай": "audio/words/чай.mp3",
+"часы": "audio/words/часы.mp3",
+"чашка": "audio/words/чашка.mp3",
 "четыре": "audio/tts-words/четыре.mp3",
 "чёрный": "audio/tts-words/чёрный.mp3",
 "шапка": "audio/tts-words/шапка.mp3",
-"шар": "audio/tts-words/шар.mp3",
+"шар": "audio/words/шар.mp3",
 "шесть": "audio/tts-words/шесть.mp3",
 "шкаф": "audio/tts-words/шкаф.mp3",
-"щётка": "audio/tts-words/щётка.mp3",
+"щётка": "audio/words/щётка.mp3",
 "эскимо": "audio/tts-words/эскимо.mp3",
-"юбка": "audio/tts-words/юбка.mp3",
-"яйцо": "audio/tts-words/яйцо.mp3",
-"ёжик": "audio/tts-words/ёжик.mp3",
+"юбка": "audio/words/юбка.mp3",
+"яйцо": "audio/words/яйцо.mp3",
+"ёжик": "audio/words/ёжик.mp3",
 "арбуз": "audio/words/арбуз.mp3",
 "бабушка": "audio/words/бабушка.mp3",
 "банан": "audio/words/банан.mp3",
@@ -814,5 +814,341 @@ const AUDIO_CREDITS = [
 "author": "",
 "license": "CC BY 2.0 fr",
 "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BA%D0%BE%D1%80%D0%BE%D0%B2%D0%B0.ogg"
+},
+{
+"w": "кот",
+"file": "audio/words/кот.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BA%D0%BE%D1%82.ogg"
+},
+{
+"w": "кошка",
+"file": "audio/words/кошка.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BA%D0%BE%D1%88%D0%BA%D0%B0.ogg"
+},
+{
+"w": "кровать",
+"file": "audio/words/кровать.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BA%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C.ogg"
+},
+{
+"w": "курица",
+"file": "audio/words/курица.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BA%D1%83%D1%80%D0%B8%D1%86%D0%B0.ogg"
+},
+{
+"w": "лампа",
+"file": "audio/words/лампа.mp3",
+"author": "Сергей Сахно, Vion Nicolas",
+"license": "CC BY 3.0 us",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BB%D0%B0%D0%BC%D0%BF%D0%B0.ogg"
+},
+{
+"w": "линейка",
+"file": "audio/words/линейка.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BB%D0%B8%D0%BD%D0%B5%D0%B9%D0%BA%D0%B0.ogg"
+},
+{
+"w": "лиса",
+"file": "audio/words/лиса.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BB%D0%B8%D1%81%D0%B0.ogg"
+},
+{
+"w": "лошадь",
+"file": "audio/words/лошадь.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BB%D0%BE%D1%88%D0%B0%D0%B4%D1%8C.ogg"
+},
+{
+"w": "луна",
+"file": "audio/words/луна.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BB%D1%83%D0%BD%D0%B0.ogg"
+},
+{
+"w": "малыш",
+"file": "audio/words/малыш.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%B0%D0%BB%D1%8B%D1%88.ogg"
+},
+{
+"w": "мама",
+"file": "audio/words/мама.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%B0%D0%BC%D0%B0.ogg"
+},
+{
+"w": "медведь",
+"file": "audio/words/медведь.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C.ogg"
+},
+{
+"w": "мел",
+"file": "audio/words/мел.mp3",
+"author": "1640max",
+"license": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%B5%D0%BB.ogg"
+},
+{
+"w": "молоко",
+"file": "audio/words/молоко.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE.ogg"
+},
+{
+"w": "морковь",
+"file": "audio/words/морковь.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D0%BE%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.ogg"
+},
+{
+"w": "мяч",
+"file": "audio/words/мяч.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BC%D1%8F%D1%87.ogg"
+},
+{
+"w": "ножницы",
+"file": "audio/words/ножницы.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BD%D0%BE%D0%B6%D0%BD%D0%B8%D1%86%D1%8B.ogg"
+},
+{
+"w": "нос",
+"file": "audio/words/нос.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BD%D0%BE%D1%81.ogg"
+},
+{
+"w": "окно",
+"file": "audio/words/окно.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BE%D0%BA%D0%BD%D0%BE.ogg"
+},
+{
+"w": "папа",
+"file": "audio/words/папа.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BF%D0%B0%D0%BF%D0%B0.ogg"
+},
+{
+"w": "подъезд",
+"file": "audio/words/подъезд.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BF%D0%BE%D0%B4%D1%8A%D0%B5%D0%B7%D0%B4.ogg"
+},
+{
+"w": "портфель",
+"file": "audio/words/портфель.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%B5%D0%BB%D1%8C.ogg"
+},
+{
+"w": "птица",
+"file": "audio/words/птица.mp3",
+"author": "Gulnara Streit",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%BF%D1%82%D0%B8%D1%86%D0%B0.ogg"
+},
+{
+"w": "ручка",
+"file": "audio/words/ручка.mp3",
+"author": "The Shtooka Project",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%80%D1%83%D1%87%D0%BA%D0%B0.ogg"
+},
+{
+"w": "рыба",
+"file": "audio/words/рыба.mp3",
+"author": "Gulnara Streit",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%80%D1%8B%D0%B1%D0%B0.ogg"
+},
+{
+"w": "семья",
+"file": "audio/words/семья.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D0%B5%D0%BC%D1%8C%D1%8F.ogg"
+},
+{
+"w": "сестра",
+"file": "audio/words/сестра.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D0%B5%D1%81%D1%82%D1%80%D0%B0.ogg"
+},
+{
+"w": "снег",
+"file": "audio/words/снег.mp3",
+"author": "The Shtooka Project",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D0%BD%D0%B5%D0%B3.ogg"
+},
+{
+"w": "собака",
+"file": "audio/words/собака.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D0%BE%D0%B1%D0%B0%D0%BA%D0%B0.ogg"
+},
+{
+"w": "солнце",
+"file": "audio/words/солнце.mp3",
+"author": "Gulnara Streit",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D0%BE%D0%BB%D0%BD%D1%86%D0%B5.ogg"
+},
+{
+"w": "стул",
+"file": "audio/words/стул.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D1%82%D1%83%D0%BB.ogg"
+},
+{
+"w": "сыр",
+"file": "audio/words/сыр.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%81%D1%8B%D1%80.ogg"
+},
+{
+"w": "тетрадь",
+"file": "audio/words/тетрадь.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%82%D0%B5%D1%82%D1%80%D0%B0%D0%B4%D1%8C.ogg"
+},
+{
+"w": "торт",
+"file": "audio/words/торт.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%82%D0%BE%D1%80%D1%82.ogg"
+},
+{
+"w": "утка",
+"file": "audio/words/утка.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%83%D1%82%D0%BA%D0%B0.ogg"
+},
+{
+"w": "учитель",
+"file": "audio/words/учитель.mp3",
+"author": "Elena Krizhanovsky",
+"license": "Public domain",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%83%D1%87%D0%B8%D1%82%D0%B5%D0%BB%D1%8C.ogg"
+},
+{
+"w": "флаг",
+"file": "audio/words/флаг.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%84%D0%BB%D0%B0%D0%B3.ogg"
+},
+{
+"w": "хлеб",
+"file": "audio/words/хлеб.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%85%D0%BB%D0%B5%D0%B1.ogg"
+},
+{
+"w": "цветок",
+"file": "audio/words/цветок.mp3",
+"author": "Gulnara Streit",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%BA.ogg"
+},
+{
+"w": "чай",
+"file": "audio/words/чай.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%87%D0%B0%D0%B9.ogg"
+},
+{
+"w": "часы",
+"file": "audio/words/часы.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%87%D0%B0%D1%81%D1%8B.ogg"
+},
+{
+"w": "чашка",
+"file": "audio/words/чашка.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%87%D0%B0%D1%88%D0%BA%D0%B0.ogg"
+},
+{
+"w": "шар",
+"file": "audio/words/шар.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%88%D0%B0%D1%80.ogg"
+},
+{
+"w": "щётка",
+"file": "audio/words/щётка.mp3",
+"author": "Audio sample provided by The Shtooka Project.",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%89%D1%91%D1%82%D0%BA%D0%B0.ogg"
+},
+{
+"w": "юбка",
+"file": "audio/words/юбка.mp3",
+"author": "Сергей Сахно, Vion Nicolas",
+"license": "CC BY 3.0 us",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%8E%D0%B1%D0%BA%D0%B0.ogg"
+},
+{
+"w": "яблоко",
+"file": "audio/words/яблоко.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%8F%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE.ogg"
+},
+{
+"w": "яйцо",
+"file": "audio/words/яйцо.mp3",
+"author": "",
+"license": "CC BY 2.0 fr",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%8F%D0%B9%D1%86%D0%BE.ogg"
+},
+{
+"w": "ёжик",
+"file": "audio/words/ёжик.mp3",
+"author": "1640max",
+"license": "CC BY-SA 4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ru-%D1%91%D0%B6%D0%B8%D0%BA.ogg"
 }
 ];
