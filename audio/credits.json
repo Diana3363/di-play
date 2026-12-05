@@ -1,0 +1,51 @@
+[
+ {
+  "w": "арбуз",
+  "file": "audio/words/арбуз.mp3",
+  "author": "Audio sample provided by The Shtooka Project.",
+  "license": "CC BY 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B0%D1%80%D0%B1%D1%83%D0%B7.ogg"
+ },
+ {
+  "w": "бабушка",
+  "file": "audio/words/бабушка.mp3",
+  "author": "Audio sample provided by The Shtooka Project.",
+  "license": "CC BY 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B1%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D0%B0.ogg"
+ },
+ {
+  "w": "банан",
+  "file": "audio/words/банан.mp3",
+  "author": "",
+  "license": "CC BY 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD.ogg"
+ },
+ {
+  "w": "брат",
+  "file": "audio/words/брат.mp3",
+  "author": "Сергей Сахно, Vion Nicolas",
+  "license": "CC BY 3.0 us",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B1%D1%80%D0%B0%D1%82.ogg"
+ },
+ {
+  "w": "виноград",
+  "file": "audio/words/виноград.mp3",
+  "author": "Audio sample provided by The Shtooka Project.",
+  "license": "CC BY 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B2%D0%B8%D0%BD%D0%BE%D0%B3%D1%80%D0%B0%D0%B4.ogg"
+ },
+ {
+  "w": "вода",
+  "file": "audio/words/вода.mp3",
+  "author": "Alexander Mikhalenko",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B2%D0%BE%D0%B4%D0%B0.ogg"
+ },
+ {
+  "w": "волк",
+  "file": "audio/words/волк.mp3",
+  "author": "",
+  "license": "CC BY 2.0 fr",
+  "page": "https://commons.wikimedia.org/wiki/File:Ru-%D0%B2%D0%BE%D0%BB%D0%BA.ogg"
+ }
+]

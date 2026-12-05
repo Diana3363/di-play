@@ -178,3 +178,6 @@ mark { background: none; color: var(--red); text-decoration: underline; }
 }
 body { overflow-x: hidden; }
 .tile, .card, .sw { min-width: 0; }
+
+.link { color: #1c7ed6; text-decoration: underline; overflow-wrap: anywhere; }
+.list .li { gap: 12px; }

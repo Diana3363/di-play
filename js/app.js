@@ -21,7 +21,24 @@ function saveProgress() { try { localStorage.setItem(STORE, JSON.stringify(progr
 function addStars(n) { progress.stars += n; saveProgress(); }
 function updateStars() { const s = document.getElementById('star-count'); if (s) s.textContent = progress.stars; }
 
-// ---------- Озвучка (голос браузера) ----------
+// ---------- Озвучка ----------
+// Сначала играем готовый mp3 (живой голос или Silero), если его нет — голос браузера
+let player = null;
+function stopAudio() {
+  if (player) { player.pause(); player = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speak(text, rate = 0.8) {
+  const key = text.toLowerCase();
+  const file = (typeof AUDIO_FILES !== 'undefined') && AUDIO_FILES[key];
+  stopAudio();
+  if (file) {
+    player = new Audio(encodeURI(file));
+    player.play().catch(() => speakTTS(key, rate));
+    return;
+  }
+  speakTTS(key, rate);
+}
 let ruVoice = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
@@ -29,10 +46,10 @@ function pickVoice() {
   ruVoice = vs.find(v => /google|natural|online/i.test(v.name)) || vs[0] || null;
 }
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function speak(text, rate = 0.8) {
+function speakTTS(text, rate = 0.8) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.toLowerCase());
+  const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ru-RU'; u.rate = rate;
   if (ruVoice) u.voice = ruVoice;
   speechSynthesis.speak(u);
@@ -172,6 +189,18 @@ function pageProgress() {
   };
 }
 function gamePlayed(k) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); }
+
+// ---------- Авторы озвучки ----------
+function pageCredits() {
+  const list = (typeof AUDIO_CREDITS !== 'undefined') ? AUDIO_CREDITS : [];
+  app.innerHTML = header('Авторы озвучки', '#/') + `
+    <div class="panel">
+      <p>Часть слов озвучена живыми голосами из <a class="link" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>.
+      Спасибо авторам записей! Буквы, слоги и остальные слова озвучены синтезатором речи Silero.</p>
+    </div>
+    <div class="panel list">${list.map(c =>
+      `<div class="li"><span>${c.w}</span><a class="link" href="${c.page}" target="_blank" rel="noopener">${c.author || 'автор'} · ${c.license}</a></div>`).join('')}</div>`;
+}
 
 // ---------- Игра 1: Найди картинку ----------
 function gamePictures() {
@@ -346,12 +375,12 @@ function gameMemory() {
 // ---------- Маршрутизация ----------
 function route() {
   pageGen++;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopAudio();
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
   const [p, arg] = parts;
   const routes = {
     '': pageHome, alphabet: pageAlphabet, letter: () => pageLetter(arg), syllables: pageSyllables,
-    words: pageWords, theme: () => pageTheme(arg), games: pageGames, progress: pageProgress,
+    words: pageWords, credits: pageCredits, theme: () => pageTheme(arg), games: pageGames, progress: pageProgress,
     game: () => ({ pictures: gamePictures, build: gameBuild, fillword: gameFillword, memory: gameMemory }[arg] || pageGames)(),
   };
   (routes[p] || pageHome)();
