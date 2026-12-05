@@ -209,9 +209,10 @@ function pageTeacher() {
   });
   const csv = document.getElementById('csv');
   if (csv) csv.onclick = () => {
-    const head = ['Ученик', 'Дата', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
-    const lines = rows.map(r => [r.name, r.date.toLocaleDateString('ru-RU'), r.stars, r.letters, r.wordsLearned,
-      ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)}/${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0)]);
+    const head = [...(rating ? ['Место'] : []), 'Ученик', 'Дата', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
+    // «3 из 5», а не «3/5»: Excel превращает дроби в даты
+    const lines = rows.map((r, i) => [...(rating ? [place(i)] : []), r.name, r.date.toLocaleDateString('ru-RU'), r.stars, r.letters, r.wordsLearned,
+      ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)} из ${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0)]);
     const text = [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));

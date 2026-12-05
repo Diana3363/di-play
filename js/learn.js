@@ -398,13 +398,40 @@ const COLOR_SVG = {
     <polygon data-p="tail" points="205,140 265,95 265,185"/>
     <ellipse data-p="body" cx="140" cy="140" rx="78" ry="48"/>
     <circle data-p="eye" cx="102" cy="128" r="9"/>` },
+  car: { lab: { body: [150, 186], window: [150, 96], wheels: [150, 262], light: [262, 140] }, svg: `
+    <path data-p="body" d="M40 210 V162 Q40 150 52 150 H90 L120 105 H200 L230 150 H248 Q260 150 260 162 V210 Z"/>
+    <polygon data-p="window" points="100,146 126,113 155,113 155,146"/><polygon data-p="window" points="165,146 165,113 194,113 220,146"/>
+    <ellipse data-p="light" cx="250" cy="172" rx="7" ry="10"/>
+    <circle data-p="wheels" cx="90" cy="210" r="26"/><circle data-p="wheels" cx="210" cy="210" r="26"/>
+    <circle cx="90" cy="210" r="9" class="clr-deco"/><circle cx="210" cy="210" r="9" class="clr-deco"/>
+    <line x1="10" y1="236" x2="290" y2="236" class="clr-deco"/>` },
+  tree: { lab: { leaves: [150, 62], trunk: [150, 250], apples: [215, 182], sun: [250, 100] }, svg: `
+    <circle data-p="sun" cx="250" cy="50" r="28"/>
+    <rect data-p="trunk" x="135" y="165" width="30" height="115" rx="4"/>
+    <circle data-p="leaves" cx="105" cy="135" r="42"/><circle data-p="leaves" cx="195" cy="135" r="42"/>
+    <circle data-p="leaves" cx="150" cy="72" r="40"/><circle data-p="leaves" cx="150" cy="115" r="58"/>
+    ${[[125, 112], [172, 92], [188, 146], [118, 158], [152, 138]].map(([x, y]) => `<circle data-p="apples" cx="${x}" cy="${y}" r="11"/>`).join('')}` },
+  butterfly: { lab: { wings: [60, 52], spots: [222, 150], body: [150, 248], head: [150, 26] }, svg: `
+    <path d="M145 62 Q132 40 115 36 M155 62 Q168 40 185 36" class="clr-deco line"/>
+    <ellipse data-p="wings" cx="98" cy="112" rx="56" ry="44" transform="rotate(-20 98 112)"/>
+    <ellipse data-p="wings" cx="202" cy="112" rx="56" ry="44" transform="rotate(20 202 112)"/>
+    <ellipse data-p="wings" cx="110" cy="192" rx="40" ry="34"/><ellipse data-p="wings" cx="190" cy="192" rx="40" ry="34"/>
+    ${[[92, 108, 14], [208, 108, 14], [108, 196, 10], [192, 196, 10]].map(([x, y, r]) => `<circle data-p="spots" cx="${x}" cy="${y}" r="${r}"/>`).join('')}
+    <ellipse data-p="body" cx="150" cy="150" rx="12" ry="70"/>
+    <circle data-p="head" cx="150" cy="72" r="15"/>` },
+  rocket: { lab: { body: [150, 168], window: [150, 84], wings: [74, 244], fire: [150, 270], stars: [250, 126] }, svg: `
+    ${[[50, 60, 16], [250, 92, 18], [60, 175, 12], [245, 200, 13]].map(([x, y, r]) => `<polygon data-p="stars" points="${[...Array(10)].map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; return (x + rr * Math.cos(a)).toFixed(1) + ',' + (y + rr * Math.sin(a)).toFixed(1); }).join(' ')}"/>`).join('')}
+    <path data-p="fire" d="M120 200 Q150 285 180 200 Z"/>
+    <polygon data-p="wings" points="112,150 70,222 112,206"/><polygon data-p="wings" points="188,150 230,222 188,206"/>
+    <path data-p="body" d="M150 28 Q196 80 190 204 H110 Q104 80 150 28 Z"/>
+    <circle data-p="window" cx="150" cy="112" r="20"/>` },
 };
 function pageColoring(id) {
   const list = EX.coloring || [];
   const pic = list.find(x => x.id === id);
   if (!pic) {
     app.innerHTML = header('Раскраски', '#/games', "Bo'yash") + hint('Выбери картинку. Слушай задание и раскрашивай.', "Rasmni tanla. Topshiriqni tingla va bo'ya.") +
-      `<div class="tiles">${list.map((x, i) => `<a class="tile t-${['orange', 'green', 'blue'][i % 3]}" href="#/color/${x.id}"><span class="ti">${x.e}</span><b>${x.title}</b><small>Bo'yash</small>${isDone('color:' + x.id) ? '<i class="done-badge">✓</i>' : ''}</a>`).join('')}</div>`;
+      `<div class="tiles">${list.map((x, i) => `<a class="tile t-${['orange', 'green', 'blue', 'red', 'purple', 'teal'][i % 6]}" href="#/color/${x.id}"><span class="ti">${x.e}</span><b>${x.title}</b><small>Bo'yash</small>${isDone('color:' + x.id) ? '<i class="done-badge">✓</i>' : ''}</a>`).join('')}</div>`;
     return;
   }
   const C = EX.colors, art = COLOR_SVG[pic.id];

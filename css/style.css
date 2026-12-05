@@ -568,3 +568,6 @@ body.board .foot { display: none; }
 .rating-sw small { display: block; color: var(--muted); }
 .t-place { font-size: 20px; text-align: center; font-weight: 900; }
 @media (max-width: 480px) { .dp { grid-template-columns: 110px 1fr 40px; } .role span { font-size: 50px; } .role b { font-size: 20px; } }
+.clr .clr-deco { fill: #fff; stroke: #2b2d42; stroke-width: 3; pointer-events: none; }
+.clr .clr-deco.line { fill: none; stroke-width: 4; stroke-linecap: round; }
+.clr line.clr-deco { stroke-dasharray: 14 10; }
