@@ -10,7 +10,7 @@ const ALPHABET = [
   { l: 'Ж', w: 'жук', e: '🪲', t: 'c' },
   { l: 'З', w: 'зебра', e: '🦓', t: 'c' },
   { l: 'И', w: 'игрушка', e: '🧸', t: 'v' },
-  { l: 'Й', w: 'йогурт', e: '🥛', t: 'c' },
+  { l: 'Й', w: 'йога', e: '🧘', t: 'c' },
   { l: 'К', w: 'кот', e: '🐱', t: 'c' },
   { l: 'Л', w: 'лиса', e: '🦊', t: 'c' },
   { l: 'М', w: 'мяч', e: '⚽', t: 'c' },
@@ -92,7 +92,7 @@ const THEMES = [
       { w: 'карандаш', uz: 'qalam', e: '✏️' }, { w: 'тетрадь', uz: 'daftar', e: '📓' },
       { w: 'портфель', uz: 'portfel', e: '🎒' }, { w: 'учитель', uz: "o'qituvchi", e: '🧑‍🏫' },
       { w: 'ножницы', uz: 'qaychi', e: '✂️' }, { w: 'линейка', uz: "chizg'ich", e: '📏' },
-      { w: 'часы', uz: 'soat', e: '⏰' }, { w: 'мел', uz: "bo'r", e: '🖍️' },
+      { w: 'часы', uz: 'soat', e: '⏰' }, { w: 'звонок', uz: "qo'ng'iroq", e: '🔔' },
     ],
   },
   {
@@ -143,9 +143,9 @@ const THEMES = [
   {
     id: 'clothes', name: 'Одежда и обувь', uz: 'Kiyim va poyabzal', e: '👕',
     words: [
-      { w: 'рубашка', uz: "ko'ylak", e: '👕' }, { w: 'платье', uz: "ko'ylak", e: '👗' },
+      { w: 'футболка', uz: 'futbolka', e: '👕' }, { w: 'платье', uz: "ko'ylak", e: '👗' },
       { w: 'брюки', uz: 'shim', e: '👖' }, { w: 'куртка', uz: 'kurtka', e: '🧥' },
-      { w: 'шапка', uz: 'qalpoq', e: '🧢' }, { w: 'носки', uz: 'paypoq', e: '🧦' },
+      { w: 'кепка', uz: 'kepka', e: '🧢' }, { w: 'носки', uz: 'paypoq', e: '🧦' },
       { w: 'туфли', uz: 'tufli', e: '👞' }, { w: 'сапоги', uz: 'etik', e: '👢' },
     ],
   },
@@ -172,22 +172,22 @@ const THEMES = [
     words: [
       { w: 'диван', uz: 'divan', e: '🛋️' }, { w: 'ваза', uz: 'vaza', e: '🏺' },
       { w: 'кресло', uz: 'kreslo', e: '💺' }, { w: 'телевизор', uz: 'televizor', e: '📺' },
-      { w: 'шкаф', uz: 'shkaf', e: '🗄️' }, { w: 'полка', uz: 'javon', e: '📚' },
-      { w: 'стол', uz: 'stol', e: '🍽️' }, { w: 'зеркало', uz: "ko'zgu", e: '🪞' },
+      { w: 'шкаф', uz: 'shkaf', e: '🗄️' }, { w: 'картина', uz: 'rasm', e: '🖼️' },
+      { w: 'игрушка', uz: "o'yinchoq", e: '🧸' }, { w: 'зеркало', uz: "ko'zgu", e: '🪞' },
     ],
   },
   {
     id: 'hygiene', name: 'Умываемся', uz: 'Yuvinamiz', e: '🧼',
     words: [
       { w: 'мыло', uz: 'sovun', e: '🧼' }, { w: 'щётка', uz: "cho'tka", e: '🪥' },
-      { w: 'расчёска', uz: 'taroq', e: '🪮' }, { w: 'душ', uz: 'dush', e: '🚿' },
+      { w: 'губка', uz: 'gubka', e: '🧽' }, { w: 'душ', uz: 'dush', e: '🚿' },
       { w: 'ванна', uz: 'vanna', e: '🛁' }, { w: 'вода', uz: 'suv', e: '💧' },
     ],
   },
   {
     id: 'jobs', name: 'Профессии', uz: 'Kasblar', e: '👩‍⚕️',
     words: [
-      { w: 'врач', uz: 'shifokor', e: '🧑‍⚕️' }, { w: 'учительница', uz: "o'qituvchi", e: '👩‍🏫' },
+      { w: 'врач', uz: 'shifokor', e: '🧑‍⚕️' }, { w: 'пилот', uz: 'uchuvchi', e: '🧑‍✈️' },
       { w: 'повар', uz: 'oshpaz', e: '🧑‍🍳' }, { w: 'строитель', uz: 'quruvchi', e: '👷' },
       { w: 'полицейский', uz: 'politsiyachi', e: '👮' }, { w: 'фермер', uz: 'fermer', e: '🧑‍🌾' },
       { w: 'пожарный', uz: "o't o'chiruvchi", e: '🧑‍🚒' }, { w: 'художник', uz: 'rassom', e: '🧑‍🎨' },

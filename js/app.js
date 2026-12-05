@@ -111,7 +111,7 @@ function pageHome() {
 function pageAlphabet() {
   app.innerHTML = header('Алфавит', '#/', 'Alifbo') +
     hint('Нажми на букву.', 'Harfni bos.') +
-    `<div class="legend"><span class="dot v"></span>гласные <span class="dot c"></span>согласные <span class="dot s"></span>знаки</div>
+    `<div class="legend"><span class="dot v"></span>гласные <span class="dot c"></span>согласные <span class="dot s"></span>знаки <span class="uz">· unlilar · undoshlar · belgilar</span></div>
      <div class="abc">${ALPHABET.map((a, i) =>
       `<a class="abc-cell ${a.t} ${progress.letters.includes(a.l) ? 'seen' : ''}" href="#/letter/${i}">${a.l}${a.l.toLowerCase()}</a>`).join('')}</div>`;
 }
@@ -123,10 +123,11 @@ function pageLetter(i) {
   const low = a.l.toLowerCase();
   const word = a.w.split('').map(ch => ch === low ? `<mark>${ch}</mark>` : ch).join('');
   const type = { v: 'Гласная буква', c: 'Согласная буква', s: 'Не обозначает звука' }[a.t];
-  app.innerHTML = header('Буква ' + a.l, '#/alphabet') + `
+  const typeUz = { v: 'Unli harf', c: 'Undosh harf', s: 'Tovushni bildirmaydi' }[a.t];
+  app.innerHTML = header('Буква ' + a.l, '#/alphabet', 'Harf') + `
     <div class="letter-card ${a.t}">
       <button class="letter-big" id="say-letter">${a.l}<small>${low}</small></button>
-      <p class="type">${type}</p>
+      <p class="type">${type} <span class="uz">· ${typeUz}</span></p>
       <button class="word-card" id="say-word"><span class="emoji">${a.e}</span><span class="w">${word}</span><span class="spk">🔊</span></button>
     </div>
     <div class="row nav">
@@ -143,7 +144,7 @@ function pageSyllables() {
     hint('Нажми на слог и послушай.', "Bo'g'inni bos va tingla.") +
     `<div class="syll-table">${SYLL_CONS.map(c => `<div class="syll-row">${SYLL_VOWELS.filter(v => canPair(c, v)).map(v =>
       `<button class="syll" data-s="${(c + v).toLowerCase()}"><span class="c">${c}</span><span class="v">${v}</span></button>`).join('')}</div>`).join('')}</div>
-    <h2 class="sub">Читаем слова по слогам</h2>
+    <h2 class="sub">Читаем слова по слогам <span class="uz">Bo'g'inlab o'qiymiz</span></h2>
     ${hint('Нажми на каждый слог, потом на картинку.', "Har bir bo'g'inni, keyin rasmni bos.")}
     <div class="syll-words">${SYLL_WORDS.map(w => `
       <div class="sw">${w.s.map(s => `<button class="syll small" data-s="${s}">${s.toUpperCase()}</button>`).join('<span class="dash">-</span>')}

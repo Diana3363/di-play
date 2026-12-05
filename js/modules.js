@@ -48,7 +48,7 @@ function pageLessons() {
   app.innerHTML = header('Уроки', '#/', 'Darslar') +
     hint('Уроки идут по школьной программе 2 класса. Выбери тему.', "Darslar 2-sinf dasturi bo'yicha. Mavzuni tanla.") +
     CURRICULUM.quarters.map(q => `
-      <h2 class="sub">${q.n}-я четверть <span class="uz">· ${q.n}-chorak · ${q.hours} ч.</span></h2>
+      <h2 class="sub">${q.n}-я четверть <span class="uz">· ${q.n}-chorak · ${q.hours} soat</span></h2>
       <div class="lessons">${q.topics.map((t, ti) => {
         const links = t.links.map(linkInfo).filter(Boolean);
         return `<div class="lesson ${links.length ? '' : 'soon'}">

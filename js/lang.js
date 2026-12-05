@@ -17,7 +17,7 @@ const UZ_UI = {
   'установить на телефон': "Telefonga o'rnatish", 'читать': "O'qish", 'слушать': 'Tinglash',
   'попробуй ещё раз': "Yana urinib ko'r", 'не так попробуй ещё': "Unday emas. Yana urinib ko'r!",
   'не тот порядок попробуй ещё': "Tartib noto'g'ri. Yana urinib ko'r!", 'такого слова нет ищи ещё': "Bunday so'z yo'q. Yana qidir!",
-  'есть ошибка послушай ещё раз и исправь': "Xato bor. Yana tingla va tuzat.", 'обведи букву полностью': "Harfni to'liq aylantir.",
+  'есть ошибка послушай ещё раз и исправь': "Xato bor. Yana tingla va tuzat.", 'обведи букву полностью': "Harfni oxirigacha ustidan chizib chiq.",
   'старайся не выходить за линию': 'Chiziqdan chiqmaslikka harakat qil.',
   'нет доступа к микрофону разреши его в браузере': 'Mikrofonga ruxsat yo\'q. Brauzerda ruxsat ber.',
   'слишком быстро прочитай весь текст и потом нажми стоп': "Juda tez! Butun matnni o'qi, keyin «To'xta»ni bos.",

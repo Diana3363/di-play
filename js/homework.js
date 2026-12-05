@@ -102,7 +102,7 @@ function pageHomework(code) {
       return `<a class="hw-item ${v !== null ? 'done' : ''}" href="${hwHref(k)}"><span>${hwIcon(c.group)}</span><b>${escapeHtml(c.name)}</b>
         <i>${v === null ? 'Начать →' : Math.round(v * 100) + '%'}</i></a>`;
     }).join('')}</div>
-    ${hint('Сделай все задания и отправь код учителю. Можно отправить и раньше.', "Barcha vazifalarni bajar va kodni o'qituvchiga yubor.")}
+    ${hint('Сделай все задания и отправь код учителю. Можно отправить и раньше.', "Barcha vazifalarni bajar va kodni o'qituvchiga yubor. Oldinroq ham yuborsang bo'ladi.")}
     <div class="row"><button class="btn" id="hwsend">📤 Отправить результат учителю</button></div>
     <div id="hwcode"></div>`;
   app.querySelectorAll('.hw-item').forEach(a => a.addEventListener('click', () => { window.__hwReturn = '#/hw/' + hw.code; window.__hwLabel = null; }));

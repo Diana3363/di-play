@@ -1,7 +1,7 @@
 // ===== Di.Play — работа без интернета (service worker) =====
 // Оболочка сайта (страница, стили, скрипты) сохраняется сразу при первом заходе.
 // Озвучка сохраняется по мере прослушивания, а кнопка «Скачать всё» в «Мои успехи» сохраняет её целиком.
-const VERSION = 'v13';
+const VERSION = 'v14';
 const SHELL = 'diplay-shell-' + VERSION;
 const AUDIO = 'diplay-audio';          // не зависит от версии: mp3 не меняются
 const FONTS = 'diplay-fonts';

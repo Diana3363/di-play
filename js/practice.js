@@ -19,7 +19,7 @@ function pageTrace(start) {
     const a = ALPHABET[i];
     const text = a.l + a.l.toLowerCase();
     app.innerHTML = header('Пропиши букву', '#/writing', 'Harfni yoz') +
-      hint('Обведи букву пальцем или мышкой.', "Harfni barmog'ing bilan aylantirib chiz.") + `
+      hint('Обведи букву пальцем или мышкой.', "Harfni barmog'ing yoki sichqoncha bilan ustidan chizib chiq.") + `
       <div class="trace-wrap"><canvas id="cv" width="600" height="380"></canvas></div>
       <p class="feedback" id="fb"></p>
       <div class="row">

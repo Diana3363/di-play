@@ -3,7 +3,7 @@
 
 const LEVELS = [
   [0, 'Новичок', 'Yangi boshlovchi'], [15, 'Знаток букв', 'Harflar bilimdoni'], [40, 'Первые слова', "Birinchi so'zlar"],
-  [80, 'Читатель', "O'quvchi"], [140, 'Знаток слов', "So'zlar bilimdoni"], [220, 'Умник', 'Aqlli'],
+  [80, 'Читатель', 'Kitobxon'], [140, 'Знаток слов', "So'zlar bilimdoni"], [220, 'Умник', 'Aqlli'],
   [320, 'Мастер чтения', "O'qish ustasi"], [450, 'Знаток русского', 'Rus tili bilimdoni'], [600, 'Чемпион', 'Chempion'], [800, 'Профессор', 'Professor'],
 ];
 function levelInfo(stars = progress.stars) {

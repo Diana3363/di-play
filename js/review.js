@@ -42,7 +42,7 @@ function pageReview() {
     <div class="rv-hero">
       <div class="big-emoji">${s.due ? '🧠' : '🌙'}</div>
       <h2>${s.due ? `Сегодня повторить: ${s.due}` : s.total ? 'На сегодня всё повторено!' : 'Начнём учить слова!'}</h2>
-      <p class="uz">${s.due ? `Bugun takrorlash: ${s.due} ta so'z` : s.total ? "Bugungi takrorlash tugadi!" : "So'zlarni o'rganishni boshlaymiz!"}</p>
+      <p class="uz">${s.due ? `Bugun takrorlash kerak: ${s.due} ta so'z` : s.total ? "Bugungi takrorlash tugadi!" : "So'zlarni o'rganishni boshlaymiz!"}</p>
       <a class="btn" href="#/review/go">${s.due ? 'Повторять' : 'Новые слова'} →</a>
     </div>
     <h2 class="sub">Мои слова <span class="uz">Mening so'zlarim</span></h2>
@@ -53,7 +53,7 @@ function pageReview() {
       <div class="stat"><span>🏅</span><b>${s.learned}</b><small>слов выучено</small></div>
     </div>
     ${hint('Слова возвращаются для повторения через 1, 2, 4, 7 и 14 дней. Заходи каждый день!',
-      "So'zlar 1, 2, 4, 7 va 14 kundan keyin takrorlanadi. Har kuni kir!")}`;
+      "So'zlar 1, 2, 4, 7 va 14 kundan keyin takrorlanadi. Har kuni kirib tur!")}`;
 }
 
 function reviewSession() {

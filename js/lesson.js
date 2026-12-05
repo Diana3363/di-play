@@ -13,7 +13,7 @@ const LESSON_GOALS = {
   'Сколько тебе лет?': ['Научиться называть свой возраст и считать до десяти.', "Yoshingni aytish va o'ngacha sanashni o'rganamiz."],
   'Я и моя семья': ['Рассказать о своей семье: мама, папа, брат, сестра.', "Oilang haqida gapirib berasan: ona, ota, aka-uka, opa-singil."],
   'В комнате': ['Назвать вещи в комнате и сказать, где они: в шкафу, на столе.', "Xonadagi narsalarni va ular qayerdaligini aytamiz."],
-  'Наш дом': ['Рассказать о своём доме: какой он и кто в нём живёт.', "Uyingiz haqida gapirib berasan: qanday va unda kim yashaydi."],
+  'Наш дом': ['Рассказать о своём доме: какой он и кто в нём живёт.', "Uying haqida gapirib berasan: u qanday va unda kim yashaydi."],
   'Кто что делает?': ['Научиться говорить, кто что делает: мама готовит, папа читает.', "Kim nima qilayotganini aytishni o'rganamiz."],
   'Помогаем маме': ['Рассказать, как мы помогаем дома.', "Uyda qanday yordam berishimizni aytamiz."],
   'В цирке': ['Узнать новые слова и правило «ест» или «есть».', "Yangi so'zlar va «ест» yoki «есть» qoidasini o'rganamiz."],

@@ -55,7 +55,7 @@ function pageReadCheckList() {
   bindAsrPanel();
 }
 function asrPanel() {
-  if (!SR) return `<p class="note">В этом браузере нет распознавания речи — работает режим секундомера.<br><span class="uz">Bu brauzerda nutqni tanish yo'q — sekundomer rejimi ishlaydi.</span></p>`;
+  if (!SR) return `<p class="note">В этом браузере нет распознавания речи — работает режим секундомера.<br><span class="uz">Bu brauzer nutqni tanib ololmaydi — sekundomer rejimi ishlaydi.</span></p>`;
   return `<div class="panel asr-panel">
     <label class="asr-toggle"><input type="checkbox" id="asr" ${asrAllowed() ? 'checked' : ''}>
       <span><b>Автоматическая проверка чтения</b> (для взрослых)<br>
