@@ -49,10 +49,10 @@ function pageLessons() {
     hint('Уроки идут по школьной программе 2 класса. Выбери тему.', "Darslar 2-sinf dasturi bo'yicha. Mavzuni tanla.") +
     CURRICULUM.quarters.map(q => `
       <h2 class="sub">${q.n}-я четверть <span class="uz">· ${q.n}-chorak · ${q.hours} ч.</span></h2>
-      <div class="lessons">${q.topics.map(t => {
+      <div class="lessons">${q.topics.map((t, ti) => {
         const links = t.links.map(linkInfo).filter(Boolean);
         return `<div class="lesson ${links.length ? '' : 'soon'}">
-          <div class="lesson-head"><span class="le">${t.e}</span><div><small>Урок ${t.lessons}</small><b>${t.title}</b></div></div>
+          <a class="lesson-head lesson-open" href="#/lesson/${q.n}-${ti}"><span class="le">${t.e}</span><div><small>Урок ${t.lessons}</small><b>${t.title}</b></div>${isDone('lesson:' + q.n + '-' + ti) ? '<i class="done-badge">✓</i>' : '<i class="ls-go">Открыть →</i>'}</a>
           ${links.length ? `<div class="chips">${links.map(l => `<a class="chip" href="${l.href}">${l.label}</a>`).join('')}</div>`
             : '<p class="soon-note">Скоро <span class="uz">· Tez orada</span></p>'}
         </div>`;
@@ -197,8 +197,7 @@ function runQuiz(o) {
   const say = async (...texts) => { const id = ++seqId; for (const t of texts) { if (id !== seqId || myGen !== pageGen) return; if (!(await playText(t))) return; await wait(250); } };
   function next() {
     if (n >= qs.length) {
-      markDone(o.key);
-      recordResult(o.key, correct / qs.length);
+      if (!o.noSave) { markDone(o.key); recordResult(o.key, correct / qs.length); }
       const r = correct / qs.length, stars = r >= 0.8 ? 3 : r >= 0.5 ? 2 : 1;
       app.innerHTML = header(o.title, o.back) + finishScreen(stars, o.again, `Правильно: ${correct} из ${qs.length}`, o.home[0], o.home[1]);
       return;

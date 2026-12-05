@@ -17,8 +17,8 @@ function loadProgress() {
   catch (e) { return { name: '', stars: 0, letters: [], games: {} }; }
 }
 let progress = loadProgress();
-function saveProgress() { if (typeof snapshotDay === 'function') snapshotDay(); try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} updateStars(); }
-function addStars(n) { progress.stars += n; saveProgress(); }
+function saveProgress() { if (typeof snapshotDay === 'function') snapshotDay(); if (typeof checkBadges === 'function') checkBadges(); try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) {} updateStars(); }
+function addStars(n) { progress.stars += n; if (typeof markActive === 'function') markActive(n); saveProgress(); }
 function updateStars() { const s = document.getElementById('star-count'); if (s) s.textContent = progress.stars; }
 
 // ---------- Озвучка ----------
@@ -71,7 +71,7 @@ function finishScreen(stars, again, text, back = '#/games', backLabel = 'К иг
     <h2>${text || 'Ты справился!'}</h2>
     <p class="uz">Barakalla!</p>
     ${stars ? `<div class="stars-earned">${'⭐'.repeat(stars)}<span>+${stars}</span></div>` : ''}
-    ${window.__hwReturn ? `<a class="btn btn-hw" href="${window.__hwReturn}">📌 К домашнему заданию</a>` : ''}
+    ${window.__hwReturn ? `<a class="btn btn-hw" href="${window.__hwReturn}">${window.__hwLabel || '📌 К домашнему заданию'}</a>` : ''}
     <div class="row">
       <a class="btn" href="${again}" onclick="setTimeout(route,0)">Ещё раз</a>
       <a class="btn btn-light" href="${back}">${backLabel}</a>
@@ -89,7 +89,8 @@ function pageHome() {
       <p>Учим русский язык играя.<br><span class="uz">O'ynab rus tilini o'rganamiz.</span></p>
       <button class="btn btn-light install-btn" onclick="installApp()" ${installPrompt ? '' : 'hidden'}>📲 Установить на телефон</button>
     </section>
-    ${hwBanner()}
+    ${motivationStrip()}
+    ${hwBanner()}${testBanner()}
     <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
     <div class="tiles">
       <a class="tile t-red" href="#/alphabet"><span class="ti">🔤</span><b>Алфавит</b><small>Alifbo</small></a>
@@ -118,7 +119,7 @@ function pageAlphabet() {
 function pageLetter(i) {
   i = Math.max(0, Math.min(ALPHABET.length - 1, +i || 0));
   const a = ALPHABET[i];
-  if (!progress.letters.includes(a.l)) { progress.letters.push(a.l); progress.stars += 1; saveProgress(); }
+  if (!progress.letters.includes(a.l)) { progress.letters.push(a.l); addStars(1); }
   const low = a.l.toLowerCase();
   const word = a.w.split('').map(ch => ch === low ? `<mark>${ch}</mark>` : ch).join('');
   const type = { v: 'Гласная буква', c: 'Согласная буква', s: 'Не обозначает звука' }[a.t];
@@ -192,6 +193,7 @@ function pageProgress() {
       <div class="stat"><span>📚</span><b>${reviewStats().total}</b><small>слов начато</small></div>
       <div class="stat"><span>🏅</span><b>${reviewStats().learned}</b><small>слов выучено</small></div>
     </div>
+    ${motivationPanel()}
     ${historyPanel()}
     <h2 class="sub">Игры</h2>
     <div class="panel list">${Object.keys(gname).map(k =>
@@ -202,6 +204,7 @@ function pageProgress() {
     <button class="btn btn-light" id="reset">Начать заново</button>`;
   offlineBind();
   bindCharts(app);
+  motivationBind();
   const inp = document.getElementById('name');
   inp.value = progress.name;
   inp.oninput = () => { progress.name = inp.value.trim(); saveProgress(); };

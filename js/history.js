@@ -4,6 +4,7 @@
 // Результат задания: доля правильных ответов 0..1. Сохраняем лучший и последний результат.
 function recordResult(key, pct) {
   pct = Math.max(0, Math.min(1, pct));
+  if (typeof markActive === 'function') markActive(0);
   const sc = progress.scores || (progress.scores = {});
   const prev = sc[key];
   sc[key] = { best: Math.max(pct, prev ? prev.best : 0), last: pct, n: (prev ? prev.n : 0) + 1, d: today() };

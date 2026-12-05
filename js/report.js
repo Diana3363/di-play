@@ -157,9 +157,11 @@ function pageTeacher() {
     </table></div>
     <div id="detail"></div>
     <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button></div>` : '<p class="note">Пока нет кодов.</p>'}
+    ${testTeacherSection()}
     ${hwTeacherSection()}
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
   hwTeacherBind();
+  testTeacherBind();
 
   document.getElementById('add').onclick = () => {
     const fb = document.getElementById('fb');

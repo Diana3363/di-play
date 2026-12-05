@@ -55,6 +55,7 @@ function hwTaskScore(hw, key) {
 
 // --- код результата ученика ---
 function hwResultCode(hw) {
+  if (!progress.sent) { progress.sent = true; saveProgress(); }
   const name = new TextEncoder().encode((progress.name || '').slice(0, 24));
   const day = today();
   const bytes = [1, ...hw.id, (day >> 8) & 255, day & 255, name.length, ...name, hw.keys.length,
@@ -85,7 +86,7 @@ function pageHomework(code) {
   // запоминаем задание на устройстве ученика, чтобы оно было на главной
   const my = progress.hw || (progress.hw = {});
   if (!my[hw.idHex]) { my[hw.idHex] = hw.code; saveProgress(); }
-  window.__hwReturn = '#/hw/' + hw.code;
+  window.__hwReturn = '#/hw/' + hw.code; window.__hwLabel = null;
   const cat = hwCatalog();
   const doneN = hw.keys.filter(k => hwTaskScore(hw, k) !== null).length;
   const late = hw.due && today() > hw.due;
@@ -104,7 +105,7 @@ function pageHomework(code) {
     ${hint('Сделай все задания и отправь код учителю. Можно отправить и раньше.', "Barcha vazifalarni bajar va kodni o'qituvchiga yubor.")}
     <div class="row"><button class="btn" id="hwsend">📤 Отправить результат учителю</button></div>
     <div id="hwcode"></div>`;
-  app.querySelectorAll('.hw-item').forEach(a => a.addEventListener('click', () => { window.__hwReturn = '#/hw/' + hw.code; }));
+  app.querySelectorAll('.hw-item').forEach(a => a.addEventListener('click', () => { window.__hwReturn = '#/hw/' + hw.code; window.__hwLabel = null; }));
   document.getElementById('hwsend').onclick = () => {
     if (!progress.name) {
       const v = prompt('Напиши своё имя и фамилию (Ism va familiyang):', '');
