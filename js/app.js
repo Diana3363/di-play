@@ -13,7 +13,7 @@ const el = (html) => { const t = document.createElement('template'); t.innerHTML
 // ---------- Прогресс (хранится только на этом устройстве) ----------
 const STORE = 'diplay-progress-v1';
 function loadProgress() {
-  try { return Object.assign({ name: '', stars: 0, letters: [], games: {} }, JSON.parse(localStorage.getItem(STORE) || '{}')); }
+  try { return Object.assign({ name: '', stars: 0, letters: [], games: {}, done: {} }, JSON.parse(localStorage.getItem(STORE) || '{}')); }
   catch (e) { return { name: '', stars: 0, letters: [], games: {} }; }
 }
 let progress = loadProgress();
@@ -64,7 +64,7 @@ function header(title, back = '#/', uz = '') {
 }
 function hint(ru, uz) { return `<p class="hint">${ru}<br><span class="uz">${uz}</span></p>`; }
 function praise() { return pick(['Молодец!', 'Отлично!', 'Супер!', 'Умница!', 'Правильно!'], 1)[0]; }
-function finishScreen(stars, again, text) {
+function finishScreen(stars, again, text, back = '#/games', backLabel = 'К играм') {
   addStars(stars);
   return `<div class="finish">
     <div class="big-emoji">🏆</div>
@@ -73,7 +73,7 @@ function finishScreen(stars, again, text) {
     <div class="stars-earned">${'⭐'.repeat(stars)}<span>+${stars}</span></div>
     <div class="row">
       <a class="btn" href="${again}" onclick="setTimeout(route,0)">Ещё раз</a>
-      <a class="btn btn-light" href="#/games">К играм</a>
+      <a class="btn btn-light" href="${back}">${backLabel}</a>
     </div>
   </div>`;
 }
@@ -86,12 +86,16 @@ function pageHome() {
       <h1>Привет${name}! 👋</h1>
       <p>Учим русский язык играя.<br><span class="uz">O'ynab rus tilini o'rganamiz.</span></p>
     </section>
+    <a class="lessons-banner" href="#/lessons"><span>📅</span><div><b>Уроки по программе</b><small>2 класс · 68 уроков · Darslar</small></div><i>→</i></a>
     <div class="tiles">
       <a class="tile t-red" href="#/alphabet"><span class="ti">🔤</span><b>Алфавит</b><small>Alifbo</small></a>
       <a class="tile t-orange" href="#/syllables"><span class="ti">🧩</span><b>Слоги</b><small>Bo'g'inlar</small></a>
       <a class="tile t-green" href="#/words"><span class="ti">📚</span><b>Слова</b><small>So'zlar</small></a>
+      <a class="tile t-teal" href="#/reading"><span class="ti">📖</span><b>Чтение</b><small>O'qish</small></a>
+      <a class="tile t-purple" href="#/books"><span class="ti">🎧</span><b>Аудиокниги</b><small>Audiokitoblar</small></a>
+      <a class="tile t-orange" href="#/listen"><span class="ti">👂</span><b>Слушаем</b><small>Tinglaymiz</small></a>
       <a class="tile t-blue" href="#/games"><span class="ti">🎮</span><b>Игры</b><small>O'yinlar</small></a>
-      <a class="tile t-purple" href="#/progress"><span class="ti">🏅</span><b>Мои успехи</b><small>Natijalarim</small></a>
+      <a class="tile t-red" href="#/progress"><span class="ti">🏅</span><b>Мои успехи</b><small>Natijalarim</small></a>
     </div>`;
 }
 
@@ -383,7 +387,8 @@ function route() {
     words: pageWords, credits: pageCredits, theme: () => pageTheme(arg), games: pageGames, progress: pageProgress,
     game: () => ({ pictures: gamePictures, build: gameBuild, fillword: gameFillword, memory: gameMemory }[arg] || pageGames)(),
   };
-  (routes[p] || pageHome)();
+  if (!routes[p] && typeof EXTRA_ROUTES !== 'undefined' && EXTRA_ROUTES[p]) EXTRA_ROUTES[p](arg);
+  else (routes[p] || pageHome)();
   window.scrollTo(0, 0);
   updateStars();
 }

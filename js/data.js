@@ -57,13 +57,22 @@ const SYLL_WORDS = [
 // Тематический словарь: w — русское слово, uz — перевод на узбекский
 const THEMES = [
   {
-    id: 'animals', name: 'Животные', uz: 'Hayvonlar', e: '🐾',
+    id: 'pets', name: 'Домашние животные', uz: 'Uy hayvonlari', e: '🐄',
     words: [
       { w: 'кошка', uz: 'mushuk', e: '🐱' }, { w: 'собака', uz: 'it', e: '🐶' },
       { w: 'корова', uz: 'sigir', e: '🐄' }, { w: 'лошадь', uz: 'ot', e: '🐴' },
-      { w: 'курица', uz: 'tovuq', e: '🐔' }, { w: 'рыба', uz: 'baliq', e: '🐟' },
-      { w: 'птица', uz: 'qush', e: '🐦' }, { w: 'заяц', uz: 'quyon', e: '🐰' },
-      { w: 'медведь', uz: 'ayiq', e: '🐻' }, { w: 'лиса', uz: 'tulki', e: '🦊' },
+      { w: 'курица', uz: 'tovuq', e: '🐔' }, { w: 'овца', uz: "qo'y", e: '🐑' },
+      { w: 'коза', uz: 'echki', e: '🐐' }, { w: 'утка', uz: "o'rdak", e: '🦆' },
+    ],
+  },
+  {
+    id: 'wild', name: 'Дикие животные', uz: 'Yovvoyi hayvonlar', e: '🐻',
+    words: [
+      { w: 'волк', uz: "bo'ri", e: '🐺' }, { w: 'лиса', uz: 'tulki', e: '🦊' },
+      { w: 'медведь', uz: 'ayiq', e: '🐻' }, { w: 'заяц', uz: 'quyon', e: '🐰' },
+      { w: 'белка', uz: 'olmaxon', e: '🐿️' }, { w: 'тигр', uz: "yo'lbars", e: '🐯' },
+      { w: 'слон', uz: 'fil', e: '🐘' }, { w: 'птица', uz: 'qush', e: '🐦' },
+      { w: 'рыба', uz: 'baliq', e: '🐟' },
     ],
   },
   {
@@ -113,6 +122,42 @@ const THEMES = [
       { w: 'звезда', uz: 'yulduz', e: '⭐' }, { w: 'гора', uz: "tog'", e: '⛰️' },
     ],
   },
+  {
+    id: 'body', name: 'Части тела', uz: "Tana a'zolari", e: '🧍',
+    words: [
+      { w: 'голова', uz: 'bosh', e: '🙂' }, { w: 'глаз', uz: "ko'z", e: '👁️' },
+      { w: 'ухо', uz: 'quloq', e: '👂' }, { w: 'нос', uz: 'burun', e: '👃' },
+      { w: 'рот', uz: "og'iz", e: '👄' }, { w: 'зуб', uz: 'tish', e: '🦷' },
+      { w: 'рука', uz: "qo'l", e: '✋' }, { w: 'нога', uz: 'oyoq', e: '🦵' },
+    ],
+  },
+  {
+    id: 'colors', name: 'Цвета', uz: 'Ranglar', e: '🎨',
+    words: [
+      { w: 'красный', uz: 'qizil', e: '🟥' }, { w: 'синий', uz: "ko'k", e: '🟦' },
+      { w: 'зелёный', uz: 'yashil', e: '🟩' }, { w: 'жёлтый', uz: 'sariq', e: '🟨' },
+      { w: 'оранжевый', uz: "to'q sariq", e: '🟧' }, { w: 'коричневый', uz: 'jigarrang', e: '🟫' },
+      { w: 'белый', uz: 'oq', e: '⬜' }, { w: 'чёрный', uz: 'qora', e: '⬛' },
+    ],
+  },
+  {
+    id: 'clothes', name: 'Одежда и обувь', uz: 'Kiyim va poyabzal', e: '👕',
+    words: [
+      { w: 'рубашка', uz: "ko'ylak", e: '👕' }, { w: 'платье', uz: "ko'ylak", e: '👗' },
+      { w: 'брюки', uz: 'shim', e: '👖' }, { w: 'куртка', uz: 'kurtka', e: '🧥' },
+      { w: 'шапка', uz: 'qalpoq', e: '🧢' }, { w: 'носки', uz: 'paypoq', e: '🧦' },
+      { w: 'туфли', uz: 'tufli', e: '👞' }, { w: 'сапоги', uz: 'etik', e: '👢' },
+    ],
+  },
+  {
+    id: 'veg', name: 'Овощи и фрукты', uz: 'Sabzavot va mevalar', e: '🥕',
+    words: [
+      { w: 'помидор', uz: 'pomidor', e: '🍅' }, { w: 'огурец', uz: 'bodring', e: '🥒' },
+      { w: 'картошка', uz: 'kartoshka', e: '🥔' }, { w: 'лук', uz: 'piyoz', e: '🧅' },
+      { w: 'морковь', uz: 'sabzi', e: '🥕' }, { w: 'груша', uz: 'nok', e: '🍐' },
+      { w: 'банан', uz: 'banan', e: '🍌' }, { w: 'лимон', uz: 'limon', e: '🍋' },
+    ],
+  },
 ];
 
-const ALL_WORDS = THEMES.flatMap(t => t.words);
+const ALL_WORDS = THEMES.flatMap(t => t.words).filter((w, i, a) => a.findIndex(x => x.e === w.e) === i && a.findIndex(x => x.w === w.w) === i);
