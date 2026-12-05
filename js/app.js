@@ -428,9 +428,36 @@ function gameMemory() {
 }
 
 // ---------- Маршрутизация ----------
+// История переходов внутри сайта: кнопка «←» возвращает туда, откуда пришёл, и на то же место страницы.
+// Шаги одного урока (#/lesson/3-3~2) считаются одной страницей.
+let navStack = [], curHash = null, backNav = false;
+const scrollMem = {};
+const navKey = h => h.split('~')[0];
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a.back');
+  if (!a || navStack.length < 2) return;
+  e.preventDefault();
+  backNav = true;
+  location.hash = navStack[navStack.length - 2];
+});
+function trackNav() {
+  const h = location.hash || '#/', k = navKey(h);
+  if (curHash) scrollMem[navKey(curHash)] = window.scrollY;
+  let isBack = backNav; backNav = false;
+  if (!isBack && navStack.length >= 2 && navKey(navStack[navStack.length - 2]) === k) isBack = true;   // кнопка «назад» телефона
+  if (k === '#/' || k === '#') { navStack = [h]; }
+  else if (isBack) {
+    while (navStack.length && navKey(navStack[navStack.length - 1]) !== k) navStack.pop();
+    if (navStack.length) navStack[navStack.length - 1] = h; else navStack.push(h);
+  } else if (navStack.length && navKey(navStack[navStack.length - 1]) === k) navStack[navStack.length - 1] = h;
+  else { navStack.push(h); if (navStack.length > 60) navStack.shift(); }
+  curHash = h;
+  return isBack ? (scrollMem[k] || 0) : 0;
+}
 function route() {
   pageGen++;
   stopAudio();
+  const scrollTo = trackNav();
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
   const [p, arg] = parts;
   const routes = {
@@ -440,7 +467,7 @@ function route() {
   };
   if (!routes[p] && typeof EXTRA_ROUTES !== 'undefined' && EXTRA_ROUTES[p]) EXTRA_ROUTES[p](arg);
   else (routes[p] || pageHome)();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, scrollTo);
   updateStars();
 }
 window.addEventListener('hashchange', route);
