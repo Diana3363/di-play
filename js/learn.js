@@ -261,7 +261,7 @@ function pageCopy() {
   const norm = s => s.replace(/ё/g, 'е').replace(/Ё/g, 'Е').replace(/\s+/g, ' ').trim();
   function round() {
     if (r >= ROUNDS) {
-      markDone('write:copy'); recordResult('write:copy', good / ROUNDS);
+      markDone('write:copy'); recordResult('write:copy', good / ROUNDS, { ok: good, total: ROUNDS });
       app.innerHTML = header('Списывание', '#/writing') + finishScreen(good >= 5 ? 3 : good >= 3 ? 2 : 1, '#/copy', `Без ошибок: ${good} из ${ROUNDS}`, '#/writing', 'К письму');
       return;
     }

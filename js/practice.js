@@ -112,7 +112,7 @@ function pageDictation() {
   const norm = s => s.replace(/ё/g, 'е');
   function round() {
     if (r >= ROUNDS) {
-      markDone('write:dictation'); recordResult('write:dictation', correct / ROUNDS);
+      markDone('write:dictation'); recordResult('write:dictation', correct / ROUNDS, { ok: correct, total: ROUNDS });
       app.innerHTML = header('Диктант', '#/writing') + finishScreen(correct >= 7 ? 3 : correct >= 5 ? 2 : 1, '#/write/dictation', `Без ошибок: ${correct} из ${ROUNDS}`, '#/writing', 'К письму');
       return;
     }
@@ -185,7 +185,7 @@ function pageSentence() {
   let r = 0, correct = 0;
   function round() {
     if (r >= ROUNDS) {
-      markDone('write:sentence'); recordResult('write:sentence', correct / ROUNDS);
+      markDone('write:sentence'); recordResult('write:sentence', correct / ROUNDS, { ok: correct, total: ROUNDS });
       app.innerHTML = header('Составь предложение', '#/writing') + finishScreen(correct >= 5 ? 3 : correct >= 3 ? 2 : 1, '#/write/sentence', `Сразу правильно: ${correct} из ${ROUNDS}`, '#/writing', 'К письму');
       return;
     }

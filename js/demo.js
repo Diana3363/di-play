@@ -13,7 +13,7 @@ function demoRand(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0
 // Примерный прогресс ученика: lvl — сколько пройдено (0..1), rate — как часто занимается
 function demoProgress(name, lvl, rate, seed, activeToday) {
   const rnd = demoRand(seed), t = today();
-  const p = { name, stars: 0, letters: [], games: {}, done: {}, words: {}, scores: {}, log: [], hist: {}, reads: [], act: {}, goal: 5, badges: {} };
+  const p = { name, cls: '2 «А»', grp: seed % 2 ? '1' : '2', stars: 0, letters: [], games: {}, done: {}, words: {}, scores: {}, log: [], hist: {}, reads: [], act: {}, goal: 5, badges: {} };
   p.letters = ALPHABET.slice(0, Math.min(ALPHABET.length, Math.round(12 + lvl * 30))).map(a => a.l);
   p.letters.forEach(l => { p.done['trace:' + l] = true; });
   // Слова в коробках повторения
@@ -26,6 +26,7 @@ function demoProgress(name, lvl, rate, seed, activeToday) {
     p.done['lesson:' + qn + '-' + ti] = true;
     tp.links.forEach(l => { const [type, id] = l.split(':'); if (['gram', 'read', 'book', 'dialog', 'listen'].includes(type)) p.done[type + ':' + id] = true; });
   });
+  for (let k = 0; k < Math.round(lvl * 6); k++) p.done['speak:demo:' + k] = true;
   if (lvl > 0.4) ['write:letter', 'write:dictation', 'retell:repka', 'color:house', 'diag'].forEach(k => p.done[k] = true);
   // Дни занятий за 4 недели и звёзды по дням
   // главный демо-ученик занимается 5 дней подряд — видна серия 🔥
@@ -39,8 +40,9 @@ function demoProgress(name, lvl, rate, seed, activeToday) {
   const actDays = Object.keys(p.act).map(Number).sort((a, b) => a - b);
   keys.forEach((k, i) => {
     const best = Math.min(1, 0.55 + lvl * 0.35 + rnd() * 0.2), d = actDays[Math.floor(i / keys.length * actDays.length)] || t;
-    p.scores[k] = { best, last: best, n: 1 + Math.floor(rnd() * 3), d };
-    p.log.push({ d, k, p: Math.round(best * 100) });
+    const q = 8, e = Math.round((1 - best) * q);
+    p.scores[k] = { best, last: best, n: 1 + Math.floor(rnd() * 3), d, e, q };
+    p.log.push({ d, k, p: Math.round(best * 100), e });
   });
   ['pictures', 'build', 'fillword', 'memory', 'crossword', 'puzzle', 'vowels'].forEach(g => { p.games[g] = Math.floor(rnd() * 8 * lvl + 1); });
   // Чтение вслух: скорость растёт
@@ -56,7 +58,7 @@ function demoBadges(p) {
 function demoOn() {
   if (demoActive()) return;
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  localStorage.setItem(DEMO_KEY, JSON.stringify({ progress: get(STORE), teacher: get(TEACHER_STORE), role: get('diplay-role') }));
+  localStorage.setItem(DEMO_KEY, JSON.stringify({ progress: get(STORE), teacher: get(TEACHER_STORE), role: get('diplay-role'), checks: get('diplay-teacher-checks') }));
   // Класс учителя: коды отчётов 8 учеников
   const keep = progress, codes = [];
   try {
@@ -67,13 +69,14 @@ function demoOn() {
   localStorage.setItem(STORE, JSON.stringify(me));
   localStorage.setItem(TEACHER_STORE, JSON.stringify(codes));
   localStorage.setItem('diplay-role', 'pupil');
+  localStorage.removeItem('diplay-teacher-checks');
   progress = me;            // чтобы случайное сохранение до перезагрузки не затёрло демо-данные
   demoReload();
 }
 function demoOff() {
   let b = null; try { b = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) {}
   const put = (k, v) => { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, v); };
-  if (b) { put(STORE, b.progress); put(TEACHER_STORE, b.teacher); put('diplay-role', b.role); }
+  if (b) { put(STORE, b.progress); put(TEACHER_STORE, b.teacher); put('diplay-role', b.role); put('diplay-teacher-checks', b.checks); }
   localStorage.removeItem(DEMO_KEY);
   progress = loadProgress();
   demoReload();

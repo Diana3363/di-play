@@ -164,6 +164,7 @@ function pageSyllables() {
     <div class="syll-words">${SYLL_WORDS.map(w => `
       <div class="sw">${w.s.map(s => `<button class="syll small" data-s="${s}">${s.toUpperCase()}</button>`).join('<span class="dash">-</span>')}
       <button class="sw-pic" data-s="${w.s.join('')}">${w.e}</button></div>`).join('')}</div>
+    <div class="row"><a class="btn" href="#/sylls">🧱 Игра «Слово из слогов»</a></div>
     ${typeof syllExtra === 'function' ? syllExtra() : ''}`;
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => speak(b.dataset.s, 0.7));
 }
@@ -206,16 +207,18 @@ function pageGames() {
       <a class="tile t-orange" href="#/color"><span class="ti">🎨</span><b>Раскраски</b><small>Bo'yash</small></a>
       <a class="tile t-green" href="#/riddles"><span class="ti">🕵️</span><b>Угадай слово</b><small>So'zni top</small></a>
       <a class="tile t-blue" href="#/vowels"><span class="ti">🔴</span><b>Гласная или согласная</b><small>Unli yoki undosh</small></a>
+      <a class="tile t-purple" href="#/sylls"><span class="ti">🧱</span><b>Слово из слогов</b><small>Bo'g'inlardan so'z</small></a>
     </div>`;
 }
 
 function pageProgress() {
   const games = progress.games;
-  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл', vowels: 'Гласная или согласная' };
+  const gname = { pictures: 'Найди картинку', build: 'Собери слово', fillword: 'Филворд', memory: 'Найди пару', crossword: 'Кроссворд', puzzle: 'Пазл', vowels: 'Гласная или согласная', sylls: 'Слово из слогов' };
   app.innerHTML = header('Мои успехи', '#/', 'Natijalarim') + `
     <div class="panel">
       <label for="name">Как тебя зовут? <span class="uz">Isming nima?</span></label>
       <input id="name" maxlength="20" placeholder="Имя">
+      ${classFields()}
     </div>
     <div class="stats">
       <div class="stat"><span>⭐</span><b>${progress.stars}</b><small>звёзд</small></div>
@@ -239,11 +242,12 @@ function pageProgress() {
   const inp = document.getElementById('name');
   inp.value = progress.name;
   inp.oninput = () => { progress.name = inp.value.trim(); saveProgress(); };
+  bindClassFields();
   document.getElementById('reset').onclick = () => {
     if (confirm('Удалить все звёзды и результаты?')) { progress = { name: '', stars: 0, letters: [], games: {}, done: {}, words: {} }; saveProgress(); pageProgress(); }
   };
 }
-function gamePlayed(k, pct = 1) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); if (typeof recordResult === 'function') recordResult('game:' + k, pct); }
+function gamePlayed(k, pct = 1, info) { progress.games[k] = (progress.games[k] || 0) + 1; saveProgress(); if (typeof recordResult === 'function') recordResult('game:' + k, pct, info); }
 
 // ---------- Авторы озвучки ----------
 function pageCredits() {

@@ -2,14 +2,17 @@
 // Всё хранится только на этом устройстве (progress.scores, progress.log, progress.hist, progress.reads).
 
 // Результат задания: доля правильных ответов 0..1. Сохраняем лучший и последний результат.
-function recordResult(key, pct) {
+// info (необязательно): { ok, total } — сколько верно из скольких, чтобы учитель видел число ошибок
+function recordResult(key, pct, info) {
   pct = Math.max(0, Math.min(1, pct));
+  const err = info && info.total ? Math.max(0, info.total - info.ok) : undefined;
   if (typeof markActive === 'function') markActive(0);
   const sc = progress.scores || (progress.scores = {});
   const prev = sc[key];
   sc[key] = { best: Math.max(pct, prev ? prev.best : 0), last: pct, n: (prev ? prev.n : 0) + 1, d: today() };
+  if (err !== undefined) { sc[key].e = err; sc[key].q = info.total; }
   const log = progress.log || (progress.log = []);
-  log.push({ d: today(), k: key, p: Math.round(pct * 100) });
+  log.push(err !== undefined ? { d: today(), k: key, p: Math.round(pct * 100), e: err } : { d: today(), k: key, p: Math.round(pct * 100) });
   if (log.length > 400) log.splice(0, log.length - 400);
   saveProgress();
 }
@@ -109,7 +112,7 @@ function historyPanel() {
     const c = typeof reportCatalog === 'function' ? reportCatalog().find(x => x.key === k) : null;
     if (c) return c.name;
     const extra = { review: '🧠 Повторение слов', 'words:riddles': '🕵️ Угадай слово', 'words:ant': '↔️ Слова-наоборот', 'words:syn': '🤝 Похожие слова',
-      'write:copy': '📓 Списывание', 'game:vowels': '🎮 Гласная или согласная' };
+      'write:copy': '📓 Списывание', 'game:vowels': '🎮 Гласная или согласная', 'game:sylls': '🎮 Слово из слогов' };
     if (extra[k]) return extra[k];
     const by = (list, id) => (list || []).find(x => x.id === id);
     if (k.startsWith('retell:')) return '🗣️ Пересказ: ' + ((by(CONTENT.books, k.slice(7)) || {}).title || '');

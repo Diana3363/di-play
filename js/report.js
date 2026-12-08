@@ -56,6 +56,7 @@ function makeReportCode() {
     u8(cat.length), ...bits,
     u8(name.length), ...name,
     ...reportActivityBytes(),
+    ...reportExtraBytes(cat),
   ];
   return 'DP' + REPORT_VER + '-' + b64u([...bytes, ...reportSum(bytes)]);
 }
@@ -89,6 +90,8 @@ function readReportCode(code) {
     r.act = { base, days: [...Array(28)].map((_, k) => base - k).filter((d, k) => mask & (1 << k)),
       last: ago === 255 ? null : base - ago, weekStars: week };
   }
+  // Блок «B» — класс, группа, баллы и ошибки по заданиям, динамика по неделям, чтение
+  if (bytes[i] === 66) { try { i = readReportExtra(bytes, i + 1, r); } catch (e) {} }
   return r;
 }
 // Дни занятий за последние 28 дней (по календарю устройства ученика)
@@ -127,8 +130,10 @@ function pageReport() {
       <div class="panel">
         <label for="rname">Напиши своё имя и фамилию <span class="uz">Ism va familiyangni yoz</span></label>
         <input id="rname" maxlength="24" placeholder="Например: Азиз Каримов">
+        ${classFields()}
         <button class="btn" id="rgo">Дальше →</button>
       </div>`;
+    bindClassFields();
     document.getElementById('rgo').onclick = () => {
       const v = document.getElementById('rname').value.trim();
       if (v) { progress.name = v; saveProgress(); pageReport(); }
@@ -141,7 +146,7 @@ function pageReport() {
   app.innerHTML = header('Отчёт для учителя', '#/progress', "O'qituvchi uchun hisobot") +
     hint('Скопируй код и отправь его учителю (например, в Telegram).', "Kodni nusxala va o'qituvchingga yubor (masalan, Telegramda).") + `
     <div class="panel report">
-      <p class="rep-name">👤 <b>${escapeHtml(r.name)}</b> · ${r.date.toLocaleDateString('ru-RU')}</p>
+      <p class="rep-name">👤 <b>${escapeHtml(r.name)}</b>${r.cls ? ` · ${escapeHtml(r.cls)} класс` : ''}${r.grp ? ` · группа ${escapeHtml(r.grp)}` : ''} · ${r.date.toLocaleDateString('ru-RU')}</p>
       <div class="rep-chips">
         <span>⭐ ${r.stars}</span>${r.act ? `<span>📅 ${actCount(r, 7)} дн. за неделю</span>` : ''}<span>🔤 ${r.letters}/33</span><span>📚 ${r.wordsLearned} слов</span>
         ${Object.keys(REPORT_GROUPS).map(g => `<span>${REPORT_GROUPS[g]}: ${r.done.filter(k => k.startsWith(g + ':')).length}/${cat.filter(c => c.group === g).length}</span>`).join('')}
@@ -152,10 +157,10 @@ function pageReport() {
         ${navigator.share ? '<button class="btn btn-light" id="share">📤 Отправить</button>' : ''}
       </div>
       <p class="feedback" id="fb"></p>
-      <div class="qr-box">${typeof QR !== 'undefined' ? QR.svg(teacherLink(code), 230) : ''}
+      <div class="qr-box">${typeof QR !== 'undefined' ? QR.svg(teacherLink(code), 290) : ''}
         <p>📷 Покажи этот QR-код учителю — он наведёт камеру телефона, и результат добавится сам.<br><span class="uz">Bu QR-kodni o'qituvchingga ko'rsat — u telefon kamerasini to'g'rilasa, natija o'zi qo'shiladi.</span></p></div>
     </div>
-    <p class="note">Имя неверное? Исправь его в «Мои успехи».<br><span class="uz">Ism noto'g'rimi? «Natijalarim»da tuzat.</span></p>`;
+    <p class="note">Имя или класс неверные? Исправь их в «Мои успехи».<br><span class="uz">Ism yoki sinf noto'g'rimi? «Natijalarim»da tuzat.</span></p>`;
   const ta = document.getElementById('code');
   document.getElementById('copy').onclick = async () => {
     try { await navigator.clipboard.writeText(code); } catch (e) { ta.select(); document.execCommand('copy'); }
@@ -178,8 +183,10 @@ function teacherSave(list) { try { localStorage.setItem(TEACHER_STORE, JSON.stri
 
 function pageTeacher() {
   const list = teacherLoad();
-  const rows = list.map(code => { try { return { code, ...readReportCode(code) }; } catch (e) { return null; } }).filter(Boolean)
+  const allRows = list.map(code => { try { return { code, ...readReportCode(code) }; } catch (e) { return null; } }).filter(Boolean)
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  const rows = teacherFilterRows(allRows);
+  const hasCls = rows.some(r => r.cls || r.grp);
   // Рейтинг класса: по умолчанию выключен (дети видят только свой прогресс). Включает учитель.
   let rating = false; try { rating = !!localStorage.getItem('diplay-teacher-rating'); } catch (e) {}
   if (rating) rows.sort((a, b) => b.stars - a.stars || b.wordsLearned - a.wordsLearned || a.name.localeCompare(b.name, 'ru'));
@@ -198,20 +205,24 @@ function pageTeacher() {
     </div>
     ${rows.length > 1 ? `<label class="panel rating-sw"><input type="checkbox" id="rating" ${rating ? 'checked' : ''}><span><b>🏆 Рейтинг класса</b>
       <small>Места по звёздам и выученным словам. Видит только учитель на этом устройстве. Сравнивать детей вслух не советуем — хвалите каждого за личный рост.</small></span></label>` : ''}
+    ${teacherFilterBar(allRows)}
+    ${teacherSummary(rows)}
     <h2 class="sub">Мой класс: ${rows.length} ${rows.length === 1 ? 'ученик' : rows.length >= 2 && rows.length <= 4 ? 'ученика' : 'учеников'}</h2>
     ${rows.length ? `<div class="t-wrap"><table class="t-table">
-      <thead><tr>${rating ? '<th>Место</th>' : ''}<th>Ученик</th><th>Дата</th><th>Занимался (14 дней)</th><th>Последний раз</th><th>⭐</th><th>Буквы</th><th>Слова</th>
-        ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th></th></tr></thead>
+      <thead><tr>${rating ? '<th>Место</th>' : ''}<th>Ученик</th>${hasCls ? '<th>Класс</th>' : ''}<th>Дата</th><th>Занимался (14 дней)</th><th>Последний раз</th><th>⭐</th><th>Буквы</th><th>Слова</th><th>Средний балл</th><th>Ошибок</th>
+        ${Object.keys(REPORT_GROUPS).map(g => `<th>${REPORT_GROUPS[g]}</th>`).join('')}<th>Говорение</th><th>Игры</th><th>Проверено учителем</th><th></th></tr></thead>
       <tbody>${rows.map((r, i) => `<tr>${rating ? `<td class="t-place">${medal(place(i))}</td>` : ''}
-        <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>
+        <td><button class="t-name" data-i="${i}">${escapeHtml(r.name)}</button></td>${hasCls ? `<td>${escapeHtml([r.cls, r.grp].filter(Boolean).join(' / ') || '—')}</td>` : ''}
         <td>${r.date.toLocaleDateString('ru-RU')}</td><td>${actStrip(r)}${r.act ? ` <small>${actCount(r, 14)} из 14</small>` : ''}</td>
         <td class="${r.act && (r.act.last === null || today() - r.act.last >= 3) ? 't-warn' : ''}">${actLastText(r)}</td><td>${r.stars}</td><td>${r.letters}/33</td><td>${r.wordsLearned}</td>
+        <td class="${pupilAvg(r) !== null && pupilAvg(r) < 60 ? 't-warn' : ''}">${pctText(pupilAvg(r))}</td><td>${pupilErr(r) === null ? '—' : pupilErr(r)}</td>
         ${Object.keys(REPORT_GROUPS).map(g => `<td>${cnt(r, g)}/${tot(g)}</td>`).join('')}
-        <td>${r.speak}</td><td>${Object.values(r.games).reduce((a, b) => a + b, 0)}</td>
+        <td>${r.speak}</td><td>${Object.values(r.games).reduce((a, b) => a + b, 0)}</td><td>${oralCell(r)}</td>
         <td><button class="t-del" data-code="${r.code}" title="Удалить">✕</button></td></tr>`).join('')}</tbody>
     </table></div>
     <div id="detail"></div>
-    <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button></div>` : '<p class="note">Пока нет кодов.</p>'}
+    <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button><a class="btn btn-light" href="#/pick">🎲 Случайный ученик</a></div>
+    ${teacherAnalytics(rows)}` : `<p class="note">${allRows.length ? 'В этом классе или группе пока нет учеников.' : 'Пока нет кодов.'}</p><div class="row"><a class="btn btn-light" href="#/pick">🎲 Случайный ученик</a></div>`}
     ${testTeacherSection()}
     ${hwTeacherSection()}
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
@@ -234,8 +245,8 @@ function pageTeacher() {
       try {
         const r = readReportCode(code);
         // один ученик — одна строка: оставляем самый свежий код
-        cur = cur.filter(c => { try { const o = readReportCode(c); return !(o.name === r.name && o.day <= r.day); } catch (e) { return false; } });
-        if (!cur.some(c => { try { return readReportCode(c).name === r.name; } catch (e) { return false; } })) cur.push(code);
+        cur = cur.filter(c => { try { const o = readReportCode(c); return !(o.name === r.name && (o.cls || '') === (r.cls || '') && o.day <= r.day); } catch (e) { return false; } });
+        if (!cur.some(c => { try { const o = readReportCode(c); return o.name === r.name && (o.cls || '') === (r.cls || ''); } catch (e) { return false; } })) cur.push(code);
         ok++;
       } catch (e) { bad.push(e.message); }
     }
@@ -251,29 +262,39 @@ function pageTeacher() {
   });
   app.querySelectorAll('.t-name').forEach(b => b.onclick = () => {
     const r = rows[+b.dataset.i];
-    document.getElementById('detail').innerHTML = `<div class="panel t-detail"><h3>${escapeHtml(r.name)}</h3>
+    document.getElementById('detail').innerHTML = `<div class="panel t-detail"><h3>${escapeHtml(r.name)}${r.cls || r.grp ? ` <small>${escapeHtml([r.cls && r.cls + ' класс', r.grp && 'группа ' + r.grp].filter(Boolean).join(', '))}</small>` : ''}${pupilAvg(r) !== null ? ` · средний балл ${pupilAvg(r)}%` : ''}</h3>
+      ${oralCheckHtml(r)}
       ${Object.keys(REPORT_GROUPS).map(g => `<p><b>${REPORT_GROUPS[g]}:</b> ${cat.filter(c => c.group === g).map(c =>
-        `<span class="${r.done.includes(c.key) ? 't-yes' : 't-no'}">${r.done.includes(c.key) ? '✓' : '·'} ${escapeHtml(c.name)}</span>`).join(' ')}</p>`).join('')}
+        `<span class="${r.done.includes(c.key) ? 't-yes' : 't-no'}">${r.done.includes(c.key) ? '✓' : '·'} ${escapeHtml(c.name)}${r.scores && r.scores[c.key] ? ` <b>${r.scores[c.key].p}%</b>${r.scores[c.key].e ? ` <small>(ошибок ${r.scores[c.key].e})</small>` : ''}` : ''}</span>`).join(' ')}</p>`).join('')}
       <p><b>Игры:</b> ${REPORT_GAMES.map(g => `${REPORT_GAME_NAMES[g]} — ${r.games[g]}`).join(', ')}</p>
       <p><b>Прописи:</b> ${r.trace} букв · <b>Слова:</b> начато ${r.wordsStarted}, выучено ${r.wordsLearned}</p>
       ${r.act ? `<p><b>Дни занятий:</b> за 7 дней — ${actCount(r, 7)}, за 28 дней — ${actCount(r, 28)} · звёзд за неделю: ${r.act.weekStars} · последний раз: ${actLastText(r)}</p>
         <div class="act-cal">${[...Array(28)].map((_, k) => { const d = r.act.base - 27 + k;
           return `<span class="${r.act.days.includes(d) ? 'on' : ''}">${dayLabel(d)}</span>`; }).join('')}</div>`
         : '<p class="t-no">Код старой версии — дни занятий не записаны. Попросите ученика прислать новый код.</p>'}</div>`;
+    oralBind(r, () => { pageTeacher(); const nb = document.querySelector(`.t-name[data-i="${b.dataset.i}"]`); if (nb) nb.click(); });
     document.getElementById('detail').scrollIntoView({ behavior: 'smooth' });
   });
   const csv = document.getElementById('csv');
   if (csv) csv.onclick = () => {
-    const head = [...(rating ? ['Место'] : []), 'Ученик', 'Дата', 'Дней за 7', 'Дней за 28', 'Последний раз', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры'];
+    const head = [...(rating ? ['Место'] : []), 'Ученик', 'Класс', 'Группа', 'Дата', 'Дней за 7', 'Дней за 28', 'Последний раз', 'Звёзды', 'Буквы', 'Слов выучено', ...Object.values(REPORT_GROUPS), 'Говорение', 'Игры', 'Средний балл', 'Ошибок', 'Чтение (слов в минуту)', 'Проверено учителем'];
     // «3 из 5», а не «3/5»: Excel превращает дроби в даты
-    const lines = rows.map((r, i) => [...(rating ? [place(i)] : []), r.name, r.date.toLocaleDateString('ru-RU'), r.act ? actCount(r, 7) : '', r.act ? actCount(r, 28) : '', r.act && r.act.last !== null ? new Date(r.act.last * 864e5).toLocaleDateString('ru-RU', { timeZone: 'UTC' }) : '', r.stars, r.letters, r.wordsLearned,
-      ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)} из ${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0)]);
+    const lines = rows.map((r, i) => [...(rating ? [place(i)] : []), r.name, r.cls || '', r.grp || '', r.date.toLocaleDateString('ru-RU'), r.act ? actCount(r, 7) : '', r.act ? actCount(r, 28) : '', r.act && r.act.last !== null ? new Date(r.act.last * 864e5).toLocaleDateString('ru-RU', { timeZone: 'UTC' }) : '', r.stars, r.letters, r.wordsLearned,
+      ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)} из ${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0),
+      pupilAvg(r) === null ? '' : pupilAvg(r) + '%', pupilErr(r) === null ? '' : pupilErr(r), r.read && r.read.n ? r.read.last : '',
+      (s => s.total ? `${s.ok} из ${s.total}` + (s.pend ? `, ждёт ${s.pend}` : '') : '')(oralStatus(r))]);
     const text = [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
     a.download = 'diplay-class.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  ['fcls', 'fgrp'].forEach(id => { const el = document.getElementById(id); if (el) el.onchange = () => {
+    const f = teacherFilter(); f[id === 'fcls' ? 'cls' : 'grp'] = el.value;
+    try { sessionStorage.setItem('diplay-tfilter', JSON.stringify(f)); } catch (e) {} pageTeacher(); }; });
+  const jc = document.getElementById('jcsv');
+  if (jc) jc.onclick = () => downloadCsv('diplay-journal.csv', ['№', 'Ученик', 'Класс / группа', 'Раздел', 'Задание', 'Результат, %', 'Лучший, %', 'Ошибок'],
+    journalRows(rows.filter(r => r.scores)).map((j, i) => [i + 1, j.name, j.cls, j.group, j.task, j.p, j.best, j.e]));
 }
 
 Object.assign(EXTRA_ROUTES, { report: pageReport, teacher: pageTeacher, tadd: teacherAddFromLink });

@@ -11,6 +11,7 @@ const DAILY_GAMES = [
   { key: 'game:puzzle', href: '#/game/puzzle', e: '🧩', ru: 'Пазл', uz: 'Boshqotirma' },
   { key: 'game:fillword', href: '#/game/fillword', e: '🔎', ru: 'Филворд', uz: "So'z qidir" },
   { key: 'game:crossword', href: '#/game/crossword', e: '✏️', ru: 'Кроссворд', uz: 'Krossvord' },
+  { key: 'game:sylls', href: '#/sylls', e: '🧱', ru: 'Слово из слогов', uz: "Bo'g'inlardan so'z" },
 ];
 function dailyPlan() {
   const t = today();

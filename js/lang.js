@@ -36,7 +36,7 @@ function translateUi(root) {
   if (uiLang !== 'uz' || !root) return;
   root.querySelectorAll('button, a.btn, .feedback').forEach(b => {
     // варианты ответов, карточки слов и клавиши не переводим — это задание
-    if (b.matches('.opt, .ans, .card, .sent, .key, .wtile, .ltile, .syll, .mcard, .fw-cell, .sw-pic, .vc, .pal, .cw, .rt-card, .rt-tick, .mw-w, .ex-say, .clr-say, .board-btn')) return;
+    if (b.matches('.opt, .ans, .card, .sent, .key, .wtile, .ltile, .syll, .mcard, .fw-cell, .sw-pic, .vc, .pal, .cw, .rt-card, .rt-tick, .mw-w, .ex-say, .clr-say, .board-btn, .sy-tile, .sy-pic, .sy-slot, .pick-name')) return;
     if (b.querySelector('.tr, .uz')) return;
     const uz = UZ_MAP[uzKey(b.textContent)];
     if (!uz) return;

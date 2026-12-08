@@ -35,6 +35,7 @@ function pagePupilStart() {
     <div class="panel">
       <label for="name">Как тебя зовут? <span class="uz">Isming nima?</span></label>
       <input id="name" maxlength="20" placeholder="Имя" value="${escapeHtml(progress.name || '')}">
+      ${classFields()}
     </div>
     <div class="panel start-diag">
       <span>🧭</span>
@@ -43,6 +44,7 @@ function pagePupilStart() {
     </div>
     <div class="row"><button class="btn" id="go-diag">Пройти тест</button><button class="btn btn-light" id="go-home">Начать без теста</button></div>`;
   const inp = document.getElementById('name');
+  bindClassFields();
   const saveName = () => { progress.name = inp.value.trim(); saveProgress(); };
   document.getElementById('go-diag').onclick = () => { saveName(); location.hash = '#/diag/go'; };
   document.getElementById('go-home').onclick = () => { saveName(); location.hash = '#/'; };
