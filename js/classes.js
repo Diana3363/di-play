@@ -242,15 +242,15 @@ function pageClasses(msg) {
         <label>Область<select data-prof="region"><option value="">— выберите —</option>${REGIONS_UZ.map(r => `<option ${p.region === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
         ${inp('city', 'Город или район', 'Ургенч')}${inp('school', 'Школа (название и номер)', 'Школа № 12')}</div>
       <p class="note">Профиль хранится только на этом устройстве и подставляется в журнал и таблицы Excel.</p></details>
-    ${excelBox('')}
-    <div class="panel"><h3>➕ Новый класс</h3><div class="add-row"><input id="cl-new" maxlength="12" placeholder="Например: 2 «А»"><button class="btn" id="cl-add">Создать</button></div></div>
     <p class="feedback ${msg ? 'good' : ''}" id="cl-fb">${msg || ''}</p>
     ${d.classes.length ? `<div class="cl-cards">${d.classes.map(c => {
       const g1 = c.pupils.filter(x => x.grp === 1).length, g2 = c.pupils.filter(x => x.grp === 2).length;
       const sent = c.pupils.filter(x => reps.some(r => r.pid === x.id)).length;
       return `<a class="cl-card" href="#/class/${c.id}"><b>${escapeHtml(c.name)}</b><span>${c.pupils.length} учеников</span>
         <small>1 группа: ${g1} · 2 группа: ${g2}</small><small>прислали код: ${sent}</small></a>`; }).join('')}</div>`
-      : '<p class="note">Классов пока нет.</p>'}
+      : '<p class="note">Классов пока нет — создайте класс или загрузите список из Excel.</p>'}
+    <div class="panel"><h3>➕ Новый класс</h3><div class="add-row"><input id="cl-new" maxlength="12" placeholder="Например: 2 «А»"><button class="btn" id="cl-add">Создать</button></div></div>
+    ${excelBox('')}
     <div class="row"><a class="btn" href="#/board">🧑‍🏫 Урок у доски</a><a class="btn btn-light" href="#/teacher">К результатам</a></div>`;
   app.querySelectorAll('[data-prof]').forEach(el => el.oninput = el.onchange = () => {
     const dd = clsLoad(); dd.profile = { ...dd.profile, [el.dataset.prof]: el.value.trim() }; clsSave(dd);

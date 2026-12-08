@@ -741,3 +741,6 @@ body.board .foot { display: none; }
   .bl-tools { margin-left: 0; }
   .bl-text p { font-size: 1.3em; }
 }
+.xl-box .row { align-items: center; }
+.xl-box .feedback:empty, #cl-fb:empty, #np-fb:empty { display: none; }
+#cl-fb, #np-fb, #xl-fb, #bl-fb { font-size: 18px; }
