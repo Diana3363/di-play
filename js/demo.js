@@ -55,10 +55,22 @@ function demoBadges(p) {
   const keep = progress; progress = p;
   try { BADGES.filter(b => b.ok(badgeStats())).forEach((b, i) => { p.badges[b.id] = today() - i; }); } finally { progress = keep; }
 }
+// Список классов учителя, профиль и несколько уроков у доски за последние дни
+function demoClasses() {
+  const rnd = demoRand(7), t = today();
+  const pup = (n, grp, i) => { const [first, last] = n.split(' '); return { id: 'demo' + i, last, first, grp }; };
+  const a = DEMO_CLASS.map(([n], i) => pup(n, (101 + i) % 2 ? 1 : 2, i));
+  const b = ['Камола Саидова', 'Шерзод Ергашев', 'Гулноза Хасанова', 'Улугбек Маматов', 'Мадина Обидова', 'Сардор Каримов'].map((n, i) => pup(n, i < 3 ? 1 : 2, 20 + i));
+  const board = [];
+  [['gram:kto-chto', 'Кто? Что?', 6], ['dialog:znakomstvo', 'Знакомство', 3], ['read:shkola', 'В школе', 1]].forEach(([key, task, ago]) =>
+    a.forEach(p => { for (let k = 0; k < 2; k++) board.push({ d: t - ago, pid: p.id, key, task, ok: rnd() < 0.55 + (p.grp === 1 ? 0.15 : 0) }); }));
+  return { profile: { last: 'Каримова', first: 'Малика', middle: 'Рустамовна', region: 'Хорезмская область', city: 'Ургенч', school: 'Школа № 12' },
+    classes: [{ id: 'demoA', name: '2 «А»', pupils: a }, { id: 'demoB', name: '2 «Б»', pupils: b }], board };
+}
 function demoOn() {
   if (demoActive()) return;
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  localStorage.setItem(DEMO_KEY, JSON.stringify({ progress: get(STORE), teacher: get(TEACHER_STORE), role: get('diplay-role'), checks: get('diplay-teacher-checks') }));
+  localStorage.setItem(DEMO_KEY, JSON.stringify({ progress: get(STORE), teacher: get(TEACHER_STORE), role: get('diplay-role'), checks: get('diplay-teacher-checks'), classes: get('diplay-classes-v1') }));
   // Класс учителя: коды отчётов 8 учеников
   const keep = progress, codes = [];
   try {
@@ -70,13 +82,14 @@ function demoOn() {
   localStorage.setItem(TEACHER_STORE, JSON.stringify(codes));
   localStorage.setItem('diplay-role', 'pupil');
   localStorage.removeItem('diplay-teacher-checks');
+  localStorage.setItem('diplay-classes-v1', JSON.stringify(demoClasses()));
   progress = me;            // чтобы случайное сохранение до перезагрузки не затёрло демо-данные
   demoReload();
 }
 function demoOff() {
   let b = null; try { b = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) {}
   const put = (k, v) => { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, v); };
-  if (b) { put(STORE, b.progress); put(TEACHER_STORE, b.teacher); put('diplay-role', b.role); put('diplay-teacher-checks', b.checks); }
+  if (b) { put(STORE, b.progress); put(TEACHER_STORE, b.teacher); put('diplay-role', b.role); put('diplay-teacher-checks', b.checks); put('diplay-classes-v1', b.classes); }
   localStorage.removeItem(DEMO_KEY);
   progress = loadProgress();
   demoReload();
@@ -87,7 +100,7 @@ function pageDemo() {
   const on = demoActive();
   app.innerHTML = header('Демо-режим', '#/', 'Namoyish rejimi') + `
     <div class="panel priv"><h3>🎬 Для показа на защите или уроке</h3>
-      <p>Демо-режим заполняет сайт примерными данными: ученик «Азиз Каримов» с историей занятий за 4 недели, графиками, значками и пройденными уроками, а в кабинете учителя — класс из 8 учеников с днями занятий.</p>
+      <p>Демо-режим заполняет сайт примерными данными: ученик «Азиз Каримов» с историей занятий за 4 недели, графиками, значками и пройденными уроками, а в кабинете учителя — класс из 8 учеников с днями занятий, список классов 2 «А» и 2 «Б» и результаты уроков у доски.</p>
       <p>Ваши настоящие данные не пропадут: они сохраняются в копию и возвращаются кнопкой «Выйти из демо».</p>
       <p class="uz">Namoyish rejimi saytni namunaviy ma'lumotlar bilan to'ldiradi. Haqiqiy ma'lumotlaringiz saqlanib qoladi va «Demodan chiqish» tugmasi bilan qaytadi.</p></div>
     <div class="row">${on ? '<button class="btn" id="demo-off">↩️ Выйти из демо</button>' : '<button class="btn" id="demo-on">🎬 Включить демо</button>'}</div>
