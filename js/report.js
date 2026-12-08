@@ -185,6 +185,7 @@ function pageTeacher() {
   const list = teacherLoad();
   const allRows = list.map(code => { try { return { code, ...readReportCode(code) }; } catch (e) { return null; } }).filter(Boolean)
     .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  rosterApply(allRows);
   const rows = teacherFilterRows(allRows);
   const hasCls = rows.some(r => r.cls || r.grp);
   // Рейтинг класса: по умолчанию выключен (дети видят только свой прогресс). Включает учитель.
@@ -198,6 +199,7 @@ function pageTeacher() {
   app.innerHTML = header('Для учителя', '#/', "O'qituvchi uchun") +
     hint('Вставьте коды учеников — отчёты (DP1-…) и домашние задания (DH1-…), можно сразу несколько — и нажмите «Добавить». Или просто наведите камеру телефона на QR-код ученика — код добавится сам.',
       "O'quvchilar kodlarini qo'ying (bir nechtasini — har birini yangi qatordan) va «Qo'shish»ni bosing.") + `
+    <div class="row t-top"><a class="btn" href="#/classes">👥 Мои классы и ученики</a><a class="btn" href="#/board">🧑‍🏫 Урок у доски</a><a class="btn btn-light" href="#/pick">🎲 Случайный ученик</a></div>
     <div class="panel">
       <textarea id="codes" class="rep-code" rows="4" placeholder="DP1-..."></textarea>
       <div class="row"><button class="btn" id="add">➕ Добавить</button></div>
@@ -222,7 +224,7 @@ function pageTeacher() {
     </table></div>
     <div id="detail"></div>
     <div class="row"><button class="btn btn-light" id="csv">⬇️ Скачать таблицу (Excel)</button><a class="btn btn-light" href="#/pick">🎲 Случайный ученик</a></div>
-    ${teacherAnalytics(rows)}` : `<p class="note">${allRows.length ? 'В этом классе или группе пока нет учеников.' : 'Пока нет кодов.'}</p><div class="row"><a class="btn btn-light" href="#/pick">🎲 Случайный ученик</a></div>`}
+    ${teacherAnalytics(rows)}` : `<p class="note">${allRows.length ? 'В этом классе или группе пока нет учеников.' : 'Пока нет кодов.'}</p>${teacherAnalytics(rows)}`}
     ${testTeacherSection()}
     ${hwTeacherSection()}
     <p class="note">Коды хранятся только на этом устройстве учителя.</p>`;
@@ -283,7 +285,7 @@ function pageTeacher() {
       ...Object.keys(REPORT_GROUPS).map(g => `${cnt(r, g)} из ${tot(g)}`), r.speak, Object.values(r.games).reduce((a, b) => a + b, 0),
       pupilAvg(r) === null ? '' : pupilAvg(r) + '%', pupilErr(r) === null ? '' : pupilErr(r), r.read && r.read.n ? r.read.last : '',
       (s => s.total ? `${s.ok} из ${s.total}` + (s.pend ? `, ждёт ${s.pend}` : '') : '')(oralStatus(r))]);
-    const text = [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+    const text = [...profileCsvLines(), head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
     a.download = 'diplay-class.csv'; a.click();
@@ -294,7 +296,7 @@ function pageTeacher() {
     try { sessionStorage.setItem('diplay-tfilter', JSON.stringify(f)); } catch (e) {} pageTeacher(); }; });
   const jc = document.getElementById('jcsv');
   if (jc) jc.onclick = () => downloadCsv('diplay-journal.csv', ['№', 'Ученик', 'Класс / группа', 'Раздел', 'Задание', 'Результат, %', 'Лучший, %', 'Ошибок'],
-    journalRows(rows.filter(r => r.scores)).map((j, i) => [i + 1, j.name, j.cls, j.group, j.task, j.p, j.best, j.e]));
+    journalAll(rows).map((j, i) => [i + 1, j.name, j.cls, j.group, j.task, j.p, j.best, j.e]));
 }
 
 Object.assign(EXTRA_ROUTES, { report: pageReport, teacher: pageTeacher, tadd: teacherAddFromLink });

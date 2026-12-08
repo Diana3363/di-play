@@ -707,3 +707,37 @@ body.board .foot { display: none; }
   .pick-name { font-size: 40px; }
   .sy-tile { min-width: 64px; font-size: 24px; } .sy-slot { min-width: 60px; height: 54px; font-size: 24px; }
 }
+
+/* ===== Мои классы и ученики · Excel · Урок у доски ===== */
+.t-top { margin: 4px 0 12px; }
+.prof summary { cursor: pointer; }
+.prof-grid, .bl-setup { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+.prof-grid label, .bl-setup label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; }
+.prof-grid small { color: var(--muted); font-weight: 600; }
+.prof-grid input, .prof-grid select, .bl-setup select, .add-row input, .add-row select, .cl-table input, .cl-table select {
+  font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid #e3e6ef; background: #fff; width: 100%; min-width: 0; }
+.bl-setup .bl-chk { flex-direction: row; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.bl-setup .bl-chk input { width: 22px; height: 22px; }
+.add-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.add-row input, .add-row select { flex: 1 1 150px; width: auto; }
+.xl-box label.btn { cursor: pointer; }
+.cl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin: 10px 0 16px; }
+.cl-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 4px; border: 3px solid transparent; }
+.cl-card:hover { border-color: var(--blue); }
+.cl-card b { font-size: 1.6em; }
+.cl-card small { color: var(--muted); }
+.cl-table input { padding: 5px 8px; min-width: 110px; }
+.cl-table select { padding: 5px 6px; width: auto; }
+.sub small { color: var(--muted); font-size: .7em; }
+.bl-text p { font-size: 1.7em; line-height: 1.5; margin: .3em 0; }
+.bl-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: #fff3bf; border-radius: 18px; padding: 10px 16px; margin: 10px 0; box-shadow: var(--shadow); }
+.bl-who span { color: var(--muted); }
+.bl-who b { font-size: 1.6em; }
+.bl-who small { color: var(--muted); }
+.bl-tools { margin-left: auto; display: flex; gap: 8px; }
+.bl-tools .small-btn { padding: 6px 12px; font-size: .9em; }
+@media (max-width: 600px) {
+  .bl-who b { font-size: 1.25em; }
+  .bl-tools { margin-left: 0; }
+  .bl-text p { font-size: 1.3em; }
+}

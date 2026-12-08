@@ -206,9 +206,9 @@ function runQuiz(o) {
     }
     const q = qs[n];
     let missed = false;
-    const done = () => { res.push(!missed); if (!missed) correct++; n++; later(next, 1000); };
+    const done = () => { res.push(!missed); if (!missed) correct++; if (o.onAnswer) o.onAnswer(n, !missed); n++; later(next, o.pause || 1000); };
     const fb = (ok, msg) => { const f = document.getElementById('fb'); f.textContent = msg; f.className = 'feedback' + (ok ? ' good' : ''); };
-    const top = header(o.title, o.back, o.uz) + `<div class="progress-bar"><i style="width:${n / qs.length * 100}%"></i></div>` +
+    const top = header(o.title, o.back, o.uz) + `<div class="progress-bar"><i style="width:${n / qs.length * 100}%"></i></div>` + (o.banner ? o.banner(n) : '') +
       (o.rule ? `<details class="rule"${n === 0 ? ' open' : ''}><summary>💡 Правило · Qoida</summary><p>${o.rule[0]}<br><span class="uz">${o.rule[1]}</span></p></details>` : '');
     const pic = q.e ? `<div class="qpic">${q.e}</div>` : '';
     const listenBtn = q.s ? `<button class="listen-big" id="listen">🔊 <span>Послушай</span></button>` : '';
@@ -226,9 +226,10 @@ function runQuiz(o) {
         if (x.ok) {
           const bl = document.getElementById('blank'); bl.textContent = x.a; bl.classList.add('filled');
           b.classList.add('ok'); app.querySelectorAll('[data-i]').forEach(y => y.disabled = true); fb(true, praise());
-          playText(full); res.push(!missed); if (!missed) correct++; n++; later(next, 1800);
+          playText(full); res.push(!missed); if (!missed) correct++; if (o.onAnswer) o.onAnswer(n, !missed); n++; later(next, o.pause || 1800);
         } else { missed = true; b.classList.add('bad'); b.disabled = true; fb(false, 'Попробуй ещё раз'); }
       });
+      if (o.afterRender) o.afterRender(n);
       return;
     } else if (q.t === 'choice' || q.t === 'pic') {
       const opts = shuffle(q.a.map((a, i) => ({ a, ok: i === q.c })));
@@ -274,6 +275,7 @@ function runQuiz(o) {
       const l = document.getElementById('listen'); if (l) l.onclick = () => say(q.s);
       const s = document.getElementById('qsay'); if (s) s.onclick = () => say(q.q);
       const r = document.getElementById('replay'); if (r) r.onclick = () => say(...o.replay);
+      if (o.afterRender) o.afterRender(n);
     }
     bindCommon();
     if (q.mute) { if (q.s) say(q.s); } else if (q.s && q.q) say(q.s, q.q); else if (q.s) say(q.s); else if (q.q) say(q.q);

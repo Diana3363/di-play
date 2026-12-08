@@ -68,8 +68,9 @@ function teacherFilterRows(all) {
 }
 function teacherFilterBar(all) {
   const f = teacherFilter();
-  const cls = [...new Set(all.map(r => r.cls || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
-  const grp = [...new Set(all.map(r => r.grp || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
+  const roster = clsLoad().classes.filter(c => c.pupils.length);
+  const cls = [...new Set([...all.map(r => r.cls || ''), ...roster.map(c => c.name)].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru', { numeric: true }));
+  const grp = [...new Set([...all.map(r => r.grp || ''), ...(roster.length ? ['1', '2'] : [])].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
   if (!cls.length && !grp.length) return '';
   const sel = (id, list, cur, label) => list.length ? `<label>${label} <select id="${id}"><option value="">все</option>${list.map(v =>
     `<option ${v === cur ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}</select></label>` : '';
@@ -98,6 +99,7 @@ function teacherSummary(rows) {
 // Самые сложные темы, динамика по неделям, электронный журнал
 function teacherAnalytics(rows) {
   const withData = rows.filter(r => r.scores);
+  if (!withData.length && boardJournal(teacherFilter()).length) return journalBlock(journalAll(rows));
   if (!withData.length) return rows.length ? '<p class="note">Баллы по заданиям, сложные темы и журнал появятся, когда ученики пришлют коды с новой версии сайта.</p>' : '';
   const cat = reportCatalog();
   // сложные темы
@@ -111,7 +113,7 @@ function teacherAnalytics(rows) {
   const weekNames = ['3 недели назад', '2 недели назад', 'Прошлая неделя', 'Последняя неделя'];
   const weeks = [3, 2, 1, 0].map(w => ({ p: avgOf(withData.map(r => r.weeks[w].p).filter(v => v !== null)), n: withData.reduce((a, r) => a + r.weeks[w].n, 0) }));
   // журнал
-  const jr = journalRows(withData);
+  const jr = journalAll(rows);
   return `<h2 class="sub">Самые сложные темы</h2>
     ${hard.length ? `<div class="panel t-hard">${hard.map(t => `<div class="t-bar"><span>${escapeHtml(REPORT_GROUPS[t.c.group])}: <b>${escapeHtml(t.c.name)}</b>
         <small>${t.n} уч. · ошибок в среднем ${t.e === null ? '—' : t.e}</small></span>
@@ -121,7 +123,11 @@ function teacherAnalytics(rows) {
     <div class="panel t-weeks">${weeks.map((w, k) => `<div class="t-week"><b>${pctText(w.p)}</b>
         <i><em style="height:${w.p || 0}%"></em></i><small>${weekNames[k]}<br>${w.n} заданий</small></div>`).join('')}</div>
     <p class="note">Средний балл за задания, выполненные в каждую из 4 недель до отчёта ученика.</p>
-    <details class="panel t-journal"><summary><b>📒 Электронный журнал</b> — ${jr.length} ${jr.length === 1 ? 'запись' : 'записей'}</summary>
+    ${journalBlock(jr)}`;
+}
+function journalAll(rows) { return [...journalRows(rows.filter(r => r.scores)), ...boardJournal(teacherFilter())]; }
+function journalBlock(jr) {
+  return `<details class="panel t-journal"><summary><b>📒 Электронный журнал</b> — ${jr.length} ${(n => n % 10 === 1 && n % 100 !== 11 ? 'запись' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'записи' : 'записей')(jr.length)}</summary>
       <div class="t-wrap"><table class="t-table"><thead><tr><th>№</th><th>Ученик</th><th>Класс</th><th>Раздел</th><th>Задание</th><th>Результат</th><th>Лучший</th><th>Ошибок</th></tr></thead>
       <tbody>${jr.map((j, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(j.name)}</td><td>${escapeHtml(j.cls)}</td><td>${escapeHtml(j.group)}</td><td>${escapeHtml(j.task)}</td>
         <td class="${j.p < 60 ? 't-warn' : ''}">${j.p}%</td><td>${j.best}%</td><td>${j.e === null ? '—' : j.e}</td></tr>`).join('')}</tbody></table></div>
@@ -133,7 +139,7 @@ function journalRows(rows) {
   return out;
 }
 function downloadCsv(name, head, lines) {
-  const text = [head, ...lines].map(l => l.map(v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const text = [...profileCsvLines(), head, ...lines].map(l => l.map(v => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
   a.download = name; a.click();
@@ -272,7 +278,10 @@ function gameSylls() {
 
 // ---------- Случайный ученик (для доски) ----------
 const PICK_KEY = 'diplay-pick-list';
-function pickNamesFromClass() { return teacherFilterRows(teacherLoad().map(c => { try { return readReportCode(c); } catch (e) { return null; } }).filter(Boolean)).map(r => r.name); }
+function pickNamesFromClass() {
+  const ro = rosterPupils(teacherFilter());
+  if (ro.length) return sortPupils(ro.map(x => x.p)).map(fullName);
+  return teacherFilterRows(teacherLoad().map(c => { try { return readReportCode(c); } catch (e) { return null; } }).filter(Boolean)).map(r => r.name); }
 function pagePick() {
   let saved = ''; try { saved = localStorage.getItem(PICK_KEY) || ''; } catch (e) {}
   const fromClass = pickNamesFromClass();
@@ -314,19 +323,20 @@ function pagePick() {
 // ---------- Об авторе проекта ----------
 // Заполните поля — пустые поля на странице не показываются.
 const ABOUT = {
-  author: 'Искандарова Диана Дониёровна',   // ФИО автора
+  author: 'Искандарова Диана Дониёровна',
   role: 'Автор и инициатор проекта',
-  school: '',        // учебное заведение
-  supervisor: '',    // научный руководитель
-  city: '',          // город
-  contact: '',       // e-mail или Telegram для учителей (по желанию)
+  school: 'Ургенчский государственный педагогический институт (УрДПИ)',
+  direction: '13.00.01 — Теория педагогики. История педагогических учений',
+  level: 'PhD (докторантура, самостоятельный соискатель)',
+  city: 'Ургенч',
+  contact: '+998 99 545-10-18',
 };
 function pageAbout() {
-  const rows = [['Автор', ABOUT.author], ['', ABOUT.role], ['Учебное заведение', ABOUT.school], ['Научный руководитель', ABOUT.supervisor], ['Город', ABOUT.city], ['Связь', ABOUT.contact]]
+  const rows = [['Автор', ABOUT.author], ['', ABOUT.role], ['Учебное заведение', ABOUT.school], ['Направление', ABOUT.direction], ['Уровень обучения', ABOUT.level], ['Город', ABOUT.city], ['Телефон', ABOUT.contact]]
     .filter(([, v]) => v);
   app.innerHTML = header('Об авторе проекта', '#/', 'Loyiha muallifi haqida') + `
     <div class="panel priv about">
-      <h3>🎓 Di.Play — дипломный проект</h3>
+      <h3>🎓 Di.Play — авторский образовательный проект</h3>
       <p>Di.Play — бесплатная интерактивная платформа для изучения русского языка учениками 2 класса школ Узбекистана.
         Уроки построены по школьной программе, все задания озвучены, есть подсказки на узбекском языке.</p>
       <p class="uz">Di.Play — O'zbekiston maktablarining 2-sinf o'quvchilari uchun rus tilini o'rganish bo'yicha bepul interaktiv platforma.</p>
