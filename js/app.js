@@ -256,6 +256,7 @@ function pageCredits() {
     <div class="panel">
       <p>Часть слов озвучена живыми голосами из <a class="link" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>.
       Спасибо авторам записей! Буквы, слоги и остальные слова озвучены синтезатором речи Silero.</p>
+      <p>Письменные буквы в «Пропиши букву» — шрифт Marck Script (Denis Masharov, Marck Fogel), лицензия SIL Open Font License.</p>
     </div>
     <div class="panel list">${list.map(c =>
       `<div class="li"><span>${c.w}</span><a class="link" href="${c.page}" target="_blank" rel="noopener">${c.author || 'автор'} · ${c.license}</a></div>`).join('')}</div>`;
