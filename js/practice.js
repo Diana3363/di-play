@@ -38,19 +38,13 @@ function pageTrace(start) {
     // трафарет буквы
     const guide = document.createElement('canvas'); guide.width = W; guide.height = H;
     const g = guide.getContext('2d');
-    // письменная буква (как в прописях): тонкий образец и широкая «дорожка» вокруг него
-    const line = document.createElement('canvas'); line.width = W; line.height = H;
-    const lg = line.getContext('2d');
     let mask;
     function paintGuide() {
-      let size = 290;
-      for (const c of [g, lg]) { c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineCap = 'round'; }
-      do { g.font = `${size}px "Marck Script", cursive`; size -= 10; } while (g.measureText(text).width > W * 0.78 && size > 120);
-      lg.font = g.font;
-      g.clearRect(0, 0, W, H); g.fillStyle = g.strokeStyle = '#000'; g.lineWidth = 30;
-      g.strokeText(text, W / 2, H / 2 + 6); g.fillText(text, W / 2, H / 2 + 6);
+      let size = 300;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000';
+      do { g.font = `900 ${size}px Nunito, system-ui, sans-serif`; size -= 10; } while (g.measureText(text).width > W * 0.9 && size > 120);
+      g.clearRect(0, 0, W, H); g.fillText(text, W / 2, H / 2 + 10);
       mask = g.getImageData(0, 0, W, H).data;
-      lg.clearRect(0, 0, W, H); lg.fillStyle = '#2b2d42'; lg.fillText(text, W / 2, H / 2 + 6);
     }
     paintGuide();
     const ink = document.createElement('canvas'); ink.width = W; ink.height = H;
@@ -58,11 +52,10 @@ function pageTrace(start) {
     k.lineCap = 'round'; k.lineJoin = 'round'; k.lineWidth = 26; k.strokeStyle = '#4dabf7';
     function render() {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = 0.1; ctx.drawImage(guide, 0, 0);
-      ctx.globalAlpha = 0.4; ctx.drawImage(line, 0, 0); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.18; ctx.drawImage(guide, 0, 0); ctx.globalAlpha = 1;
       ctx.drawImage(ink, 0, 0);
     }
-    if (document.fonts) document.fonts.load('100px "Marck Script"', text).then(() => { paintGuide(); render(); }).catch(() => {});
+    document.fonts && document.fonts.ready.then(() => { paintGuide(); render(); });
     render();
     let drawing = false, last = null;
     const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
